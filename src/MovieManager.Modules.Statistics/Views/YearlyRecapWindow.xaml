@@ -1,0 +1,42 @@
+<Window x:Class="MovieManager.Modules.Statistics.Views.YearlyRecapWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Yearly Cinema Wrapped" Width="760" Height="650" MinWidth="620" MinHeight="520"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}">
+ <ScrollViewer VerticalScrollBarVisibility="Auto">
+  <StackPanel Margin="28">
+   <TextBlock Text="YOUR CINEMA YEAR" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource AccentBrush}"/>
+   <TextBlock x:Name="YearText" Text="2026" FontSize="42" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,2"/>
+   <TextBlock x:Name="SubtitleText" Text="A personal look back at your year in movies" FontSize="15" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,20"/>
+   <UniformGrid Columns="2">
+    <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="12" Padding="18" Margin="5">
+     <StackPanel><TextBlock Text="MOVIES WATCHED" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="MoviesText" Text="0" FontSize="34" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/></StackPanel>
+    </Border>
+    <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="12" Padding="18" Margin="5">
+     <StackPanel><TextBlock Text="WATCH TIME" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="HoursText" Text="0 h" FontSize="34" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/></StackPanel>
+    </Border>
+    <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="12" Padding="18" Margin="5">
+     <StackPanel><TextBlock Text="WATCH SESSIONS" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="SessionsText" Text="0" FontSize="34" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/></StackPanel>
+    </Border>
+    <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="12" Padding="18" Margin="5">
+     <StackPanel><TextBlock Text="TOP GENRE" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="GenreText" Text="—" FontSize="25" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/></StackPanel>
+    </Border>
+   </UniformGrid>
+   <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="12" Padding="18" Margin="5,12,5,5">
+    <StackPanel>
+     <TextBlock Text="YOUR CINEMA SIGNATURE" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,12"/>
+     <TextBlock Text="Most watched actor" Foreground="{DynamicResource TextSecondary}"/>
+     <TextBlock x:Name="ActorText" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,10"/>
+     <TextBlock Text="Favorite director" Foreground="{DynamicResource TextSecondary}"/>
+     <TextBlock x:Name="DirectorText" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,10"/>
+     <TextBlock Text="Highest personal rating" Foreground="{DynamicResource TextSecondary}"/>
+     <TextBlock x:Name="BestMovieText" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/>
+     <TextBlock x:Name="BestRatingText" Foreground="{DynamicResource AccentBrush}" Margin="0,3,0,10"/>
+     <TextBlock Text="Busiest month" Foreground="{DynamicResource TextSecondary}"/>
+     <TextBlock x:Name="MonthText" FontSize="20" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+    </StackPanel>
+   </Border>
+   <TextBlock x:Name="StatusText" Foreground="{DynamicResource TextSecondary}" Margin="5,12,5,0" TextWrapping="Wrap"/>
+  </StackPanel>
+ </ScrollViewer>
+</Window>

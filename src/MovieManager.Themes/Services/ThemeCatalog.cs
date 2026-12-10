@@ -1,0 +1,122 @@
+namespace MovieManager.Themes;
+
+public sealed record ThemeDefinition(string Id, string DisplayName, string ResourceFile, bool IsBuiltIn, bool IsPremium = false);
+
+/// <summary>Stable theme identifiers and semantic resource files shared by desktop and future mobile clients.</summary>
+public sealed class ThemeCatalog
+{
+    public IReadOnlyList<ThemeDefinition> BuiltInThemes { get; } =
+    [
+        new("CinemaNoir", "Cinema Noir · Gold", "Themes/CinemaNoir.xaml", true, true),
+        new("MidnightBluePremium", "Midnight Blue · Premium", "Themes/MidnightBluePremium.xaml", true, true),
+        new("VelvetRed", "Velvet Red · Premium", "Themes/VelvetRed.xaml", true, true),
+        new("OledBlack", "OLED Black · Premium", "Themes/OledBlack.xaml", true, true),
+        new("Dark", "Dark Cinema", "Themes/Dark.xaml", true),
+        new("Light", "Light Minimal", "Themes/Light.xaml", true),
+        new("MidnightBlue", "Midnight Blue", "Themes/MidnightBlue.xaml", true),
+        new("Emerald", "Emerald Studio", "Themes/Emerald.xaml", true),
+        new("Crimson", "Crimson Theater", "Themes/Crimson.xaml", true),
+        new("WarmCinema", "Warm Cinema", "Themes/WarmCinema.xaml", true),
+        new("Graphite", "Graphite Pro", "Themes/Graphite.xaml", true),
+        new("ArcticSilver", "Arctic Silver", "Themes/ArcticSilver.xaml", true, true),
+        new("Amethyst", "Amethyst Velvet", "Themes/Amethyst.xaml", true, true),
+        new("Sakura", "Sakura Blush", "Themes/Sakura.xaml", true, true),
+        new("Forest", "Forest Emerald", "Themes/Forest.xaml", true, true),
+        new("Copper", "Copper Lounge", "Themes/Copper.xaml", true, true),
+        new("Monochrome", "Monochrome Studio", "Themes/Monochrome.xaml", true, true),
+        new("CyberCyan", "Cyber Cyan", "Themes/CyberCyan.xaml", true, true),
+        new("Burgundy", "Burgundy Velvet", "Themes/Burgundy.xaml", true, true),
+        new("DesertDusk", "Desert Dusk", "Themes/DesertDusk.xaml", true, true),
+        new("Aurora", "Aurora Borealis", "Themes/Aurora.xaml", true, true),
+        new("Oceanic", "Oceanic Blue", "Themes/Oceanic.xaml", true, true),
+        new("RoseGold", "Rose Gold Lounge", "Themes/RoseGold.xaml", true, true),
+        new("DeepPurple", "Deep Purple", "Themes/DeepPurple.xaml", true, true),
+        new("Nord", "Nordic Calm", "Themes/Nord.xaml", true),
+        new("ObsidianGold", "Obsidian Gold", "Themes/ObsidianGold.xaml", true),
+        new("RoyalSapphire", "Royal Sapphire", "Themes/RoyalSapphire.xaml", true),
+        new("Champagne", "Champagne", "Themes/Champagne.xaml", true),
+        new("PearlWhite", "Pearl White", "Themes/PearlWhite.xaml", true),
+        new("LavenderMist", "Lavender Mist", "Themes/LavenderMist.xaml", true),
+        new("MintGlass", "Mint Glass", "Themes/MintGlass.xaml", true),
+        new("IvoryPaper", "Ivory Paper", "Themes/IvoryPaper.xaml", true),
+        new("RoseQuartz", "Rose Quartz", "Themes/RoseQuartz.xaml", true),
+        new("GlacierBlue", "Glacier Blue", "Themes/GlacierBlue.xaml", true),
+        new("Mocha", "Mocha Lounge", "Themes/Mocha.xaml", true),
+        new("OliveNight", "Olive Night", "Themes/OliveNight.xaml", true),
+        new("TealLagoon", "Teal Lagoon", "Themes/TealLagoon.xaml", true),
+        new("PlumNight", "Plum Night", "Themes/PlumNight.xaml", true),
+        new("AmberTheater", "Amber Theater", "Themes/AmberTheater.xaml", true),
+        new("RetroVHS", "Retro VHS", "Themes/RetroVHS.xaml", true),
+        new("TerminalGreen", "Terminal Green", "Themes/TerminalGreen.xaml", true),
+        new("SolarizedDark", "Solarized Dark", "Themes/SolarizedDark.xaml", true),
+        new("SolarizedLight", "Solarized Light", "Themes/SolarizedLight.xaml", true),
+        new("HighContrastDark", "High Contrast Dark", "Themes/HighContrastDark.xaml", true),
+        new("HighContrastLight", "High Contrast Light", "Themes/HighContrastLight.xaml", true),
+        new("BlackDiamond", "Black Diamond", "Themes/BlackDiamond.xaml", true),
+        new("RoyalEmerald", "Royal Emerald", "Themes/RoyalEmerald.xaml", true),
+        new("Platinum", "Platinum", "Themes/Platinum.xaml", true),
+        new("ImperialPurple", "Imperial Purple", "Themes/ImperialPurple.xaml", true),
+        new("BlackMarble", "Black Marble", "Themes/BlackMarble.xaml", true),
+        new("IMAXNight", "IMAX Night", "Themes/IMAXNight.xaml", true),
+        new("HollywoodPremiere", "Hollywood Premiere", "Themes/HollywoodPremiere.xaml", true),
+        new("ClassicFilm", "Classic Film", "Themes/ClassicFilm.xaml", true),
+        new("GoldenAge", "Golden Age", "Themes/GoldenAge.xaml", true),
+        new("DriveIn", "Drive-In", "Themes/DriveIn.xaml", true),
+        new("Cyberpunk2077", "Cyberpunk 2077", "Themes/Cyberpunk2077.xaml", true),
+        new("NeonTokyo", "Neon Tokyo", "Themes/NeonTokyo.xaml", true),
+        new("Holographic", "Holographic", "Themes/Holographic.xaml", true),
+        new("MatrixCode", "Matrix Code", "Themes/MatrixCode.xaml", true),
+        new("ElectricViolet", "Electric Violet", "Themes/ElectricViolet.xaml", true),
+        new("Rainforest", "Rainforest", "Themes/Rainforest.xaml", true),
+        new("AutumnLeaves", "Autumn Leaves", "Themes/AutumnLeaves.xaml", true),
+        new("AlpineLake", "Alpine Lake", "Themes/AlpineLake.xaml", true),
+        new("BambooZen", "Bamboo Zen", "Themes/BambooZen.xaml", true),
+        new("VolcanicLava", "Volcanic Lava", "Themes/VolcanicLava.xaml", true),
+        new("Galaxy", "Galaxy", "Themes/Galaxy.xaml", true),
+        new("Nebula", "Nebula", "Themes/Nebula.xaml", true),
+        new("BlackHole", "Black Hole", "Themes/BlackHole.xaml", true),
+        new("LunarSilver", "Lunar Silver", "Themes/LunarSilver.xaml", true),
+        new("MarsColony", "Mars Colony", "Themes/MarsColony.xaml", true),
+        new("SnowWhite", "Snow White", "Themes/SnowWhite.xaml", true),
+        new("Porcelain", "Porcelain", "Themes/Porcelain.xaml", true),
+        new("SandBeige", "Sand Beige", "Themes/SandBeige.xaml", true),
+        new("PaperGray", "Paper Gray", "Themes/PaperGray.xaml", true),
+        new("LightAqua", "Light Aqua", "Themes/LightAqua.xaml", true),
+        new("PeachCream", "Peach Cream", "Themes/PeachCream.xaml", true),
+        new("CottonCandy", "Cotton Candy", "Themes/CottonCandy.xaml", true),
+        new("BabyBlue", "Baby Blue", "Themes/BabyBlue.xaml", true),
+        new("LilacDream", "Lilac Dream", "Themes/LilacDream.xaml", true),
+        new("Pistachio", "Pistachio", "Themes/Pistachio.xaml", true),
+        new("WindowsFluent", "Windows Fluent", "Themes/WindowsFluent.xaml", true),
+        new("macOSMidnight", "macOS Midnight", "Themes/macOSMidnight.xaml", true),
+        new("MaterialYou", "Material You", "Themes/MaterialYou.xaml", true),
+        new("Dracula", "Dracula", "Themes/Dracula.xaml", true),
+        new("TokyoNight", "Tokyo Night", "Themes/TokyoNight.xaml", true),
+        new("RetroArcade", "Retro Arcade", "Themes/RetroArcade.xaml", true),
+        new("Synthwave", "Synthwave", "Themes/Synthwave.xaml", true),
+        new("VintageNewspaper", "Vintage Newspaper", "Themes/VintageNewspaper.xaml", true),
+        new("SepiaCinema", "Sepia Cinema", "Themes/SepiaCinema.xaml", true),
+        new("ClassicComputer", "Classic Computer", "Themes/ClassicComputer.xaml", true),
+        new("FireIce", "Fire & Ice", "Themes/FireIce.xaml", true),
+        new("CoralSunset", "Coral Sunset", "Themes/CoralSunset.xaml", true),
+        new("Espresso", "Espresso", "Themes/Espresso.xaml", true),
+        new("DeepOcean", "Deep Ocean", "Themes/DeepOcean.xaml", true),
+        new("PolarNight", "Polar Night", "Themes/PolarNight.xaml", true),
+        new("ReadingMode", "Reading Mode", "Themes/ReadingMode.xaml", true),
+        new("LowBlueLight", "Low Blue Light", "Themes/LowBlueLight.xaml", true),
+        new("TrueGrayscale", "True Grayscale", "Themes/TrueGrayscale.xaml", true),
+        new("ColorVisionFriendly", "Color Vision Friendly", "Themes/ColorVisionFriendly.xaml", true),
+        new("ArtworkPalette", "Artwork Palette", "Themes/ArtworkPalette.xaml", true)
+    ];
+
+    public static string ResolveId(string? id, string fallback = "Dark") =>
+        new ThemeCatalog().BuiltInThemes.FirstOrDefault(x => string.Equals(x.Id, id, StringComparison.OrdinalIgnoreCase))?.Id ?? fallback;
+
+    public static void ClearDesignPalette()
+    {
+        AdaptiveArtworkPalette.ResetCache();
+        var resources = System.Windows.Application.Current.Resources;
+        foreach (var key in new[] { "AppBackground", "SidebarBackground", "Surface", "SurfaceHover", "BorderColor", "TextPrimary", "TextSecondary", "AccentBrush", "AccentSoftBrush" })
+            if (resources.Contains(key)) resources.Remove(key);
+    }
+}

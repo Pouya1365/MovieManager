@@ -1,0 +1,593 @@
+<Window x:Class="MovieManager.Modules.Metadata.Views.MetadataImportPreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:MovieManager.Modules.Metadata.Views"
+        xmlns:loc="clr-namespace:MovieManager.Localization;assembly=MovieManager.Localization"
+        Title="MovieManager | مرکز ورود و انتخاب اطلاعات" Width="1540" Height="940" MinWidth="1120" MinHeight="740"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}">
+    <Window.Resources>
+        <!-- Styles are local to the import wizard and do not change application-wide themes. -->
+        <Style TargetType="TabItem">
+            <Setter Property="Padding" Value="15,10"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="MinHeight" Value="39"/>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="ColumnHeaderHeight" Value="52"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="CanUserResizeColumns" Value="True"/>
+            <Setter Property="CanUserSortColumns" Value="True"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Padding" Value="10,10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="MinWidth" Value="85"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Background" Value="#253447"/>
+            <Setter Property="BorderBrush" Value="#50647D"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="DataGridCell">
+            <Setter Property="Padding" Value="7,6"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="GroupBox">
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Margin" Value="0,8,0,10"/>
+        </Style>
+
+        <local:MetadataImagePreviewConverter x:Key="MetadataImagePreviewConverter"/>
+        <local:MetadataImagePreviewVisibilityConverter x:Key="MetadataImagePreviewVisibilityConverter"/>
+        <local:MetadataImageValueTextConverter x:Key="MetadataImageValueTextConverter"/>
+        <DataTemplate x:Key="CandidateCellTemplate">
+            <ItemsControl ItemsSource="{Binding}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Vertical"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Margin="3" Padding="7" HorizontalContentAlignment="Stretch"
+                                Tag="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=Item}"
+                                Click="CandidateCell_Click" Background="{DynamicResource SurfaceHover}"
+                                BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" ToolTip="برای انتخاب این مقدار کلیک کنید">
+                            <StackPanel MaxWidth="260">
+                                <local:MetadataRemoteImage x:Name="CandidateRemoteImage" Url="{Binding Value}"
+                                       MaxWidth="225" MaxHeight="145" Stretch="Uniform"
+                                       Visibility="{Binding Value, Converter={StaticResource MetadataImagePreviewVisibilityConverter}}"/>
+                                <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding LoadStatus, ElementName=CandidateRemoteImage}" Visibility="{Binding Visibility, ElementName=CandidateRemoteImage}" TextWrapping="Wrap" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
+                                <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding Value, Converter={StaticResource MetadataImageValueTextConverter}}" TextWrapping="Wrap" MaxWidth="245"
+                                           Foreground="{DynamicResource TextPrimary}" MaxHeight="180"/>
+                                <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding LanguageCode}" FontSize="10" HorizontalAlignment="Right"
+                                           Foreground="{DynamicResource TextSecondary}"/>
+                            </StackPanel>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DataTemplate>
+        <DataTemplate x:Key="TextCandidateCellTemplate">
+            <ItemsControl ItemsSource="{Binding}">
+                <ItemsControl.ItemTemplate><DataTemplate>
+                    <Button Margin="4" Padding="12" HorizontalContentAlignment="Stretch"
+                            Tag="{Binding RelativeSource={RelativeSource AncestorType=DataGridRow}, Path=Item}"
+                            Click="CandidateCell_Click" Background="{DynamicResource SurfaceHover}"
+                            BorderBrush="{DynamicResource BorderColor}" ToolTip="برای انتخاب این منبع کلیک کنید">
+                        <StackPanel>
+                            <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding Provider}" FontWeight="Bold" Foreground="{DynamicResource Accent}" Margin="0,0,0,6"/>
+                            <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding Value}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}"/>
+                        </StackPanel>
+                    </Button>
+                </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DataTemplate>
+    </Window.Resources>
+    <Grid Background="#10131C">
+      <Border IsHitTestVisible="False" Opacity="0.72">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#18283A" Offset="0"/>
+            <GradientStop Color="#11141F" Offset="0.58"/>
+            <GradientStop Color="#251C2B" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.Background>
+      </Border>
+    <Grid Margin="20">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Border Background="#DD25212C" BorderBrush="#665C5365" BorderThickness="1" CornerRadius="16" Padding="20" Margin="0,0,0,14">
+            <StackPanel>
+                <TextBlock Text="مرکز ورود و تطبیق اطلاعات فیلم" FontSize="24" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+                <TextBlock Text="IMDb  ·  TMDB فارسی  ·  TMDB English  ·  Rotten Tomatoes" FontSize="12" Margin="0,5,0,7" Foreground="{DynamicResource TextSecondary}"/>
+                <TextBlock x:Name="IdentityText" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}"/>
+                <Border Background="#172334" CornerRadius="6" Padding="10,7" Margin="0,9,0,0">
+                    <TextBlock x:Name="ImdbRatingSummaryText" TextWrapping="Wrap" Foreground="#F6CC64" FontWeight="Bold" FontSize="14"/>
+                </Border>
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,10">
+            <TextBlock Text="هر منبع ستون مستقل دارد؛ برای انتخاب روی همان مقدار کلیک کنید. تصاویر را پیش‌نمایش کنید و از تب‌های جداگانه رکوردهای مرتبط را بررسی کنید. انتخاب‌ها پیش از تأیید نهایی به کتابخانه اصلی اعمال نمی‌شوند."
+                       TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}"/>
+        </Border>
+        <TabControl x:Name="ImportSteps" Grid.Row="2" SelectionChanged="ImportSteps_SelectionChanged">
+            <TabItem Header="۱ · فیلم" ToolTip="۱. اطلاعات اصلی">
+
+                <DockPanel>
+                    <Border x:Name="PersianTitleEditor" DockPanel.Dock="Top" Padding="10" Margin="0,0,0,8" Background="{DynamicResource Surface}">
+                        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <TextBlock Text="عنوان فارسی (مستقل)" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBox Text="{Binding SelectedValue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FlowDirection="RightToLeft" MinHeight="36" TextWrapping="Wrap" TextChanged="PersianTitle_TextChanged"/>
+                                <TextBlock Text="اگر TMDB ترجمهٔ فارسی نداشت، عنوان دلخواه را اینجا وارد کنید. عنوان انگلیسی تغییر نمی‌کند." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <DataGrid x:Name="FieldsGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                              SelectionUnit="Cell" HeadersVisibility="Column" GridLinesVisibility="All"
+                              Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+                              RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+                              BorderThickness="0" MinRowHeight="48" MinWidth="1710" MaxHeight="650">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="فیلد" Binding="{Binding DisplayName}" Width="190" IsReadOnly="True"/>
+                            <DataGridTemplateColumn Header="IMDb" Width="260"><DataGridTemplateColumn.CellTemplate><DataTemplate><ContentControl Content="{Binding ImdbCandidates}" ContentTemplate="{StaticResource CandidateCellTemplate}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="TMDB انگلیسی" Width="260"><DataGridTemplateColumn.CellTemplate><DataTemplate><ContentControl Content="{Binding TmdbEnglishCandidates}" ContentTemplate="{StaticResource CandidateCellTemplate}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="TMDB فارسی" Width="260"><DataGridTemplateColumn.CellTemplate><DataTemplate><ContentControl Content="{Binding TmdbPersianCandidates}" ContentTemplate="{StaticResource CandidateCellTemplate}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Rotten Tomatoes" Width="240"><DataGridTemplateColumn.CellTemplate><DataTemplate><ContentControl Content="{Binding RottenTomatoesCandidates}" ContentTemplate="{StaticResource CandidateCellTemplate}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="Ollama / ترجمه" Width="240"><DataGridTemplateColumn.CellTemplate><DataTemplate><ContentControl Content="{Binding OllamaCandidates}" ContentTemplate="{StaticResource CandidateCellTemplate}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="مقدار نهایی انتخاب‌شده" Width="260"><DataGridTemplateColumn.CellTemplate><DataTemplate><StackPanel Margin="6"><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding SelectedValue}" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding SelectedProvider}" FontSize="10" Foreground="{DynamicResource TextSecondary}"/></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </ScrollViewer>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="۲ · تصاویر" ToolTip="۲. تصاویر">
+                <DockPanel>
+                    <Border DockPanel.Dock="Top" Background="{DynamicResource Surface}" Padding="10" Margin="0,0,0,8" CornerRadius="8">
+                        <StackPanel>
+                            <TextBlock Text="اگر پوستر فارسی در TMDB موجود نباشد، منبع فارسی خالی می‌ماند؛ پوستر انگلیسی به‌عنوان فارسی نمایش داده نمی‌شود." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,6"/>
+                            <TextBlock Text="آدرس مستقیم پوستر فارسی (HTTPS از image.tmdb.org یا IMDb)" Foreground="{DynamicResource TextPrimary}"/>
+                            <DockPanel Margin="0,5,0,0">
+                                <Button DockPanel.Dock="Right" Content="انتخاب پوستر فارسی" Click="SetPersianPosterUrl_Click" Margin="8,0,0,0" Padding="12,6"/>
+                                <TextBox x:Name="ManualPersianPosterUrl" FlowDirection="LeftToRight" VerticalContentAlignment="Center" MinHeight="32" ToolTip="آدرس مستقیم عکس، نه صفحه وب"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <DataGrid x:Name="ImagesGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" MinWidth="1390" MinRowHeight="230"
+                              Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="نوع تصویر" Binding="{Binding DisplayName}" Width="180"/>
+                            <DataGridTemplateColumn Header="IMDb — پوستر انگلیسی" Width="290"><DataGridTemplateColumn.CellTemplate><DataTemplate><ContentControl Content="{Binding ImdbCandidates}" ContentTemplate="{StaticResource CandidateCellTemplate}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="TMDB — پوستر انگلیسی / Backdrop" Width="290"><DataGridTemplateColumn.CellTemplate><DataTemplate><ContentControl Content="{Binding TmdbEnglishCandidates}" ContentTemplate="{StaticResource CandidateCellTemplate}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="TMDB — پوستر فارسی" Width="290"><DataGridTemplateColumn.CellTemplate><DataTemplate><ContentControl Content="{Binding TmdbPersianCandidates}" ContentTemplate="{StaticResource CandidateCellTemplate}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="انتخاب نهایی" Width="305"><DataGridTemplateColumn.CellTemplate><DataTemplate><StackPanel Margin="6"><local:MetadataRemoteImage x:Name="SelectedRemoteImage" Url="{Binding SelectedValue}" MaxHeight="195" MaxWidth="265" Stretch="Uniform"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding LoadStatus, ElementName=SelectedRemoteImage}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding SelectedProvider}" Foreground="{DynamicResource TextSecondary}"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding SelectedValue, Converter={StaticResource MetadataImageValueTextConverter}}" TextWrapping="Wrap"/></StackPanel></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </ScrollViewer>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="۳ · کالکشن" ToolTip="۳. کالکشن">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+                    <StackPanel Margin="12">
+                        <TextBlock Text="کالکشن رسمی TMDB — اطلاعات و تصاویر مستقل از فیلم" FontSize="19" FontWeight="Bold" Margin="0,0,0,12" Foreground="{DynamicResource TextPrimary}"/>
+                        <TextBlock x:Name="EmptyCollectionMessage" Text="این فیلم کالکشن TMDB ندارد یا اطلاعات کالکشن دریافت نشده است." Visibility="Collapsed" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,10,0,10"/>
+                        <GroupBox x:Name="CollectionPanel" Header="اطلاعات کالکشن" Foreground="{DynamicResource TextPrimary}">
+                            <StackPanel Margin="12">
+                                <TextBlock Text="شناسه TMDB کالکشن" Foreground="{DynamicResource TextSecondary}"/>
+                                <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding TmdbId}" FontWeight="Bold" FontSize="15" Margin="0,2,0,12" Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock Text="نام انگلیسی" Foreground="{DynamicResource TextSecondary}"/>
+                                <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding NameEnglish}" FontWeight="Bold" FontSize="18" TextWrapping="Wrap" Margin="0,2,0,8" Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock Text="نام فارسی" Foreground="{DynamicResource TextSecondary}"/>
+                                <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding NamePersian}" TextWrapping="Wrap" Margin="0,2,0,8" Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding OverviewEnglish}" TextWrapping="Wrap" Margin="0,4,0,8" Foreground="{DynamicResource TextSecondary}"/>
+                                <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding OverviewPersian}" TextWrapping="Wrap" Margin="0,0,0,15" Foreground="{DynamicResource TextSecondary}"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                                        <TextBlock Text="پوستر کالکشن — TMDB" FontWeight="Bold" Margin="0,0,0,7" Foreground="{DynamicResource TextPrimary}"/>
+                                        <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" Padding="8" MinHeight="320" Background="{DynamicResource Surface}">
+                                            <StackPanel><local:MetadataRemoteImage x:Name="CollectionPosterImage" Url="{Binding PosterUrl}" Stretch="Uniform" MaxHeight="420"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding LoadStatus, ElementName=CollectionPosterImage}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}"/></StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="تصویر پس‌زمینه کالکشن (Backdrop) — TMDB" FontWeight="Bold" Margin="0,0,0,7" Foreground="{DynamicResource TextPrimary}"/>
+                                        <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" Padding="8" MinHeight="320" Background="{DynamicResource Surface}">
+                                            <StackPanel><local:MetadataRemoteImage x:Name="CollectionBackdropImage" Url="{Binding BackdropUrl}" Stretch="Uniform" MaxHeight="420"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding LoadStatus, ElementName=CollectionBackdropImage}" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}"/></StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                                <CheckBox Content="ذخیره کالکشن مستقل و ارتباط با این فیلم" IsChecked="{Binding IsSelected, Mode=TwoWay}" Margin="0,15,0,4" Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock Text="شناسه TMDB در رکورد کالکشن و ارتباط فیلم با شناسه داخلی کالکشن ذخیره می‌شود." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}"/>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="۴ · اشخاص" ToolTip="بازیگران، نقش‌ها و عوامل فیلم">
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <Border Padding="10" Margin="0,0,0,8" Background="{DynamicResource Surface}">
+                        <WrapPanel VerticalAlignment="Center">
+                            <TextBlock Text="جست‌وجوی نام، نقش یا سمت" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBox x:Name="PeopleSearchBox" Width="230" Height="34" TextChanged="PeopleSearch_TextChanged" ToolTip="نام فارسی یا انگلیسی، نام نقش و سمت"/>
+                            <ComboBox x:Name="PeopleTypeFilter" Width="130" Margin="10,0" SelectedIndex="0" SelectionChanged="PeopleTypeFilter_Changed">
+                                <ComboBoxItem Content="همهٔ افراد"/><ComboBoxItem Content="بازیگران"/><ComboBoxItem Content="عوامل"/>
+                            </ComboBox>
+                            <CheckBox x:Name="MissingImdbOnlyCheckBox" Content="فقط فاقد شناسه IMDb" Foreground="#FBBF75" VerticalAlignment="Center" Margin="0,0,12,0" Checked="MissingImdbFilter_Changed" Unchecked="MissingImdbFilter_Changed"/>
+                            <TextBlock x:Name="MissingImdbCountText" Foreground="#FBBF75" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <CheckBox x:Name="ShowAllCrewCheckBox" Content="همهٔ عوامل، حتی انتخاب‌نشده‌ها" Foreground="White" VerticalAlignment="Center" Margin="0,0,12,0" Checked="CrewDisplayFilter_Changed" Unchecked="CrewDisplayFilter_Changed"/>
+                            <Button Content="تشخیص و پیوند خودکار افراد تکراری" Click="AutoLinkPeople_Click" Padding="10,6" Margin="8,0" ToolTip="فقط افراد با شناسه IMDb یا TMDB یکسان به هم متصل می‌شوند"/>
+                            <Button Content="یکی‌کردن هویت ردیف‌های انتخاب‌شده" Click="LinkSelectedPeople_Click" Padding="10,6" Margin="3,0" ToolTip="دو یا چند ردیف شخص را با Ctrl انتخاب کنید؛ نقش‌ها جدا باقی می‌مانند"/>
+                            <TextBlock x:Name="PeopleMergeStatus" Text="برای انتخاب چند ردیف، Ctrl را نگه دارید. سمت‌های مختلف حفظ می‌شوند." VerticalAlignment="Center" Foreground="#E9C67D" Margin="8,0" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="PeopleCountText" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+                        </WrapPanel>
+                    </Border>
+                    <Grid Grid.Row="1" FlowDirection="RightToLeft">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="6*" MinWidth="440"/><ColumnDefinition Width="8"/><ColumnDefinition Width="5*" MinWidth="410"/></Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <DataGrid x:Name="CreditsGrid" AutoGenerateColumns="False" CanUserAddRows="False" SelectionMode="Extended" SelectionUnit="FullRow"
+                                      HeadersVisibility="Column" EnableRowVirtualization="True" ScrollViewer.CanContentScroll="True"
+                                      Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+                                <DataGrid.Columns>
+                                    <DataGridTemplateColumn Header="ذخیره" Width="50"><DataGridTemplateColumn.CellTemplate><DataTemplate><CheckBox HorizontalAlignment="Center" IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="شخص" Width="*" MinWidth="170"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                                        <Grid Margin="6"><Grid.ColumnDefinitions><ColumnDefinition Width="48"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <local:MetadataRemoteImage Url="{Binding SelectedProfileUrl}" Width="40" Height="52" Stretch="Uniform"/>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding DisplayName}" FontWeight="Bold" TextWrapping="Wrap"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding NamePersian}" TextWrapping="Wrap"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding CreditTypeLabel}" FontSize="11"/></StackPanel>
+                                        </Grid>
+                                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="وضعیت IMDb" Width="155"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                                        <StackPanel VerticalAlignment="Center" Margin="4">
+                                            <TextBlock Text="⚠ فاقد شناسه IMDb" Foreground="#FBBF75" FontWeight="Bold" TextWrapping="Wrap">
+                                                <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding ImdbIdStatus}" Value="Missing"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+                                            </TextBlock>
+                                            <TextBlock Text="⚠ شناسه IMDb نامعتبر" Foreground="#FB923C" FontWeight="Bold" TextWrapping="Wrap">
+                                                <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding ImdbIdStatus}" Value="Invalid"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding ImdbPersonId}" Foreground="#86EFAC" FlowDirection="LeftToRight">
+                                                <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding ImdbIdStatus}" Value="Valid"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTemplateColumn Header="نقش / سمت در فیلم" Width="*" MinWidth="155"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                                        <StackPanel Margin="8" VerticalAlignment="Center"><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding RoleDisplay}" TextWrapping="Wrap"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding CharacterNamePersian}" TextWrapping="Wrap" FlowDirection="RightToLeft" Foreground="{DynamicResource TextSecondary}"/></StackPanel>
+                                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                    <DataGridTextColumn Header="اتصال هویت" Binding="{Binding SharedIdentityLabel}" IsReadOnly="True" Width="155"/>
+                                    <DataGridTemplateColumn Header="اصلی" Width="50"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                                        <CheckBox IsEnabled="{Binding IsCast}" IsChecked="{Binding IsTopStar, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Checked="FeaturedActor_Checked" HorizontalAlignment="Center" ToolTip="حداکثر سه بازیگر اصلی"/>
+                                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <TextBlock x:Name="PeopleEmptyText" Text="فردی با این فیلتر پیدا نشد." Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                        </Grid>
+                        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Background="#50647D" ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" ToolTip="برای تغییر عرض فهرست و جزئیات، این نوار را به چپ یا راست بکشید"/>
+                        <Border Grid.Column="2" Background="#253044" BorderBrush="#50647D" BorderThickness="1" Padding="12">
+                            <Border.Style><Style TargetType="Border"><Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedItem, ElementName=CreditsGrid}" Value="{x:Null}"><Setter Property="IsEnabled" Value="False"/><Setter Property="Opacity" Value="0.5"/></DataTrigger>
+                            </Style.Triggers></Style></Border.Style>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel DataContext="{Binding SelectedItem, ElementName=CreditsGrid}">
+                            <Border BorderBrush="#51657F" BorderThickness="0,0,0,1" Padding="0,0,0,10" Margin="0,0,0,10">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="115"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="#172334" CornerRadius="8" Margin="0,0,14,0" Padding="5">
+                                        <local:MetadataRemoteImage Url="{Binding SelectedProfileUrl}" Width="88" Height="100" Stretch="Uniform"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="مشخصات فرد انتخاب‌شده" FontSize="17" Foreground="White" FontWeight="Bold"/>
+                                        <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding NameEnglish}" Foreground="White" FontSize="19" FontWeight="Bold" Margin="0,5,0,0"/>
+                                        <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding NamePersian}" Foreground="#BFD4ED" FontSize="15"/>
+                                        <TextBlock Text="نام نقش مربوط به همین فیلم است؛ نام و بیوگرافی مربوط به شخص هستند." Foreground="#C4CFDC" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            <Border Background="#172334" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                                <StackPanel>
+                                    <TextBlock Text="نقش در این فیلم" Foreground="White" FontWeight="Bold" FontSize="15"/>
+                                    <TextBlock Text="نام شخصیت / نقش بازیگر" Foreground="#C4CFDC" Margin="0,8,0,4"/>
+                                    <TextBox Text="{Binding CharacterName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsCast}" MinHeight="38" TextWrapping="Wrap"/>
+                                    <TextBlock Text="نام شخصیت / نقش فارسی" Foreground="#C4CFDC" Margin="0,8,0,4"/>
+                                    <TextBox Text="{Binding CharacterNamePersian, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding IsCast}" FlowDirection="RightToLeft" MinHeight="38" TextWrapping="Wrap"/>
+                                    <TextBlock Text="سمت / شغل عوامل" Foreground="#C4CFDC" Margin="0,8,0,4"/>
+                                    <TextBox Text="{Binding Job, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinHeight="34"/>
+                                    <TextBlock Text="دپارتمان" Foreground="#C4CFDC" Margin="0,8,0,4"/>
+                                    <TextBox Text="{Binding Department, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinHeight="34"/>
+                                    <WrapPanel Margin="0,10,0,0">
+                                        <CheckBox Content="ذخیرهٔ این شخص در عوامل فیلم" IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Foreground="White" Margin="0,0,16,8"/>
+                                        <CheckBox Content="★ بازیگر اصلی (حداکثر ۳ نفر)" IsEnabled="{Binding IsCast}" IsChecked="{Binding IsTopStar, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Checked="FeaturedActor_Checked" Foreground="#F6CC64" Margin="0,0,0,8"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                            <Expander Header="نام، عکس و انتخاب منبع" IsExpanded="False" Foreground="White" Margin="0,0,0,12">
+                                <StackPanel Margin="8">
+                                    <TextBlock Text="نام انگلیسی انتخابی"/><TextBox Text="{Binding NameEnglish, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinHeight="34"/>
+                                    <TextBlock Text="نام فارسی انتخابی" Margin="0,8,0,0"/><TextBox Text="{Binding NamePersian, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinHeight="34"/>
+                                    <TextBlock Text="منبع نام — پیش‌فرض IMDb" Margin="0,8,0,0"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding NameSelectionStatus}" TextWrapping="Wrap" Foreground="#F6CC64"/>
+                                    <ComboBox ItemsSource="{Binding NameSources}" SelectedItem="{Binding SelectedNameSource, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="PersonSource_SelectionChanged"/>
+                                    <TextBlock Text="نام IMDb" Margin="0,8,0,0"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding ImdbNameEnglish}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="نام TMDB" Margin="0,8,0,0"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding TmdbNameEnglish}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="شناسه یا لینک پروفایل IMDb — برای تکمیل شناسهٔ پیدا‌نشده" Margin="0,12,0,4" TextWrapping="Wrap"/>
+                                    <TextBox x:Name="ManualImdbPersonId" Text="{Binding ImdbPersonId, Mode=OneWay}" FlowDirection="LeftToRight" MinHeight="34" ToolTip="nm1234567 یا https://www.imdb.com/name/nm1234567/"/>
+                                    <Button Content="اعمال شناسه و دریافت نام و عکس" Tag="{Binding Text, ElementName=ManualImdbPersonId}" Click="ApplyPersonImdbId_Click" HorizontalAlignment="Left" Margin="0,6,0,0" Padding="10,6"/>
+                                    <Button Content="دریافت تازهٔ نام و عکس IMDb" Click="RetryPersonPhoto_Click" HorizontalAlignment="Left" Margin="0,8,0,6" Padding="10,6"/>
+                                    <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding PersonRefreshStatus}" TextWrapping="Wrap" Foreground="#F6CC64"/>
+                                    <TextBlock Text="لینک مستقیم عکس IMDb (برای زمانی که دریافت خودکار تصویر را پیدا نمی‌کند)" TextWrapping="Wrap" Margin="0,12,0,4"/>
+                                    <TextBox x:Name="ManualImdbPhotoUrl" Text="{Binding ImdbProfileUrl, Mode=OneWay}" FlowDirection="LeftToRight" MinHeight="34" TextWrapping="Wrap" ToolTip="https://m.media-amazon.com/images/M/...@@._V1_.jpg"/>
+                                    <Button Content="اعمال لینک عکس IMDb" Click="ApplyManualImdbPhoto_Click" HorizontalAlignment="Left" Margin="0,6,0,8" Padding="10,6"/>
+                                    <TextBlock Text="منبع عکس — پیش‌فرض IMDb؛ تغییر به TMDB با انتخاب شما" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                    <ComboBox ItemsSource="{Binding ImageSources}" SelectedItem="{Binding SelectedImageSource, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="PersonSource_SelectionChanged"/>
+                                    <UniformGrid Columns="2" Margin="0,10,0,0">
+                                        <StackPanel><TextBlock Text="IMDb"/><local:MetadataRemoteImage x:Name="ImdbPersonPortraitPreview" Url="{Binding ImdbProfileUrl}" Height="110" MaxWidth="100" Stretch="Uniform"/><TextBlock Text="{Binding LoadStatus, ElementName=ImdbPersonPortraitPreview}" TextWrapping="Wrap" Foreground="#F5C987" MaxWidth="230"/></StackPanel>
+                                        <StackPanel><TextBlock Text="TMDB"/><local:MetadataRemoteImage Url="{Binding TmdbProfileUrl}" Height="110" MaxWidth="100" Stretch="Uniform"/></StackPanel>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Expander>
+                            <StackPanel Margin="0,0,0,10">
+                                <TextBlock Text="وضعیت اطلاعات این شخص در پیش‌نمایش" FontWeight="Bold" Foreground="White" Margin="0,0,0,5"/>
+                                <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding ExistingPersonStatus}" Foreground="#86EFAC" FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,7"/>
+                                <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding MissingFieldsSummary}" Foreground="#F5C987" TextWrapping="Wrap" Margin="0,0,0,7"/>
+                                <WrapPanel>
+                                    <Button Content="دریافت مجدد مشخصات از IMDb" Click="RefreshPersonFromImdb_Click" Padding="12,6"/>
+                                    <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding PersonRefreshStatus}" Foreground="#BFE5C5" Margin="12,0,0,0" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                </WrapPanel>
+                                <TextBlock Text="با تأیید شما، اطلاعات تازه IMDb و بیوگرافی فارسی TMDB دریافت می‌شود؛ فقط مقادیر غیرخالی جایگزین می‌شوند و ذخیره تغییرات هنگام تأیید نهایی انجام می‌شود." Foreground="#C4CFDC" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                            </StackPanel>
+                            <Expander Header="اطلاعات شخصی و تاریخ‌ها" IsExpanded="False" Foreground="White" Margin="0,0,0,12"><StackPanel Margin="8">
+                            <TextBlock Text="اطلاعات شخصی — ورود دستی، اگر مقدار دریافت نشده باشد" Foreground="White" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                            <Grid Margin="0,0,0,12">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="16"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,8">
+                                    <TextBlock Text="تاریخ تولد (YYYY-MM-DD)" Foreground="White"/>
+                                    <TextBox Text="{Binding BirthDateText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextChanged="PersonDetails_TextChanged" Height="30"/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,0,8">
+                                    <TextBlock Text="محل تولد" Foreground="White"/>
+                                    <TextBox Text="{Binding PlaceOfBirth, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextChanged="PersonDetails_TextChanged" Height="30"/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,0,8">
+                                    <TextBlock Text="تاریخ فوت (YYYY-MM-DD)" Foreground="White"/>
+                                    <TextBox Text="{Binding DeathDateText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextChanged="PersonDetails_TextChanged" Height="30"/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="1" Grid.Column="2" Margin="0,0,0,8">
+                                    <TextBlock Text="محل فوت (در صورت وجود)" Foreground="White"/>
+                                    <TextBox Text="{Binding PlaceOfDeath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextChanged="PersonDetails_TextChanged" Height="30"/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,0,8">
+                                    <TextBlock Text="دلیل فوت (عنوان انگلیسی؛ IMDb)" Foreground="White"/>
+                                    <TextBox Text="{Binding DeathCause, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextChanged="PersonDeathCause_TextChanged" Height="30" ToolTip="فقط در صورت ارائه صریح در IMDb به‌صورت خودکار پر می‌شود؛ ویرایش دستی مجاز است."/>
+                                    <Button Content="دریافت عنوان انگلیسی از IMDb" Click="FetchEnglishDeathCauseFromImdb_Click" Margin="0,5,0,0" MinHeight="30" HorizontalAlignment="Left" Padding="12,4" ToolTip="فقط عنوان انگلیسی را در صورت خالی بودن دریافت می‌کند؛ عنوان فارسی تغییر نمی‌کند."/>
+                                </StackPanel>
+                                <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,0,0,8">
+                                    <TextBlock Text="دلیل فوت (عنوان فارسی)" Foreground="White"/>
+                                    <TextBox Text="{Binding DeathCauseLocalized, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextChanged="PersonDeathCauseLocalized_TextChanged" Height="30" ToolTip="فقط دستی وارد می‌شود؛ از IMDb دریافت یا ترجمه خودکار نمی‌شود."/>
+                                </StackPanel>
+                            </Grid>
+                            <StackPanel Margin="0,0,0,9">
+                                <TextBlock Text="قد (همراه با واحد؛ مانند 175 cm یا 5 ft 9 in)" Foreground="White"/>
+                                <TextBox Text="{Binding Height, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextChanged="PersonDetails_TextChanged" Height="30"/>
+                            </StackPanel>
+                            </StackPanel></Expander>
+                            <Expander Header="بیوگرافی انگلیسی و فارسی — انتخاب مستقل منبع" IsExpanded="False" Foreground="White" Background="#253044" Padding="6">
+                                <StackPanel>
+                            <TextBlock Text="پروفایل شخص انتخاب‌شده — انتخاب مستقل بیوگرافی و منبع" Foreground="White" FontWeight="Bold" FontSize="14" Margin="0,0,0,8"/>
+                            <WrapPanel Margin="0,0,0,6">
+                                <TextBlock Text="IMDb ID:" Foreground="White" Margin="4,0,6,0"/>
+                                <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding ImdbPersonId, TargetNullValue=—}" Foreground="White" Margin="0,0,22,0"/>
+                                <TextBlock Text="TMDB ID:" Foreground="White" Margin="4,0,6,0"/>
+                                <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding TmdbPersonId, TargetNullValue=—}" Foreground="White"/>
+                            </WrapPanel>
+                                                         <TextBlock Text="بیوگرافی انگلیسی — پیش‌فرض IMDb؛ TMDB فقط با انتخاب شما" Foreground="#E5E7EB" FontWeight="SemiBold" Margin="0,5,0,5"/>
+                             <WrapPanel Margin="0,0,0,6">
+                                 <TextBlock Text="منبع متن انگلیسی:" Foreground="White" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                 <ComboBox Width="145" ItemsSource="{Binding BiographySources}" SelectedItem="{Binding SelectedBiographySource, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="PersonBiographySource_SelectionChanged"/>
+                                 <Button Content="دریافت بیوگرافی IMDb" Click="RetryImdbBiography_Click" Padding="12,5" Margin="8,0,0,0" Background="#34445D" Foreground="White"/>
+                                  <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding BiographySourceStatus}" Foreground="#E7CB92" VerticalAlignment="Center" Margin="8,0,0,0" TextWrapping="Wrap"/>
+                                  <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding PersonRefreshStatus}" Foreground="#9ED8C2" VerticalAlignment="Center" Margin="8,3,0,0" TextWrapping="Wrap"/>
+                             </WrapPanel>
+                             <Button Content="تأیید تغییر بیوگرافی شخص موجود" Click="ConfirmExistingBiographyChange_Click" Padding="10,5" HorizontalAlignment="Left" Margin="0,5,0,5" Background="#34445D" Foreground="White"/>
+                              <TextBox Text="{Binding Biography, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextChanged="PersonDetails_TextChanged" Height="170" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto">
+                                 <TextBox.Style><Style TargetType="TextBox"><Setter Property="IsReadOnly" Value="True"/><Style.Triggers><DataTrigger Binding="{Binding SelectedBiographySource}" Value="دستی"><Setter Property="IsReadOnly" Value="False"/></DataTrigger></Style.Triggers></Style></TextBox.Style>
+                             </TextBox>
+                             <TextBlock Text="بیوگرافی فارسی — TMDB فارسی (در صورت موجود بودن)" Foreground="#E5E7EB" FontWeight="SemiBold" Margin="0,12,0,5"/>
+                             <WrapPanel Margin="0,0,0,6">
+                                 <TextBlock Text="منبع متن فارسی:" Foreground="White" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                 <ComboBox Width="145" ItemsSource="{Binding PersianBiographySources}" SelectedItem="{Binding SelectedPersianBiographySource, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="PersonPersianBiographySource_SelectionChanged"/>
+                                 <TextBlock Text="متن فارسی مستقل ذخیره می‌شود؛ در صورت نبود ترجمه، خالی باقی می‌ماند." Foreground="#E7CB92" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                             </WrapPanel>
+                             <TextBox Text="{Binding BiographyPersian, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" TextChanged="PersonDetails_TextChanged" Height="170" AcceptsReturn="True" TextWrapping="Wrap" FlowDirection="RightToLeft" VerticalScrollBarVisibility="Auto">
+                                 <TextBox.Style><Style TargetType="TextBox"><Setter Property="IsReadOnly" Value="True"/><Style.Triggers><DataTrigger Binding="{Binding SelectedPersianBiographySource}" Value="دستی"><Setter Property="IsReadOnly" Value="False"/></DataTrigger></Style.Triggers></Style></TextBox.Style>
+                             </TextBox>
+
+                                </StackPanel>
+                            </Expander>
+                        </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="۵ · شرکت‌ها" ToolTip="۵. شرکت‌ها">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"><StackPanel>
+                    <TextBlock Text="اگر شرکت‌ها خالی‌اند، منبع TMDB/IMDb داده‌ای برنگردانده است؛ جزئیات خطا را در تب بررسی نهایی بخوانید." TextWrapping="Wrap" Margin="8" Foreground="{DynamicResource TextPrimary}"/>
+                    <GroupBox x:Name="CompaniesPanel" Header="شرکت‌های تولید و پخش — لوگو و نام فارسی/انگلیسی" Margin="0,0,0,10" Foreground="{DynamicResource TextPrimary}">
+                        <DockPanel>
+                          <WrapPanel DockPanel.Dock="Top" Margin="8,4,8,10">
+                            <Button Content="ادغام خودکار شرکت‌های هم‌شناسه" Click="AutoMergeCompanies_Click" Padding="12,7" Margin="0,0,8,0" ToolTip="فقط شناسه‌های قطعی IMDb یا TMDB یکسان را ادغام می‌کند"/>
+                            <Button Content="ادغام شرکت‌های انتخاب‌شده" Click="MergeSelectedCompanies_Click" Padding="12,7" Margin="0,0,8,0" ToolTip="با نگه‌داشتن Ctrl، دو یا چند شرکت را انتخاب و سپس ادغام کنید"/>
+                            <TextBlock x:Name="CompaniesMergeStatus" Text="برای انتخاب چند شرکت Ctrl را نگه دارید؛ شناسه‌های متناقض ادغام نمی‌شوند." VerticalAlignment="Center" Foreground="#E9C67D" TextWrapping="Wrap"/>
+                          </WrapPanel>
+                        <DataGrid x:Name="CompaniesGrid" SelectionMode="Extended" SelectionUnit="FullRow" CellEditEnding="CompaniesGrid_CellEditEnding" AutoGenerateColumns="False" CanUserAddRows="False" MinWidth="2320" MaxHeight="620" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+                            <DataGrid.Columns><DataGridCheckBoxColumn Header="ذخیره" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="65"/><DataGridTemplateColumn Header="لوگو" Width="130"><DataGridTemplateColumn.CellTemplate><DataTemplate><Image Source="{Binding LogoUrl}" Width="100" Height="55" Stretch="Uniform"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTextColumn Header="IMDb ID" Binding="{Binding ImdbId}" IsReadOnly="True" Width="100"/><DataGridTextColumn Header="TMDB ID" Binding="{Binding TmdbId}" IsReadOnly="True" Width="90"/><DataGridTextColumn Header="نام IMDb" Binding="{Binding ImdbNameEnglish}" IsReadOnly="True" Width="170"/><DataGridTextColumn Header="نام TMDB" Binding="{Binding TmdbNameEnglish}" IsReadOnly="True" Width="170"/><DataGridTemplateColumn Header="لوگوی IMDb" Width="100"><DataGridTemplateColumn.CellTemplate><DataTemplate><Image Source="{Binding ImdbLogoUrl}" Width="90" Height="55" Stretch="Uniform"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTemplateColumn Header="لوگوی TMDB" Width="100"><DataGridTemplateColumn.CellTemplate><DataTemplate><Image Source="{Binding TmdbLogoUrl}" Width="90" Height="55" Stretch="Uniform"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTemplateColumn Header="انتخاب نام" Width="105"><DataGridTemplateColumn.CellTemplate><DataTemplate><ComboBox ItemsSource="{Binding SourceOptions}" SelectedItem="{Binding SelectedNameSource, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="CompanySource_SelectionChanged"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTemplateColumn Header="انتخاب لوگو" Width="105"><DataGridTemplateColumn.CellTemplate><DataTemplate><ComboBox ItemsSource="{Binding ImageSourceOptions}" SelectedItem="{Binding SelectedLogoSource, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectionChanged="CompanySource_SelectionChanged"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn><DataGridTextColumn Header="نام انگلیسی" Binding="{Binding NameEnglish, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="False" Width="230"/><DataGridTextColumn Header="نام فارسی" Binding="{Binding NamePersian, UpdateSourceTrigger=PropertyChanged}" IsReadOnly="False" Width="190"/><DataGridTextColumn Header="کشور" Binding="{Binding CountryCode}" IsReadOnly="True" Width="90"/><DataGridTextColumn Header="وب‌سایت" Binding="{Binding Homepage}" IsReadOnly="True" Width="260"/><DataGridTextColumn Header="منبع" Binding="{Binding SourceProvider}" IsReadOnly="True" Width="90"/></DataGrid.Columns>
+                        </DataGrid></DockPanel>
+                    </GroupBox>
+
+                </StackPanel></ScrollViewer>
+            </TabItem>
+            <TabItem Header="۶ · ژانر / کلیدواژه">
+                <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition x:Name="GenreAreaRow" Height="2*" MinHeight="100"/><RowDefinition Height="10"/><RowDefinition x:Name="KeywordAreaRow" Height="3*" MinHeight="130"/></Grid.RowDefinitions>
+                    <DockPanel Margin="8"><ToggleButton x:Name="ExpandGenresButton" DockPanel.Dock="Left" Content="بزرگ‌نمایی ژانرها" Checked="ExpandGenres_Changed" Unchecked="ExpandGenres_Changed" Padding="12,6" ToolTip="نمایش ژانرها در تمام فضای تب؛ با کلیک دوباره بازگردید"/><TextBlock Text="ژانرها — منبع دلخواه را انتخاب کنید" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center" Margin="10,0"/></DockPanel>
+                    <DataGrid Grid.Row="1" x:Name="GenreKeywordGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                              Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}" HeadersVisibility="Column" VerticalScrollBarVisibility="Auto">
+                        <DataGrid.RowStyle><Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="{DynamicResource Surface}"/><Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+                            <Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="{DynamicResource SurfaceHover}"/></Trigger></Style.Triggers>
+                        </Style></DataGrid.RowStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="موجودیت" Binding="{Binding DisplayName}" Width="150"/>
+                            <DataGridTemplateColumn Header="منابع" Width="2*"><DataGridTemplateColumn.CellTemplate><DataTemplate><ContentControl Content="{Binding Candidates}" ContentTemplate="{StaticResource TextCandidateCellTemplate}"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="انتخاب نهایی" Width="*"><DataGridTemplateColumn.CellTemplate><DataTemplate><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding SelectedValue}" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" Margin="8"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <GridSplitter x:Name="GenreKeywordSplitter" Grid.Row="2" Height="8" HorizontalAlignment="Stretch" Background="#50647D" ResizeDirection="Rows" ResizeBehavior="PreviousAndNext" ToolTip="برای تغییر اندازهٔ ژانرها و کلیدواژه‌ها بالا و پایین بکشید"/>
+
+                    <DockPanel x:Name="KeywordArea" Grid.Row="3">                    <DockPanel x:Name="KeywordHeading" DockPanel.Dock="Top" Margin="8"><TextBlock Text="کلیدواژه‌ها" Foreground="{DynamicResource TextPrimary}" FontWeight="Bold"/><Button Content="گزارش بررسی شناسه‌ها" Click="ExportKeywordDiagnostics_Click" Padding="8,4" Margin="8,0" ToolTip="ذخیرهٔ پاسخ دریافتی IMDb برای بررسی شناسه‌های نمایش‌داده‌نشده"/><TextBox x:Name="KeywordSearchBox" Width="200" Margin="12,0" TextChanged="KeywordSearch_TextChanged" ToolTip="جست‌وجوی کلیدواژه یا شناسه؛ مانند gangster"/><TextBlock x:Name="KeywordCountText" Foreground="{DynamicResource TextSecondary}" Margin="12,0" TextWrapping="Wrap"/></DockPanel><DataGrid x:Name="KeywordReferencesGrid" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column"
+                Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+                RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}" MinRowHeight="44">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="ذخیره" Width="65"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <CheckBox HorizontalAlignment="Center" IsEnabled="{Binding CanSelect}" IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                    
+                    <DataGridTextColumn Header="منبع" Binding="{Binding Provider}" IsReadOnly="True" Width="85"/>
+                    <DataGridTemplateColumn Header="شناسهٔ IMDb" Width="145"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding ExternalId, TargetNullValue=—}" FlowDirection="LeftToRight" TextWrapping="Wrap" Margin="8"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="کلیدواژه" Width="2*" MinWidth="180"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding Name}" TextWrapping="Wrap" Margin="8"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="وضعیت" Width="*" MinWidth="180"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding IdentityStatus}" TextWrapping="Wrap" Margin="8"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid></DockPanel>
+                </Grid>
+            </TabItem>
+            <TabItem Header="۷ · مکان / کشور / زبان">
+                <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <TextBlock Margin="10" TextWrapping="Wrap" Text="کشورها و زبان‌ها با کد ISO و مکان‌ها با شناسهٔ منبع تطبیق داده می‌شوند. موارد بدون شناسهٔ معتبر ذخیره نمی‌شوند. برای کنار گذاشتن هر مورد، تیک ذخیره را بردارید."/>
+                    <Grid Grid.Row="1"><DataGrid x:Name="GeographyGrid" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column"
+                Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+                RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}" MinRowHeight="52">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="ذخیره" Width="65"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <CheckBox HorizontalAlignment="Center" IsEnabled="{Binding CanSelect}" IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                    <DataGridTextColumn Header="نوع" Binding="{Binding KindLabel}" IsReadOnly="True" Width="125"/>
+                    <DataGridTextColumn Header="منبع" Binding="{Binding Provider}" IsReadOnly="True" Width="85"/>
+                    <DataGridTemplateColumn Header="شناسهٔ منبع / کد ISO" Width="210"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding ExternalId, TargetNullValue=—}" FlowDirection="LeftToRight" TextWrapping="Wrap" Margin="8"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="نام" Width="2*" MinWidth="240"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding Name}" TextWrapping="Wrap" Margin="8"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="وضعیت شناسه" Width="*" MinWidth="190"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                        <TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding IdentityStatus}" TextWrapping="Wrap" Margin="8"/>
+                    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid></Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="۸ · جوایز" ToolTip="جوایز و نامزدی‌های IMDb">
+                <DockPanel Margin="8">
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                        <WrapPanel>
+                            <Button x:Name="FetchDetailedAwardsButton" Content="دریافت جزئیات جوایز IMDb" Click="FetchDetailedAwards_Click" Padding="16,9" Margin="0,0,12,0"/>
+                            <TextBlock x:Name="DetailedAwardsStatus" VerticalAlignment="Center" TextWrapping="Wrap" Text="جزئیات جوایز در حال بررسی است..."/>
+                        </WrapPanel>
+                        <DataGrid x:Name="AwardsGrid" Margin="0,10,0,0" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True" MaxHeight="250" MinRowHeight="34" MinWidth="650"
+                                  Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="شمارنده" Binding="{Binding DisplayName}" Width="2*"/>
+                                <DataGridTextColumn Header="آمار رسمی IMDb" Binding="{Binding SelectedValue, TargetNullValue=—}" Width="*"/>
+                                <DataGridTextColumn Header="تعداد رکوردهای دریافت‌شده" Binding="{Binding ReceivedAwardCount, TargetNullValue=—}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                    <DataGrid x:Name="DetailedAwardsGrid" AutoGenerateColumns="False" CanUserAddRows="False" MinWidth="950" MinRowHeight="42"
+                              Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="ذخیره" Width="65"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                                <CheckBox HorizontalAlignment="Center" IsChecked="{Binding IsSelected, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                            </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                            <DataGridTextColumn Header="جایزه" Binding="{Binding AwardText}" IsReadOnly="True" Width="2*"/>
+                            <DataGridTextColumn Header="جشنواره" Binding="{Binding AwardOrganization}" IsReadOnly="True" Width="*"/>
+                            <DataGridTextColumn Header="بخش" Binding="{Binding Category}" IsReadOnly="True" Width="2*"/>
+                            <DataGridTextColumn Header="سال" Binding="{Binding Year}" IsReadOnly="True" Width="90"/>
+                            <DataGridTextColumn Header="دریافت‌کننده" Binding="{Binding Recipient}" IsReadOnly="True" Width="*"/>
+                            <DataGridTextColumn Header="توضیحات نامزدی" Binding="{Binding NominationDetail}" IsReadOnly="True" Width="2*"/><DataGridTextColumn Header="نتیجه" Binding="{Binding Outcome}" IsReadOnly="True" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+            <TabItem Header="۹ · شعارها" ToolTip="۹. شعارها و ترجمه‌ها">
+                <DataGrid x:Name="TaglinesGrid" AutoGenerateColumns="False" CanUserAddRows="False" MinWidth="970" MinRowHeight="58"
+                          Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+                          RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="شعار و زبان" Binding="{Binding DisplayName}" IsReadOnly="True" Width="250"/>
+                        <DataGridTemplateColumn Header="منبع / مقدار اصلی" Width="480"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+                            <ContentControl Content="{Binding Candidates}" ContentTemplate="{StaticResource CandidateCellTemplate}"/>
+                        </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+                        <DataGridTextColumn Header="انتخاب یا ترجمه دستی" Binding="{Binding SelectedValue, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" Width="380"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            <TabItem Header="۱۰ · انتشار" ToolTip="۱۰. تاریخ‌های انتشار">
+                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="تاریخ اصلی و تاریخ‌های انتشار IMDb — منبع هر مقدار را پیش از ذخیره انتخاب کنید."
+                                   TextWrapping="Wrap" Margin="0,0,0,10" Foreground="{DynamicResource TextSecondary}"/>
+                        <DataGrid x:Name="ReleaseDatesGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                                  IsReadOnly="True" MinWidth="950" MinRowHeight="60"
+                                  Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+                                  RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="نوع تاریخ" Binding="{Binding DisplayName}" Width="230"/>
+                                <DataGridTemplateColumn Header="تاریخ‌های موجود و انتخاب منبع" Width="530">
+                                    <DataGridTemplateColumn.CellTemplate><DataTemplate>
+                                        <ContentControl Content="{Binding Candidates}" ContentTemplate="{StaticResource CandidateCellTemplate}"/>
+                                    </DataTemplate></DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="مقدار انتخاب‌شده" Binding="{Binding SelectedValue}" Width="230"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="۱۱ · بررسی نهایی" ToolTip="۱۱. بررسی نهایی">
+                <ScrollViewer><StackPanel>
+                    <GroupBox Header="بررسی پیش از ذخیره" Foreground="{DynamicResource TextPrimary}" Margin="8">
+                        <StackPanel Margin="10">
+                            <TextBlock x:Name="PreSaveStatus" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                            <ItemsControl x:Name="PreSaveErrors"><ItemsControl.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,4" Foreground="{DynamicResource TextPrimary}" loc:LocalizationRuntime.PreserveText="True"/></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                            <WrapPanel Margin="0,8,0,0">
+                                <Button Content="بررسی دوباره" Click="CheckBeforeSave_Click" Padding="12,6" Margin="4"/>
+                                <Button x:Name="FixPeopleButton" Content="رفتن به شخص با نام ناقص" Click="FixPeopleBeforeSave_Click" Padding="12,6" Margin="4" Visibility="Collapsed"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </GroupBox>
+                    <TextBlock Text="شناسه‌های منابع" FontSize="17" FontWeight="Bold" Margin="8"/><TextBlock Text="IMDb ID"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding ImdbId}" Margin="4,0,4,12"/><TextBlock Text="TMDB ID"/><TextBlock loc:LocalizationRuntime.PreserveText="True" Text="{Binding TmdbId}" Margin="4,0,4,12"/><GroupBox Header="هشدارها و اطلاعات ناقص" Foreground="{DynamicResource TextPrimary}"><ListBox x:Name="WarningsList" MaxHeight="400" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"/></GroupBox></StackPanel></ScrollViewer>
+            </TabItem>
+        </TabControl>
+        <Border Grid.Row="3" Padding="12" Margin="0,12,0,0" CornerRadius="8" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1">
+          <DockPanel LastChildFill="False">
+            <TextBlock DockPanel.Dock="Left" Text="پیش از ذخیره نهایی، انتخاب هر بخش را بررسی کنید." VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="360" Foreground="{DynamicResource TextSecondary}"/>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="PreviousStepButton" Content="مرحله قبل" Width="120" Margin="0,0,8,0" Click="PreviousStep_Click"/>
+            <Button x:Name="NextStepButton" Content="ذخیره مرحله و ادامه" Width="190" Margin="0,0,8,0" Click="NextStep_Click"/>
+            <Button Content="ذخیره پیش‌نویس و خروج" Width="190" Margin="0,0,8,0" Click="SaveDraftAndClose_Click"/>
+            <Button x:Name="ConfirmButton" Content="تأیید نهایی و ذخیره فیلم" Width="220" Padding="10,8" FontWeight="Bold" Click="Confirm_Click"/>
+            </StackPanel>
+          </DockPanel>
+        </Border>
+    </Grid>
+    </Grid>
+</Window>

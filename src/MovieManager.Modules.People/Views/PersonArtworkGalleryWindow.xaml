@@ -1,0 +1,106 @@
+<Window x:Class="MovieManager.Modules.People.Views.PersonArtworkGalleryWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Actor Image Gallery" Height="760" Width="1080" MinHeight="620" MinWidth="850"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+   </ResourceDictionary.MergedDictionaries>
+   <ScaleTransform x:Key="AdvancedGalleryScale" ScaleX="1" ScaleY="1"/>
+   <DataTemplate x:Key="WallTemplate">
+    <Border LayoutTransform="{DynamicResource AdvancedGalleryScale}" Width="155" Margin="7" Padding="7" CornerRadius="8" Background="{DynamicResource Surface}"
+            BorderBrush="{DynamicResource BorderColor}" BorderThickness="1">
+     <StackPanel>
+      <Image Source="{Binding Thumbnail}" Height="190" Stretch="Uniform"/>
+      <TextBlock Text="{Binding SourceProvider}" FontWeight="SemiBold" Margin="0,7,0,2"/>
+      <TextBlock Text="{Binding Width}" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
+      <TextBlock Text="{Binding IsPrimary, StringFormat=Primary: {0}}" FontSize="10" Foreground="#16A34A"/>
+     </StackPanel>
+    </Border>
+   </DataTemplate>
+   <DataTemplate x:Key="LargeTemplate">
+    <Border LayoutTransform="{DynamicResource AdvancedGalleryScale}" Width="215" Margin="7" Padding="7" CornerRadius="8" Background="{DynamicResource Surface}"
+            BorderBrush="{DynamicResource BorderColor}" BorderThickness="1">
+     <StackPanel>
+      <Image Source="{Binding Thumbnail}" Height="260" Stretch="Uniform"/>
+      <TextBlock Text="{Binding SourceProvider}" FontWeight="SemiBold" Margin="0,7,0,2"/>
+      <TextBlock Text="{Binding Width}" FontSize="10" Foreground="{DynamicResource TextSecondary}"/>
+      <TextBlock Text="{Binding IsPrimary, StringFormat=Primary: {0}}" FontSize="10" Foreground="#16A34A"/>
+     </StackPanel>
+    </Border>
+   </DataTemplate>
+   <DataTemplate x:Key="CompactTemplate">
+    <Border LayoutTransform="{DynamicResource AdvancedGalleryScale}" Width="105" Margin="4" Padding="4" CornerRadius="7" Background="{DynamicResource Surface}">
+     <StackPanel>
+      <Image Source="{Binding Thumbnail}" Height="125" Stretch="Uniform"/>
+      <TextBlock Text="{Binding SourceProvider}" FontSize="10" Margin="0,4,0,0"/>
+     </StackPanel>
+    </Border>
+   </DataTemplate>
+   <DataTemplate x:Key="ListTemplate">
+    <Border LayoutTransform="{DynamicResource AdvancedGalleryScale}" Margin="3" Padding="7" CornerRadius="6" Background="{DynamicResource Surface}">
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="65"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Image Source="{Binding Thumbnail}" Width="54" Height="68" Stretch="Uniform"/>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+       <TextBlock Text="{Binding SourceProvider}" FontWeight="SemiBold"/>
+       <TextBlock Text="{Binding LocalPath}" FontSize="10" Foreground="{DynamicResource TextSecondary}" TextTrimming="CharacterEllipsis"/>
+       <TextBlock Text="{Binding Sha256}" FontSize="9" Foreground="{DynamicResource TextSecondary}"/>
+      </StackPanel>
+     </Grid>
+    </Border>
+   </DataTemplate>
+  </ResourceDictionary>
+ </Window.Resources>
+ <Grid Margin="20">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel>
+   <TextBlock x:Name="PersonTitle" Text="Actor Image Gallery" FontSize="24" FontWeight="Bold"/>
+   <TextBlock Text="گالری تصاویر پروفایل، انتخاب تصویر اصلی و مدیریت تصاویر شخصی"
+              Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,12" TextWrapping="Wrap"/>
+  </StackPanel>
+  <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="8" Padding="9" Margin="0,0,0,10">
+   <WrapPanel>
+    <Button Content="Download from TMDB" Style="{StaticResource PrimaryButton}" Click="Download_Click" Margin="0,0,8,0"/>
+    <Button Content="Add local images" Style="{StaticResource SecondaryButton}" Click="AddLocal_Click" Margin="0,0,14,0"/>
+    <TextBlock Text="Display:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+    <ComboBox x:Name="LayoutBox" Width="140" SelectedIndex="0" Padding="5" SelectionChanged="Layout_Changed">
+     <ComboBoxItem Content="Profile wall"/><ComboBoxItem Content="Compact grid"/><ComboBoxItem Content="List"/>
+     <ComboBoxItem Content="Carousel"/><ComboBoxItem Content="Large gallery"/>
+    </ComboBox>
+   </WrapPanel>
+  </Border>
+  <Grid Grid.Row="2">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="230"/></Grid.ColumnDefinitions>
+   <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+           BorderThickness="1" CornerRadius="8" Padding="7" Margin="0,0,10,0">
+    <ListBox x:Name="GalleryList" BorderThickness="0" Background="Transparent"
+             SelectionChanged="Gallery_SelectionChanged"
+             ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+     <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+     <ListBox.ItemTemplate><StaticResource ResourceKey="WallTemplate"/></ListBox.ItemTemplate>
+    </ListBox>
+   </Border>
+   <Border Grid.Column="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+           BorderThickness="1" CornerRadius="8" Padding="11">
+    <StackPanel>
+     <TextBlock Text="Preview" FontSize="17" FontWeight="Bold" Margin="0,0,0,9"/>
+     <Border Height="250" Background="{DynamicResource SurfaceHover}" CornerRadius="7">
+      <Image x:Name="PreviewImage" Stretch="Uniform"/>
+     </Border>
+     <TextBlock x:Name="SelectedInfo" Text="Select an image." TextWrapping="Wrap"
+                Foreground="{DynamicResource TextSecondary}" Margin="0,10,0,12"/>
+     <Button Content="Set as primary" Style="{StaticResource PrimaryButton}" Click="SetPrimary_Click" Margin="0,0,0,7"/>
+     <Button Content="Delete image" Style="{StaticResource SecondaryButton}" Click="Delete_Click"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <DockPanel Grid.Row="3" Margin="0,10,0,0">
+   <TextBlock x:Name="StatusText" Text="Ready." Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+   <Button Content="Close" Style="{StaticResource SecondaryButton}" IsCancel="True" DockPanel.Dock="Right"/>
+  </DockPanel>
+ </Grid>
+</Window>

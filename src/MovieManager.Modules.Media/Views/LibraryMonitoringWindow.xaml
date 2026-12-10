@@ -1,0 +1,274 @@
+<Window x:Class="MovieManager.Modules.Media.Views.LibraryMonitoringWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Smart Library Monitoring" Height="860" Width="1500" MinHeight="680" MinWidth="1120"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+ </ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+ <Grid Margin="22"><Grid.RowDefinitions>
+  <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+ </Grid.RowDefinitions>
+ <StackPanel Margin="0,0,0,14">
+  <TextBlock Text="Smart Library Monitoring &amp; Auto Maintenance" FontSize="25" FontWeight="Bold"/>
+  <TextBlock Text="Watch enabled library folders, detect file changes and missing media, verify hashes, discover new subtitles, and generate daily health reports."
+   Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+ </StackPanel>
+ <Grid Grid.Row="1" Margin="0,0,0,12">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+  <StackPanel>
+   <TextBlock x:Name="MonitorStatusText" Text="Monitoring is stopped." FontWeight="SemiBold"/>
+   <TextBlock x:Name="LastScanText" Text="No scan has been recorded." Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0"/>
+  </StackPanel>
+  <StackPanel Grid.Column="1" Orientation="Horizontal">
+   <Button Content="Scan now" Style="{StaticResource SecondaryButton}" Click="Scan_Click" Margin="0,0,8,0"/>
+   <Button Content="Refresh" Style="{StaticResource SecondaryButton}" Click="Refresh_Click"/>
+  </StackPanel>
+ </Grid>
+ <Grid Grid.Row="2"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <UniformGrid Columns="5" Margin="0,0,0,12">
+   <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+    <StackPanel><TextBlock Text="Open issues" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="IssuesCount" Text="0" FontSize="23" FontWeight="Bold"/></StackPanel>
+   </Border>
+   <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+    <StackPanel><TextBlock Text="New files" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="NewCount" Text="0" FontSize="23" FontWeight="Bold"/></StackPanel>
+   </Border>
+   <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+    <StackPanel><TextBlock Text="Missing" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="MissingCount" Text="0" FontSize="23" FontWeight="Bold"/></StackPanel>
+   </Border>
+   <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+    <StackPanel><TextBlock Text="Changed" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="ChangedCount" Text="0" FontSize="23" FontWeight="Bold"/></StackPanel>
+   </Border>
+   <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="12">
+    <StackPanel><TextBlock Text="Subtitles" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="SubtitleCount" Text="0" FontSize="23" FontWeight="Bold"/></StackPanel>
+   </Border>
+  </UniformGrid>
+  <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+   BorderThickness="1" CornerRadius="10" Padding="8">
+   <TabControl>
+    <TabItem Header="Maintenance queue">
+     <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,8">
+       <TextBlock Text="Issues are informational. Files are never changed automatically."
+        Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+       <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <Button Content="Mark reviewed" Style="{StaticResource SecondaryButton}"
+         Click="AcknowledgeSelected_Click" Margin="0,0,8,0"/>
+        <Button Content="Open selected location" Style="{StaticResource SecondaryButton}"
+         Click="OpenSelected_Click"/>
+       </StackPanel>
+      </DockPanel>
+      <DataGrid x:Name="FilesGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False"
+       IsReadOnly="True" SelectionMode="Single" Background="{DynamicResource Surface}"
+       Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}"
+       AlternatingRowBackground="{DynamicResource SurfaceHover}" BorderThickness="0" GridLinesVisibility="Horizontal">
+       <DataGrid.Columns>
+        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="125"/>
+        <DataGridTextColumn Header="Kind" Binding="{Binding Kind}" Width="105"/>
+        <DataGridTextColumn Header="Size" Binding="{Binding SizeDisplay}" Width="95"/>
+        <DataGridTextColumn Header="Catalogued" Binding="{Binding IsCatalogued}" Width="85"/>
+        <DataGridTextColumn Header="Reviewed" Binding="{Binding IsAcknowledged}" Width="80"/>
+        <DataGridTextColumn Header="Last modified (UTC)" Binding="{Binding LastWriteUtc, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}" Width="150"/>
+        <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="2*"/>
+        <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="2*"/>
+       </DataGrid.Columns>
+      </DataGrid>
+     </Grid>
+    </TabItem>
+    <TabItem Header="Filesystem events">
+     <DataGrid x:Name="EventsGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+      Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+      RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+      BorderThickness="0" GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Time (UTC)" Binding="{Binding OccurredUtc, StringFormat={}{0:yyyy-MM-dd HH:mm:ss}}" Width="155"/>
+       <DataGridTextColumn Header="Event" Binding="{Binding ChangeType}" Width="110"/>
+       <DataGridTextColumn Header="Kind" Binding="{Binding Kind}" Width="100"/>
+       <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="*"/>
+       <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="2*"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </TabItem>
+    <TabItem Header="Predictive intelligence">
+     <Grid Margin="4"><Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+     </Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,10">
+       <StackPanel>
+        <TextBlock x:Name="IntelligenceScoreText" Text="Health score: not analyzed" FontSize="22" FontWeight="Bold"/>
+        <TextBlock x:Name="IntelligenceSummaryText" Text="Analyze the library to calculate capacity and integrity insights."
+         Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+       </StackPanel>
+       <Button Content="Analyze health" Style="{StaticResource PrimaryButton}" Click="AnalyzeHealth_Click"
+        DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0"/>
+      </DockPanel>
+      <UniformGrid Grid.Row="1" Columns="3" Margin="0,0,0,10">
+       <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,8,0">
+        <StackPanel><TextBlock Text="Critical" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="CriticalFindingsText" Text="0" FontSize="20" FontWeight="Bold"/></StackPanel>
+       </Border>
+       <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,8,0">
+        <StackPanel><TextBlock Text="Warnings" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="WarningFindingsText" Text="0" FontSize="20" FontWeight="Bold"/></StackPanel>
+       </Border>
+       <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="10">
+        <StackPanel><TextBlock Text="Information" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="InfoFindingsText" Text="0" FontSize="20" FontWeight="Bold"/></StackPanel>
+       </Border>
+      </UniformGrid>
+      <Grid Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition Width="1.05*"/><ColumnDefinition Width="1.4*"/></Grid.ColumnDefinitions>
+       <DataGrid x:Name="RootHealthGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+        Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+        RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+        BorderThickness="0" GridLinesVisibility="Horizontal" Margin="0,0,8,0">
+        <DataGrid.Columns>
+         <DataGridTextColumn Header="Library" Binding="{Binding DisplayName}" Width="*"/>
+         <DataGridTextColumn Header="Library size" Binding="{Binding LibrarySizeDisplay}" Width="100"/>
+         <DataGridTextColumn Header="Free" Binding="{Binding FreePercent, StringFormat={}{0:0.0}%}" Width="70"/>
+         <DataGridTextColumn Header="Capacity" Binding="{Binding CapacityStatus}" Width="105"/>
+         <DataGridTextColumn Header="Daily growth" Binding="{Binding DailyGrowthDisplay}" Width="110"/>
+         <DataGridTextColumn Header="Days to threshold" Binding="{Binding DaysToThresholdDisplay}" Width="105"/>
+        </DataGrid.Columns>
+       </DataGrid>
+       <DataGrid x:Name="FindingsGrid" Grid.Column="1" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+        Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+        RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+        BorderThickness="0" GridLinesVisibility="Horizontal">
+        <DataGrid.Columns>
+         <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="85"/>
+         <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="115"/>
+         <DataGridTextColumn Header="Finding" Binding="{Binding Title}" Width="*"/>
+         <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="2*"/>
+         <DataGridTextColumn Header="Recommendation" Binding="{Binding Recommendation}" Width="2*"/>
+        </DataGrid.Columns>
+       </DataGrid>
+      </Grid>
+      <TextBlock x:Name="IntelligenceLimitationsText" Grid.Row="3" TextWrapping="Wrap"
+       Foreground="{DynamicResource TextSecondary}" Margin="0,10,0,0"/>
+     </Grid>
+    </TabItem>
+    <TabItem Header="Duplicate &amp; storage optimization">
+     <Grid Margin="4"><Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+     </Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,10">
+       <StackPanel>
+        <TextBlock x:Name="DuplicateSummaryText" Text="Duplicate analysis has not been run." FontSize="17" FontWeight="SemiBold"/>
+        <TextBlock x:Name="DuplicateDetailText" Text="Exact content is identified by SHA-256. Alternate versions are grouped by catalog relationship."
+         Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+       </StackPanel>
+       <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+        <Button Content="Analyze duplicates" Style="{StaticResource PrimaryButton}" Click="DuplicateScan_Click" Margin="0,0,8,0"/>
+        <Button Content="Export preview" Style="{StaticResource SecondaryButton}" Click="ExportDuplicatePreview_Click"/>
+       </StackPanel>
+      </DockPanel>
+      <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,10">
+       <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="9" Margin="0,0,7,0">
+        <StackPanel><TextBlock Text="Files inspected" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="DuplicateFilesCount" Text="0" FontSize="19" FontWeight="Bold"/></StackPanel>
+       </Border>
+       <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="9" Margin="0,0,7,0">
+        <StackPanel><TextBlock Text="Exact video groups" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="ExactVideoCount" Text="0" FontSize="19" FontWeight="Bold"/></StackPanel>
+       </Border>
+       <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="9" Margin="0,0,7,0">
+        <StackPanel><TextBlock Text="Alternate versions" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="AlternateVersionCount" Text="0" FontSize="19" FontWeight="Bold"/></StackPanel>
+       </Border>
+       <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="9" Margin="0,0,7,0">
+        <StackPanel><TextBlock Text="Subtitle groups" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="DuplicateSubtitleCount" Text="0" FontSize="19" FontWeight="Bold"/></StackPanel>
+       </Border>
+       <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="9">
+        <StackPanel><TextBlock Text="Potential recovery" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="PotentialRecoveryText" Text="0 MB" FontSize="19" FontWeight="Bold"/></StackPanel>
+       </Border>
+      </UniformGrid>
+      <TabControl Grid.Row="2">
+       <TabItem Header="Duplicate groups">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.05*"/><ColumnDefinition Width="1.4*"/></Grid.ColumnDefinitions>
+         <DataGrid x:Name="DuplicateGroupsGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+          SelectionMode="Single" SelectionChanged="DuplicateGroup_SelectionChanged"
+          Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+          RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+          BorderThickness="0" GridLinesVisibility="Horizontal" Margin="0,0,8,0">
+          <DataGrid.Columns>
+           <DataGridTextColumn Header="Type" Binding="{Binding GroupType}" Width="125"/>
+           <DataGridTextColumn Header="Group" Binding="{Binding Title}" Width="*"/>
+           <DataGridTextColumn Header="Files" Binding="{Binding FileCount}" Width="55"/>
+           <DataGridTextColumn Header="Potential recovery" Binding="{Binding ReclaimableDisplay}" Width="115"/>
+          </DataGrid.Columns>
+         </DataGrid>
+         <Grid Grid.Column="1"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <StackPanel Margin="0,0,0,8">
+           <TextBlock x:Name="DuplicateGroupRecommendationText" Text="Select a group to review its suggested keep-copy and candidates."
+            FontWeight="SemiBold" TextWrapping="Wrap"/>
+           <TextBlock x:Name="DuplicateKeepPathText" Text="" Foreground="{DynamicResource TextSecondary}"
+            TextWrapping="Wrap" Margin="0,5,0,0"/>
+          </StackPanel>
+          <DataGrid x:Name="DuplicateCandidatesGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+           Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+           RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+           BorderThickness="0" GridLinesVisibility="Horizontal">
+           <DataGrid.Columns>
+            <DataGridTextColumn Header="Keep?" Binding="{Binding RecommendedToKeep}" Width="55"/>
+            <DataGridTextColumn Header="Title" Binding="{Binding MediaLabel}" Width="*"/>
+            <DataGridTextColumn Header="Size" Binding="{Binding SizeDisplay}" Width="85"/>
+            <DataGridTextColumn Header="Resolution" Binding="{Binding Resolution}" Width="85"/>
+            <DataGridTextColumn Header="Reason" Binding="{Binding RecommendationReason}" Width="2*"/>
+            <DataGridTextColumn Header="Path" Binding="{Binding FilePath}" Width="2*"/>
+           </DataGrid.Columns>
+          </DataGrid>
+         </Grid>
+        </Grid>
+       </TabItem>
+       <TabItem Header="Uncatalogued videos">
+        <DataGrid x:Name="UncataloguedGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+         Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+         RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+         BorderThickness="0" GridLinesVisibility="Horizontal">
+         <DataGrid.Columns>
+          <DataGridTextColumn Header="File" Binding="{Binding MediaLabel}" Width="*"/>
+          <DataGridTextColumn Header="Size" Binding="{Binding SizeDisplay}" Width="90"/>
+          <DataGridTextColumn Header="Hash" Binding="{Binding Sha256}" Width="2*"/>
+          <DataGridTextColumn Header="Path" Binding="{Binding FilePath}" Width="3*"/>
+         </DataGrid.Columns>
+        </DataGrid>
+       </TabItem>
+       <TabItem Header="Warnings">
+        <TextBox x:Name="DuplicateWarningsText" IsReadOnly="True" TextWrapping="Wrap"
+         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+         Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+         BorderThickness="0" Padding="10"/>
+       </TabItem>
+      </TabControl>
+      <TextBlock Grid.Row="3" Text="Analysis is read-only. Recovery values are estimates; alternate versions are not exact duplicates. No file is deleted or moved."
+       Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,9,0,0"/>
+     </Grid>
+    </TabItem>
+    <TabItem Header="Daily health reports">
+     <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <TextBlock Text="One JSON report is saved per day under Reports/LibraryMonitoring/Daily."
+       Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,8" TextWrapping="Wrap"/>
+      <DataGrid x:Name="ReportsGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+       Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+       RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+       BorderThickness="0" GridLinesVisibility="Horizontal">
+       <DataGrid.Columns>
+        <DataGridTextColumn Header="Date" Binding="{Binding ReportDate, StringFormat={}{0:yyyy-MM-dd}}" Width="110"/>
+        <DataGridTextColumn Header="Files" Binding="{Binding FilesScanned}" Width="80"/>
+        <DataGridTextColumn Header="New videos" Binding="{Binding NewFiles}" Width="90"/>
+        <DataGridTextColumn Header="New subtitles" Binding="{Binding NewSubtitles}" Width="105"/>
+        <DataGridTextColumn Header="Missing" Binding="{Binding MissingFiles}" Width="85"/>
+        <DataGridTextColumn Header="Changed" Binding="{Binding ChangedFiles}" Width="85"/>
+        <DataGridTextColumn Header="Unstable" Binding="{Binding UnstableFiles}" Width="85"/>
+        <DataGridTextColumn Header="Errors" Binding="{Binding ScanErrors}" Width="75"/>
+        <DataGridTextColumn Header="Summary" Binding="{Binding Summary}" Width="*"/>
+       </DataGrid.Columns>
+      </DataGrid>
+     </Grid>
+    </TabItem>
+   </TabControl>
+  </Border>
+ </Grid>
+ <DockPanel Grid.Row="3" Margin="0,10,0,0">
+  <TextBlock x:Name="FooterStatusText" Text="No files have been modified." Foreground="{DynamicResource TextSecondary}"
+   TextWrapping="Wrap" VerticalAlignment="Center"/>
+  <Button Content="Close" Style="{StaticResource SecondaryButton}" IsCancel="True"
+   DockPanel.Dock="Right" Padding="18,8" Margin="12,0,0,0"/>
+ </DockPanel>
+ </Grid>
+</Window>

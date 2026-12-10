@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableDefaultPageItems>true</EnableDefaultPageItems>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MovieManager.Modules.Media</RootNamespace>
+    <AssemblyName>MovieManager.Modules.Media</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MovieManager.Core/MovieManager.Core.csproj" />
+    <ProjectReference Include="../MovieManager.Infrastructure/MovieManager.Infrastructure.csproj" />
+    <ProjectReference Include="../MovieManager.DesignSystem/MovieManager.DesignSystem.csproj" />
+    <ProjectReference Include="../MovieManager.Modules.Profiles/MovieManager.Modules.Profiles.csproj" />
+    <ProjectReference Include="../MovieManager.Modules.Settings/MovieManager.Modules.Settings.csproj" />
+      <ProjectReference Include="../MovieManager.Localization/MovieManager.Localization.csproj" />
+  </ItemGroup>
+</Project>

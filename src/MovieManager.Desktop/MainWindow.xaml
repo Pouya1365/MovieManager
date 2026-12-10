@@ -1,0 +1,189 @@
+<Window x:Class="MovieManager.Desktop.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:movies="clr-namespace:MovieManager.Modules.Movies.Views;assembly=MovieManager.Modules.Movies"
+ xmlns:people="clr-namespace:MovieManager.Modules.People.Views;assembly=MovieManager.Modules.People"
+ xmlns:media="clr-namespace:MovieManager.Modules.Media.Views;assembly=MovieManager.Modules.Media"
+ xmlns:metadata="clr-namespace:MovieManager.Modules.Metadata.Views;assembly=MovieManager.Modules.Metadata"
+ xmlns:series="clr-namespace:MovieManager.Modules.Series.Views;assembly=MovieManager.Modules.Series"
+ Title="Movie Manager" Height="860" Width="1440" MinHeight="640" MinWidth="900"
+ WindowStartupLocation="CenterScreen" Background="{DynamicResource AppBackground}">
+ <Grid x:Name="LayoutRoot">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <Grid.ColumnDefinitions>
+   <ColumnDefinition x:Name="SidebarColumn" Width="230"/>
+   <ColumnDefinition x:Name="WorkspaceColumn" Width="*"/>
+  </Grid.ColumnDefinitions>
+  <Border x:Name="GlobalPlaybackBar" Grid.Row="0" Grid.ColumnSpan="2"
+          Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="0,0,0,1" Visibility="Collapsed" Padding="12,5">
+   <DockPanel LastChildFill="True">
+    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+     <Button Content="Open queue" Click="OpenGlobalQueue_Click" Padding="12,5" Margin="0,0,7,0"/>
+     <Button x:Name="GlobalPlaybackPreviousButton" Content="Previous episode" Click="GlobalPlaybackPrevious_Click" Padding="12,5" Margin="0,0,7,0"/>
+     <Button x:Name="GlobalPlaybackNextButton" Content="Next episode" Click="GlobalPlaybackNext_Click" Padding="12,5" Margin="0,0,7,0"/>
+     <Button Content="Pause / Resume" Click="GlobalPlaybackPause_Click" Padding="12,5" Margin="0,0,7,0"/>
+     <Button Content="Close player" Click="GlobalPlaybackClose_Click" Padding="12,5"/>
+    </StackPanel>
+    <TextBlock x:Name="GlobalPlaybackTitle" Text="No active playback" Foreground="{DynamicResource TextPrimary}"
+               VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+   </DockPanel>
+  </Border>
+  <Border x:Name="SidebarBorder" Grid.Row="1" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,1,0">
+   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="18">
+    <TextBlock Text="🎬 MOVIE MANAGER" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" Margin="4,14,0,34"/>
+    <TextBlock Text="START" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="8,0,0,10"/>
+    <Button x:Name="CinemaHubNavButton" Content="✦  Cinema Intelligence Hub" Padding="12" HorizontalContentAlignment="Left"
+            Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}" BorderThickness="0"
+            Click="CinemaHubNav_Click"/>
+    <Button x:Name="CinemaCopilotNavButton" Content="Cinema AI Copilot" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="CinemaCopilotNav_Click"/>
+    <Button x:Name="CinemaCommandCenterNavButton" Content="◈  Cinema Command Center" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="CinemaCommandCenterNav_Click"/>
+    <Button x:Name="GlobalQueueNavButton" Content="▤  Global Cinema Queue" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="OpenGlobalQueue_Click"/>
+    <Button x:Name="CinemaCalendarNavButton" Content="▦  Cinema Calendar" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="OpenCinemaCalendar_Click"/>
+    <Button x:Name="WatchAnalyticsNavButton" Content="◷  Advanced Watch Analytics" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="OpenWatchAnalytics_Click"/>
+    <Button x:Name="CinemaRecommendationsNavButton" Content="✧  Cinema Intelligence" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="OpenCinemaRecommendations_Click"/>
+    <Button x:Name="ProfilesNavButton" Content="♙  Profiles" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="ProfilesNav_Click"/>
+    <Button x:Name="DiscoverNavButton" Content="✧  Discover" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="DiscoverNav_Click"/>
+    <TextBlock Text="CINEMA INTELLIGENCE" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="8,18,0,8"/>
+    <Button x:Name="CinemaIntelligenceNavButton" Content="✦  Cinema DNA &amp; Universe" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="CinemaIntelligenceNav_Click"/>
+    <Button x:Name="CinemaUniverseExplorerNavButton" Content="◎  Cinema Universe Explorer" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="CinemaUniverseExplorerNav_Click"/>
+    <Button x:Name="CinemaArchiveSuiteNavButton" Content="✦  Cinema Archive Studio" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="CinemaArchiveSuiteNav_Click"/>
+    <Button x:Name="PersonalArchiveNavButton" Content="▣  Personal Archive &amp; Planner" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="PersonalArchiveNav_Click"/>
+    <Button x:Name="CinemaOperationsNavButton" Content="◈  Acquisition &amp; Archive Operations" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="CinemaOperationsNav_Click"/>
+    <Button x:Name="AdministrationDashboardNavButton" Content="▣  Administration &amp; System Health" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="AdministrationDashboardNav_Click"/>
+    <Button x:Name="BackupCenterNavButton" Content="Backup &amp; Recovery Center" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="BackupCenterNav_Click"/>
+    <Button x:Name="SyncCenterNavButton" Content="Device Sync Center" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="SyncCenterNav_Click"/>
+    <Button x:Name="SecurityCenterNavButton" Content="⚿  Security &amp; Audit Center" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="SecurityCenterNav_Click"/>
+    <Button x:Name="CinemaEcosystemNavButton" Content="◈  Cinema Ecosystem Command Center" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="CinemaEcosystemNav_Click"/>
+    <Button x:Name="CinemaSemanticSearchNavButton" Content="⌕  Cinema DNA Search" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="CinemaSemanticSearchNav_Click"/>
+    <Button x:Name="AdvancedSearchNavButton" Content="⌕  Advanced Search" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="AdvancedSearchNav_Click"/>
+    <TextBlock Text="YOUR LIBRARY" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="8,18,0,8"/>
+    <Button x:Name="MoviesNavButton" Content="▣  Movie Library" Padding="12" HorizontalContentAlignment="Left"
+            Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}" BorderThickness="0"
+            Click="MoviesNav_Click"/>
+    <Button x:Name="PeopleNavButton" Content="♙  People" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="PeopleNav_Click"/>
+    <Button x:Name="MediaNavButton" Content="▧  Poster &amp; Media" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="MediaNav_Click"/>
+    <Button x:Name="MultiDriveNavButton" Content="▣  Multi-Drive Intelligence" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="MultiDriveNav_Click"/>
+    <Button x:Name="MissingMediaNavButton" Content="⚠  Smart Missing Media" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="MissingMediaNav_Click"/>
+    <Button x:Name="MediaQualityNavButton" Content="◈  Media Quality Comparator" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="MediaQualityNav_Click"/>
+    <Button x:Name="MetadataNavButton" Content="◎  Metadata Engine" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="MetadataNav_Click"/>
+    <Button x:Name="ImdbTop250NavButton" Content="★  IMDb Top 250" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="ImdbTop250Nav_Click"/>
+    <Button x:Name="MetadataReviewNavButton" Content="⇄  Metadata Review" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="MetadataReviewNav_Click"/>
+    <Button x:Name="MediaScannerNavButton" Content="▣  File Scanner" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="MediaScannerNav_Click"/>
+    <Button x:Name="LibraryManagerNavButton" Content="▤  Library Manager" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="LibraryManagerNav_Click"/>
+    <Button x:Name="SubtitleManagerNavButton" Content="▤  Subtitle Manager" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="SubtitleManagerNav_Click"/>
+    <Button x:Name="SubtitleAutomationNavButton" Content="⌕  Subtitle Automation &amp; Audit" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="SubtitleAutomationNav_Click"/>
+    <Button x:Name="SeriesNavButton" Content="▤  TV Series" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="SeriesNav_Click"/>
+    <Button x:Name="SeriesAiringNavButton" Content="◷  Series Airing Schedule" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="SeriesAiringNav_Click"/>
+    <Button x:Name="CollectionsNavButton" Content="♡  Collections" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="CollectionsNav_Click"/>
+    <Button x:Name="PlaylistStudioNavButton" Content="♫  Cinema Playlist Studio" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="PlaylistStudioNav_Click"/>
+    <Button x:Name="WatchSchedulerNavButton" Content="◷  Watch Scheduler" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="WatchSchedulerNav_Click"/>
+    <Button x:Name="StatisticsNavButton" Content="▥  Statistics" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="StatisticsNav_Click"/>
+    <TextBlock Text="PREFERENCES" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="8,18,0,8"/>
+    <Button x:Name="SettingsNavButton" Content="⚙  Settings" Padding="12" HorizontalContentAlignment="Left"
+            Background="Transparent" Foreground="{DynamicResource TextSecondary}" BorderThickness="0"
+            Click="SettingsNav_Click"/>
+    </StackPanel>
+   </ScrollViewer>
+  </Border>
+  <Grid x:Name="WorkspaceBorder" Grid.Column="1" Grid.Row="1">
+   <Grid.RowDefinitions><RowDefinition x:Name="AppearanceToolbarRow" Height="72"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Border x:Name="AppearanceToolbar" Grid.Row="0" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="0,0,0,1" Padding="22,9">
+    <Grid>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="5"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <Border Grid.Column="0" Background="{DynamicResource AccentBrush}" CornerRadius="3" Margin="0,3"/>
+     <StackPanel x:Name="AppearanceToolbarTitle" Grid.Column="2" VerticalAlignment="Center">
+      <TextBlock Text="YOUR PERSONAL CINEMA" Foreground="{DynamicResource TextPrimary}" FontSize="16" FontWeight="Bold"/>
+      <TextBlock Text="Discover · Curate · Enjoy" Foreground="{DynamicResource TextSecondary}" FontSize="10" Margin="0,3,0,0"/>
+     </StackPanel>
+     <Border x:Name="AppearanceToolbarTag" Grid.Column="3" Background="{DynamicResource AccentSoftBrush}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="14" Padding="14,7" VerticalAlignment="Center">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+       <TextBlock Text="✦" Foreground="{DynamicResource AccentBrush}" FontSize="13" Margin="0,0,7,0"/>
+       <TextBlock Text="ULTIMATE CINEMA" Foreground="{DynamicResource AccentBrush}" FontSize="10" FontWeight="Bold"/>
+      </StackPanel>
+     </Border>
+    </Grid>
+   </Border>
+   <Border Grid.Row="1" Background="{DynamicResource AppBackground}">
+    <ContentControl x:Name="ModuleHost"/>
+   </Border>
+  </Grid>
+ </Grid>
+</Window>

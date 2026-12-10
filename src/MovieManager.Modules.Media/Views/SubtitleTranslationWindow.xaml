@@ -1,0 +1,114 @@
+<Window x:Class="MovieManager.Modules.Media.Views.SubtitleTranslationWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="AI Subtitle Translation &amp; Localization" Height="850" Width="1320" MinHeight="680" MinWidth="1000"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+ </ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+ <Grid Margin="20">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,12">
+   <TextBlock Text="AI Subtitle Translation &amp; Localization" FontSize="24" FontWeight="Bold"/>
+   <TextBlock x:Name="SourceText" Text="Loading subtitle…" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0"/>
+  </StackPanel>
+  <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+   BorderThickness="1" CornerRadius="9" Padding="12" Margin="0,0,0,10">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel Margin="0,0,10,0">
+     <TextBlock Text="Ollama local endpoint" FontWeight="SemiBold"/>
+     <TextBox x:Name="EndpointBox" Text="http://localhost:11434" Padding="7" Margin="0,4,0,0"/>
+    </StackPanel>
+    <StackPanel Grid.Column="1" Margin="0,0,10,0">
+     <TextBlock Text="Installed model name" FontWeight="SemiBold"/>
+          <TextBox x:Name="ModelBox" Text="qwen3.5:4b" Padding="7" Margin="0,4,0,0"/>
+    </StackPanel>
+    <StackPanel Grid.Column="2" Margin="0,0,10,0">
+     <TextBlock Text="Target language" FontWeight="SemiBold"/>
+     <ComboBox x:Name="LanguageBox" Padding="7" SelectedIndex="0" Margin="0,4,0,0">
+      <ComboBoxItem Content="Persian (Farsi)"/><ComboBoxItem Content="English"/>
+      <ComboBoxItem Content="Arabic"/><ComboBoxItem Content="German"/>
+      <ComboBoxItem Content="French"/><ComboBoxItem Content="Spanish"/>
+      <ComboBoxItem Content="Turkish"/><ComboBoxItem Content="Russian"/>
+     </ComboBox>
+    </StackPanel>
+    <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Bottom">
+     <Button x:Name="TranslateButton" Content="Translate locally" Click="Translate_Click"
+      Style="{StaticResource PrimaryButton}" Padding="14,8" Margin="0,0,8,0"/>
+     <Button x:Name="CancelButton" Content="Cancel" Click="Cancel_Click"
+      Style="{StaticResource SecondaryButton}" IsEnabled="False" Padding="14,8"/>
+    </StackPanel>
+    <TextBlock Grid.Row="1" Grid.ColumnSpan="4" Text="Requires Ollama running locally and the selected model already downloaded (ollama pull model-name). No subtitle text is sent to a cloud service."
+     Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+    <StackPanel Grid.Row="2" Grid.ColumnSpan="4" Margin="0,10,0,0">
+     <TextBlock Text="Series / movie glossary · one term = preferred translation per line" FontWeight="SemiBold" TextWrapping="Wrap"/>
+     <TextBox x:Name="GlossaryBox" Height="72" AcceptsReturn="True" TextWrapping="Wrap"
+      VerticalScrollBarVisibility="Auto" Padding="7" Margin="0,4,0,0"
+      ToolTip="Example: Walter White = والتر وایت"/>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <TabControl Grid.Row="2">
+   <TabItem Header="Translation editor">
+    <DataGrid x:Name="CueGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+     Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+     RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+     BorderBrush="{DynamicResource BorderColor}" GridLinesVisibility="Horizontal"
+     HeadersVisibility="Column" IsReadOnly="False">
+     <DataGrid.Columns>
+      <DataGridTextColumn Header="#" Binding="{Binding Number}" Width="45" IsReadOnly="True"/>
+      <DataGridTextColumn Header="Timestamp" Binding="{Binding Timing}" Width="230" IsReadOnly="True"/>
+      <DataGridTextColumn Header="Original subtitle" Binding="{Binding SourceText}" Width="*" IsReadOnly="True"/>
+      <DataGridTextColumn Header="Translation (editable)" Binding="{Binding TranslatedText, UpdateSourceTrigger=PropertyChanged}"
+       Width="*" IsReadOnly="False"/>
+     </DataGrid.Columns>
+    </DataGrid>
+   </TabItem>
+   <TabItem Header="Quality assurance">
+    <DockPanel>
+     <TextBlock x:Name="QaSummaryText" DockPanel.Dock="Top"
+      Text="Run quality assurance to check translation completeness, reading speed, line length, markup and terminology."
+      TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="10"/>
+     <DataGrid x:Name="QaGrid" SelectionChanged="QaGrid_SelectionChanged"
+      AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+      Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+      RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+      BorderBrush="{DynamicResource BorderColor}" GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Cue" Binding="{Binding CueNumber}" Width="55"/>
+       <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="85"/>
+       <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="145"/>
+       <DataGridTextColumn Header="Finding" Binding="{Binding Message}" Width="2*"/>
+       <DataGridTextColumn Header="Suggested correction" Binding="{Binding SuggestedText}" Width="2*"/>
+       <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="85"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </DockPanel>
+   </TabItem>
+  </TabControl>
+  <DockPanel Grid.Row="3" Margin="0,10,0,0">
+   <TextBlock x:Name="StatusText" Text="Review translations before saving."
+    Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+   <ProgressBar x:Name="ProgressBar" DockPanel.Dock="Right" Width="190" Height="8"
+    Minimum="0" Maximum="100" Value="0" VerticalAlignment="Center" Margin="12,0,0,0"/>
+  </DockPanel>
+  <DockPanel Grid.Row="4" Margin="0,12,0,0">
+   <TextBlock Text="Cue timestamps and order are preserved. The source subtitle is never overwritten."
+    Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+   <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+    <Button Content="Save glossary" Click="SaveGlossary_Click" Style="{StaticResource SecondaryButton}" Padding="14,8" Margin="0,0,8,0"/>
+    <Button x:Name="RunQaButton" Content="Run quality check" Click="RunQa_Click" Style="{StaticResource SecondaryButton}" Padding="14,8" Margin="0,0,8,0"/>
+    <Button x:Name="ApplySuggestionButton" Content="Apply selected suggestion" Click="ApplyQaSuggestion_Click"
+     Style="{StaticResource SecondaryButton}" Padding="14,8" Margin="0,0,8,0" IsEnabled="False"/>
+    <Button Content="Save translated copy…" Click="Save_Click" Style="{StaticResource PrimaryButton}" Padding="16,8" Margin="0,0,8,0"/>
+    <Button Content="Close" IsCancel="True" Style="{StaticResource SecondaryButton}" Padding="16,8"/>
+   </StackPanel>
+  </DockPanel>
+ </Grid>
+</Window>

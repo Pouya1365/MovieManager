@@ -1,0 +1,51 @@
+﻿<UserControl x:Class="MovieManager.Modules.Metadata.Views.ImdbTop250View"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Background="{DynamicResource AppBackground}">
+ <Grid Margin="26">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel>
+   <TextBlock Text="IMDb Top 250" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+   <TextBlock Text="Browse the public IMDb chart, filter titles and send selected films to Metadata Preview before importing." Margin="0,5,0,14" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+  </StackPanel>
+  <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,12">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="125"/><ColumnDefinition Width="135"/><ColumnDefinition Width="145"/><ColumnDefinition Width="150"/><ColumnDefinition Width="145"/><ColumnDefinition Width="165"/><ColumnDefinition Width="190"/></Grid.ColumnDefinitions>
+    <TextBox x:Name="FilterBox" Grid.Row="0" Height="36" VerticalContentAlignment="Center" ToolTip="Filter by title or IMDb ID" TextChanged="FilterBox_TextChanged" Margin="0,0,8,0"/>
+    <Button Grid.Row="0" Grid.Column="1" Content="Select visible" Click="SelectVisible_Click" Margin="0,0,8,0"/>
+    <Button Grid.Row="0" Grid.Column="2" Content="Clear selection" Click="ClearSelection_Click" Margin="0,0,8,0"/>
+    <Button x:Name="RefreshButton" Grid.Row="0" Grid.Column="3" Content="Refresh IMDb chart" Click="Refresh_Click" Margin="0,0,8,0"/><Button Grid.Column="4" Content="Analytics dashboard" Click="Analytics_Click" Margin="0,0,8,0"/><Button x:Name="LoadPostersButton" Grid.Column="5" Content="Load TMDB posters" Click="LoadPosters_Click" Margin="0,0,8,0"/><Button Grid.Column="6" Content="Load bilingual artwork" Click="LoadBilingualArtwork_Click" Margin="0,0,8,0"/><Button Grid.Column="7" Content="Import artwork to library" Click="ImportArtworkToLibrary_Click"/>
+    <StackPanel Grid.Row="1" Grid.ColumnSpan="8" Orientation="Horizontal" Margin="0,10,0,0">
+     <Button x:Name="LibraryRanksButton" Content="★ رتبه‌های ثبت‌شده در کتابخانه من" Click="LibraryRanks_Click" Padding="14,8" Margin="0,0,10,0"/>
+     <TextBlock Text="دو حالت مستقل: رتبه‌های ذخیره‌شده در کتابخانه / فهرست رسمی آنلاین IMDb" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="10" Padding="10">
+   <DataGrid x:Name="Top250Grid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="False" SelectionMode="Extended" SelectionUnit="FullRow" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}" BorderThickness="0" GridLinesVisibility="Horizontal">
+    <DataGrid.Columns>
+     <DataGridTemplateColumn Header="Poster (FA)" Width="78" IsReadOnly="True"><DataGridTemplateColumn.CellTemplate><DataTemplate><Image Source="{Binding PosterFaUrl}" Width="48" Height="68" Stretch="UniformToFill"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+     <DataGridTemplateColumn Header="Poster (EN)" Width="78" IsReadOnly="True"><DataGridTemplateColumn.CellTemplate><DataTemplate><Grid Width="56" Height="72"><Image Source="{Binding PosterEnUrl}" Width="48" Height="68" Stretch="UniformToFill"/><Border Background="#E4B65A" CornerRadius="4" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="3,1" ToolTip="IMDb Top 250"><TextBlock Text="{Binding RankBadgeText}" FontSize="9" FontWeight="Bold" Foreground="#251806"/></Border></Grid></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+     <DataGridTemplateColumn Header="Backdrop" Width="110" IsReadOnly="True"><DataGridTemplateColumn.CellTemplate><DataTemplate><Image Source="{Binding BackdropUrl}" Width="92" Height="52" Stretch="UniformToFill"/></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+     <DataGridComboBoxColumn Header="Primary poster" Width="105" SelectedValueBinding="{Binding PrimaryPosterLanguage, UpdateSourceTrigger=PropertyChanged}" SelectedValuePath="Tag"><DataGridComboBoxColumn.ItemsSource><x:Array Type="{x:Type ComboBoxItem}"><ComboBoxItem Content="Persian" Tag="fa"/><ComboBoxItem Content="English" Tag="en"/></x:Array></DataGridComboBoxColumn.ItemsSource></DataGridComboBoxColumn>
+     <DataGridCheckBoxColumn Header="Import" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="62"/>
+     <DataGridTextColumn Header="#" Binding="{Binding Rank}" IsReadOnly="True" Width="55"/>
+     <DataGridTextColumn Header="منبع رتبه" Binding="{Binding RankSource}" IsReadOnly="True" Width="125"/>
+     <DataGridTextColumn Header="Previous" Binding="{Binding PreviousRank}" IsReadOnly="True" Width="75"/>
+     <DataGridTextColumn Header="Movement" Binding="{Binding RankMovement}" IsReadOnly="True" Width="85"/>
+     <DataGridTextColumn Header="Title" Binding="{Binding Title}" IsReadOnly="True" Width="2*"/>
+     <DataGridTextColumn Header="Year" Binding="{Binding Year}" IsReadOnly="True" Width="75"/>
+     <DataGridTextColumn Header="IMDb rating" Binding="{Binding Rating, StringFormat=0.0}" IsReadOnly="True" Width="95"/>
+     <DataGridTextColumn Header="Votes" Binding="{Binding VoteCount}" IsReadOnly="True" Width="100"/>
+     <DataGridTextColumn Header="IMDb ID" Binding="{Binding ImdbId}" IsReadOnly="True" Width="115"/>
+     <DataGridHyperlinkColumn Header="Source" Binding="{Binding SourceUrl}" IsReadOnly="True" Width="*"/>
+    </DataGrid.Columns>
+   </DataGrid>
+  </Border>
+  <DockPanel Grid.Row="3" Margin="2,12,2,0">
+   <TextBlock x:Name="StatusText" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Text="Ready. Refresh to retrieve the current public chart." TextWrapping="Wrap"/>
+   <Button x:Name="ImportSelectedButton" DockPanel.Dock="Right" Content="Preview &amp; import selected" Padding="18,9" Click="ImportSelected_Click" IsEnabled="False" Margin="12,0,0,0"/>
+  </DockPanel>
+ </Grid>
+</UserControl>

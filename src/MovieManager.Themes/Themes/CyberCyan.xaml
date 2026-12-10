@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Premium Cinema palette: CyberCyan. Semantic keys are shared across all desktop views. -->
+  <SolidColorBrush x:Key="AppBackground" Color="#061316"/>
+  <SolidColorBrush x:Key="SidebarBackground" Color="#0A1D22"/>
+  <SolidColorBrush x:Key="Surface" Color="#102A32"/>
+  <SolidColorBrush x:Key="SurfaceHover" Color="#17404B"/>
+  <SolidColorBrush x:Key="BorderColor" Color="#24616C"/>
+  <SolidColorBrush x:Key="TextPrimary" Color="#E9FCFF"/>
+  <SolidColorBrush x:Key="TextSecondary" Color="#A3C9D0"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="#47D7E8"/>
+  <SolidColorBrush x:Key="AccentSoftBrush" Color="#47D7E8" Opacity="0.16"/>
+  <SolidColorBrush x:Key="SuccessBrush" Color="#34D399"/>
+  <SolidColorBrush x:Key="WarningBrush" Color="#FBBF24"/>
+  <SolidColorBrush x:Key="DangerBrush" Color="#FB7185"/>
+</ResourceDictionary>

@@ -1,0 +1,92 @@
+<UserControl x:Class="MovieManager.Modules.People.Views.PeopleView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ xmlns:layout="clr-namespace:MovieManager.Modules.Settings.Services;assembly=MovieManager.Modules.Settings"
+ xmlns:ds="clr-namespace:MovieManager.DesignSystem.Controls;assembly=MovieManager.DesignSystem"
+ Background="{DynamicResource AppBackground}">
+ <UserControl.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+   </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+ </UserControl.Resources>
+ <Grid Margin="26">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+  <StackPanel>
+   <TextBlock Text="People / بازیگران و عوامل" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+   <TextBlock Text="Manage actors, directors, writers and other movie contributors"
+              Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,18" TextWrapping="Wrap"/>
+  </StackPanel>
+  <Grid Grid.Row="1" Margin="0,0,0,16">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="145"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <TextBox x:Name="SearchBox" Style="{StaticResource InputBox}" Height="40"
+            ToolTip="Search people by Persian/English name or IMDb ID" TextChanged="SearchBox_TextChanged"/>
+   <ComboBox x:Name="RoleFilterBox" Grid.Column="1" Margin="8,0,0,0" Padding="6"
+             SelectedIndex="0" SelectionChanged="RoleFilter_Changed">
+    <ComboBoxItem Tag="All roles" Content="All roles / همه نقش‌ها"/><ComboBoxItem Tag="Cast" Content="Cast"/>
+    <ComboBoxItem Tag="Director" Content="Director"/><ComboBoxItem Tag="Writer" Content="Writer"/>
+    <ComboBoxItem Tag="Producer" Content="Producer"/><ComboBoxItem Tag="Crew" Content="Crew"/>
+   </ComboBox>
+   <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10,0,0,0">
+    <Button Content="Find duplicates" Style="{StaticResource SecondaryButton}" Click="Duplicates_Click" Margin="0,0,7,0"/>
+    <Button Content="Edit" Style="{StaticResource SecondaryButton}" Click="Edit_Click" Margin="0,0,7,0"/>
+    <Button Content="Delete" Style="{StaticResource SecondaryButton}" Click="Delete_Click" Margin="0,0,7,0"/>
+    <Button Content="+ Add person" Style="{StaticResource PrimaryButton}" Click="Add_Click"/>
+   </StackPanel>
+  </Grid>
+  <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,12" VerticalAlignment="Center">
+   <CheckBox x:Name="MissingImdbOnlyBox" Content="Only people without IMDb ID" VerticalAlignment="Center" Checked="MissingImdbFilter_Changed" Unchecked="MissingImdbFilter_Changed"/>
+   <TextBlock x:Name="MissingImdbCountText" Margin="18,0,0,0" Foreground="#F6B84D" FontWeight="SemiBold" VerticalAlignment="Center"/>
+  </StackPanel>
+  <Border Grid.Row="3" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="12" Padding="12">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <layout:CoverGallery3D x:Name="Gallery3D"/>
+    <DataGrid x:Name="PeopleGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+              SelectionMode="Single" SelectionUnit="FullRow" MouseDoubleClick="PeopleGrid_MouseDoubleClick"
+              Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+              RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+              BorderThickness="0" GridLinesVisibility="None">
+     <DataGrid.Columns>
+      <DataGridTextColumn Header="Name" Binding="{Binding DisplayName}" Width="*"/>
+      <DataGridTextColumn Header="Original name" Binding="{Binding OriginalName}" Width="*"/>
+      <DataGridTextColumn Header="Birth date" Binding="{Binding BirthDate}" Width="120"/>
+      <DataGridTextColumn Header="Roles / نقش‌ها" Binding="{Binding Roles}" Width="170"/>
+      <DataGridTextColumn Header="Movies / فیلم‌ها" Binding="{Binding MovieCount}" Width="95"/>
+      <DataGridTextColumn Header="Credits / عوامل" Binding="{Binding CreditCount}" Width="95"/>
+      <DataGridTemplateColumn Header="IMDb" Width="195">
+       <DataGridTemplateColumn.CellTemplate>
+        <DataTemplate>
+         <TextBlock Text="{Binding ImdbStatus}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+          <TextBlock.Style>
+           <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+            <Style.Triggers><DataTrigger Binding="{Binding MissingImdbId}" Value="True"><Setter Property="Foreground" Value="#F6B84D"/><Setter Property="FontWeight" Value="SemiBold"/></DataTrigger></Style.Triggers>
+           </Style>
+          </TextBlock.Style>
+         </TextBlock>
+        </DataTemplate>
+       </DataGridTemplateColumn.CellTemplate>
+      </DataGridTemplateColumn>
+      <DataGridTextColumn Header="TMDB ID" Binding="{Binding TmdbId}" Width="90"/>
+     </DataGrid.Columns>
+    </DataGrid>
+    <ListBox x:Name="PeopleCards" Grid.Row="1" Visibility="Collapsed" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="PeopleGrid_MouseDoubleClick">
+     <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+     <ListBox.ItemTemplate><DataTemplate>
+      <Border Width="{DynamicResource PersonCardWidth}" Background="{DynamicResource SurfaceHover}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="9" Padding="8" Margin="4">
+       <StackPanel><Grid Width="{DynamicResource PersonPhotoWidth}" Height="{DynamicResource PersonPhotoHeight}" HorizontalAlignment="Center">
+        <Border CornerRadius="{DynamicResource PersonPhotoRadius}"><Border.Background><ImageBrush ImageSource="{Binding ProfilePath}" Stretch="UniformToFill"/></Border.Background></Border>
+       </Grid><TextBlock Text="{Binding DisplayName}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,6,0,2"/><TextBlock Text="{Binding Roles}" Foreground="{DynamicResource TextSecondary}" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding ImdbStatus}" Foreground="{DynamicResource TextSecondary}" TextTrimming="CharacterEllipsis"/></StackPanel>
+      </Border>
+     </DataTemplate></ListBox.ItemTemplate>
+    </ListBox>
+    <ds:EmptyState x:Name="EmptyStateControl" Grid.Row="1" Icon="♙" Title="No people yet"
+                   Description="Add actors and filmmakers to connect them to your movies."
+                   IsHitTestVisible="False" Visibility="Collapsed"/>
+   </Grid>
+  </Border>
+ </Grid>
+</UserControl>

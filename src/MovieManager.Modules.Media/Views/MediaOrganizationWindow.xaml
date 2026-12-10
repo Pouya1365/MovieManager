@@ -1,0 +1,91 @@
+<Window x:Class="MovieManager.Modules.Media.Views.MediaOrganizationWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Advanced Media Organization" Height="840" Width="1450" MinHeight="660" MinWidth="1050"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+ </ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+ <Grid Margin="22"><Grid.RowDefinitions>
+  <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+ </Grid.RowDefinitions>
+ <StackPanel Margin="0,0,0,12">
+  <TextBlock Text="Advanced Media Organization" FontSize="25" FontWeight="Bold"/>
+  <TextBlock Text="Preview standardized movie and TV layouts, rename video files and linked external subtitles, then apply with SHA-256 verification and rollback history."
+   Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+ </StackPanel>
+ <Grid Grid.Row="1" Margin="0,0,0,12">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+  <TextBlock Text="Destination root:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+  <TextBox x:Name="RootBox" Grid.Column="1" Padding="8" Margin="0,0,8,0"
+   ToolTip="Choose the root folder under which Movies and TV Shows will be created."/>
+  <Button Grid.Column="2" Content="Browse…" Style="{StaticResource SecondaryButton}" Click="Browse_Click"/>
+ </Grid>
+ <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+  BorderThickness="1" CornerRadius="10" Padding="8">
+  <TabControl>
+   <TabItem Header="Catalog files &amp; preview">
+    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <DockPanel Margin="0,0,0,8">
+      <TextBlock x:Name="SummaryText" Text="Scan registered movies and episodes."
+       VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+      <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+       <Button Content="Scan catalog" Style="{StaticResource SecondaryButton}" Click="Scan_Click" Margin="0,0,8,0"/>
+       <Button Content="Preview selected" Style="{StaticResource SecondaryButton}" Click="Preview_Click" Margin="0,0,8,0"/>
+       <Button Content="Organize selected…" Style="{StaticResource PrimaryButton}" Click="Apply_Click"/>
+      </StackPanel>
+     </DockPanel>
+     <DataGrid x:Name="ItemsGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False"
+      IsReadOnly="True" SelectionMode="Extended" Background="{DynamicResource Surface}"
+      Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}"
+      AlternatingRowBackground="{DynamicResource SurfaceHover}" BorderThickness="0" GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="95"/>
+       <DataGridTextColumn Header="Type" Binding="{Binding MediaKind}" Width="75"/>
+       <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="180"/>
+       <DataGridTextColumn Header="Year" Binding="{Binding Year}" Width="65"/>
+       <DataGridTextColumn Header="Season" Binding="{Binding SeasonNumber}" Width="65"/>
+       <DataGridTextColumn Header="Episode" Binding="{Binding EpisodeNumber}" Width="65"/>
+       <DataGridTextColumn Header="Size" Binding="{Binding SizeDisplay}" Width="90"/>
+       <DataGridTextColumn Header="Subtitles" Binding="{Binding SubtitleCount}" Width="75"/>
+       <DataGridTextColumn Header="Current path" Binding="{Binding SourcePath}" Width="2*"/>
+       <DataGridTextColumn Header="Proposed path" Binding="{Binding SuggestedPath}" Width="2*"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </Grid>
+   </TabItem>
+   <TabItem Header="Operation history &amp; rollback">
+    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <DockPanel Margin="0,0,0,8">
+      <TextBlock Text="Completed operations can be rolled back if destination files remain intact and original paths are free."
+       VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+      <Button Content="Rollback selected…" Style="{StaticResource SecondaryButton}" Click="Rollback_Click"
+       DockPanel.Dock="Right" Margin="8,0,0,0"/>
+      <Button Content="Refresh history" Style="{StaticResource SecondaryButton}" Click="History_Click" DockPanel.Dock="Right"/>
+     </DockPanel>
+     <DataGrid x:Name="HistoryGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False"
+      IsReadOnly="True" SelectionMode="Single" Background="{DynamicResource Surface}"
+      Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}"
+      AlternatingRowBackground="{DynamicResource SurfaceHover}" BorderThickness="0" GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="105"/>
+       <DataGridTextColumn Header="Type" Binding="{Binding MediaKind}" Width="80"/>
+       <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="180"/>
+       <DataGridTextColumn Header="Operation ID" Binding="{Binding OperationId}" Width="230"/>
+       <DataGridTextColumn Header="Created" Binding="{Binding CreatedUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="135"/>
+       <DataGridTextColumn Header="Error / details" Binding="{Binding Error}" Width="2*"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </Grid>
+   </TabItem>
+  </TabControl>
+ </Border>
+ <DockPanel Grid.Row="3" Margin="0,10,0,0">
+  <TextBlock x:Name="StatusText" Text="No files have been changed." Foreground="{DynamicResource TextSecondary}"
+   TextWrapping="Wrap" VerticalAlignment="Center"/>
+  <Button Content="Close" Style="{StaticResource SecondaryButton}" IsCancel="True"
+   DockPanel.Dock="Right" Padding="18,8" Margin="12,0,0,0"/>
+ </DockPanel>
+ </Grid>
+</Window>

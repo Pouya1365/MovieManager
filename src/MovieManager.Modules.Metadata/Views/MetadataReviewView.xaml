@@ -1,0 +1,102 @@
+<UserControl x:Class="MovieManager.Modules.Metadata.Views.MetadataReviewView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Background="{DynamicResource AppBackground}">
+ <UserControl.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+   </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+ </UserControl.Resources>
+ <Grid Margin="26">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/>
+   <RowDefinition Height="Auto"/>
+   <RowDefinition Height="*"/>
+   <RowDefinition Height="170"/>
+   <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <StackPanel>
+   <TextBlock Text="Metadata Review &amp; Editor" FontSize="26" FontWeight="Bold"
+              Foreground="{DynamicResource TextPrimary}"/>
+   <TextBlock Text="Compare providers, select the preferred value per field, and protect manual edits"
+              Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,16" TextWrapping="Wrap"/>
+  </StackPanel>
+  <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,12">
+   <DockPanel>
+    <TextBlock Text="Movie:" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+    <ComboBox x:Name="MovieBox" Width="340" Padding="7" DisplayMemberPath="Title"
+              SelectionChanged="Movie_Changed"/>
+    <Button Content="Reload" Style="{StaticResource SecondaryButton}" Click="Reload_Click" Margin="12,0,0,0"/>
+    <TextBlock x:Name="LockSummary" Foreground="{DynamicResource TextSecondary}"
+               VerticalAlignment="Center" Margin="18,0,0,0"/>
+   </DockPanel>
+  </Border>
+  <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="10" Padding="10">
+   <DataGrid x:Name="ComparisonGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+             SelectionMode="Single" SelectionUnit="FullRow" IsReadOnly="False"
+             Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+             RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+             BorderThickness="0" GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="Field" Binding="{Binding DisplayName}" IsReadOnly="True" Width="155"/>
+     <DataGridTextColumn Header="Current value" Binding="{Binding CurrentValue}" IsReadOnly="True" Width="*"/>
+     <DataGridTextColumn Header="TMDB" Binding="{Binding TmdbValue}" IsReadOnly="True" Width="*"/>
+     <DataGridTextColumn Header="IMDb" Binding="{Binding ImdbValue}" IsReadOnly="True" Width="*"/>
+     <DataGridTextColumn Header="Rotten Tomatoes" Binding="{Binding RottenTomatoesValue}" IsReadOnly="True" Width="*"/>
+     <DataGridTextColumn Header="Comparison" Binding="{Binding ComparisonStatus}" IsReadOnly="True" Width="145"/>
+     <DataGridTextColumn Header="Confidence %" Binding="{Binding ConfidenceScore}" IsReadOnly="True" Width="85"/>
+     <DataGridTemplateColumn Header="Choose source" Width="145">
+      <DataGridTemplateColumn.CellTemplate>
+       <DataTemplate>
+        <ComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding SelectedSource, UpdateSourceTrigger=PropertyChanged}"
+                  Padding="4" MinWidth="125"/>
+       </DataTemplate>
+      </DataGridTemplateColumn.CellTemplate>
+     </DataGridTemplateColumn>
+     <DataGridTemplateColumn Header="Manual value" Width="*">
+      <DataGridTemplateColumn.CellTemplate>
+       <DataTemplate>
+        <TextBox Text="{Binding ManualValue, UpdateSourceTrigger=PropertyChanged}" MinWidth="100"
+                 Padding="4"/>
+       </DataTemplate>
+      </DataGridTemplateColumn.CellTemplate>
+     </DataGridTemplateColumn>
+     <DataGridCheckBoxColumn Header="Protected" Binding="{Binding IsLocked}" IsReadOnly="True" Width="75"/>
+    </DataGrid.Columns>
+   </DataGrid>
+  </Border>
+  <Border Grid.Row="3" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,12,0,0">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <TextBlock Text="Change history / تاریخچه تغییرات" FontWeight="SemiBold"
+               Foreground="{DynamicResource TextPrimary}" Margin="4,0,0,6"/>
+    <DataGrid x:Name="HistoryGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+              CanUserAddRows="False" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+              RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+              BorderThickness="0" GridLinesVisibility="None">
+     <DataGrid.Columns>
+      <DataGridTextColumn Header="Field" Binding="{Binding FieldName}" Width="150"/>
+      <DataGridTextColumn Header="Old value" Binding="{Binding OldValue}" Width="*"/>
+      <DataGridTextColumn Header="New value" Binding="{Binding NewValue}" Width="*"/>
+      <DataGridTextColumn Header="Source" Binding="{Binding SourceProvider}" Width="120"/>
+      <DataGridTextColumn Header="Action" Binding="{Binding ChangeType}" Width="130"/>
+      <DataGridTextColumn Header="Date" Binding="{Binding ChangedUtc}" Width="150"/>
+     </DataGrid.Columns>
+    </DataGrid>
+   </Grid>
+  </Border>
+  <DockPanel Grid.Row="4" Margin="0,12,0,0">
+   <TextBlock x:Name="StatusText" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+   <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+    <Button Content="Restore selected history" Style="{StaticResource SecondaryButton}" Click="RestoreHistory_Click" Margin="0,0,8,0"/>
+    <Button Content="Release protection" Style="{StaticResource SecondaryButton}" Click="ReleaseLock_Click" Margin="0,0,8,0"/>
+    <Button Content="Apply selected field" Style="{StaticResource PrimaryButton}" Click="Apply_Click"/>
+   </StackPanel>
+  </DockPanel>
+ </Grid>
+</UserControl>

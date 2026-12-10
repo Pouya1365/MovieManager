@@ -1,0 +1,104 @@
+<Window x:Class="MovieManager.Modules.Media.Views.StorageIntelligenceWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Smart Storage Intelligence" Height="900" Width="1500" MinHeight="720" MinWidth="1100"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources>
+  <ResourceDictionary><ResourceDictionary.MergedDictionaries>
+   <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+  </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+ </Window.Resources>
+ <Grid Margin="20"><Grid.RowDefinitions>
+  <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="2*"/>
+  <RowDefinition Height="Auto"/><RowDefinition Height="3*"/><RowDefinition Height="Auto"/>
+ </Grid.RowDefinitions>
+ <DockPanel Margin="0,0,0,10">
+  <StackPanel>
+   <TextBlock Text="Smart Storage Intelligence" FontSize="25" FontWeight="Bold"/>
+   <TextBlock Text="Classify media by watch activity, configure storage tiers, inspect placement suggestions and benchmark read performance."
+    Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+  </StackPanel>
+  <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+   <Button Content="Refresh analysis" Style="{StaticResource SecondaryButton}" Click="Refresh_Click" Margin="0,0,8,0"/>
+   <Button Content="Add selected to migration queue" Style="{StaticResource PrimaryButton}" Click="QueueSelected_Click"/>
+  </StackPanel>
+ </DockPanel>
+ <UniformGrid Grid.Row="1" Columns="4" Margin="0,0,0,10">
+  <Border Background="{DynamicResource Surface}" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+   <StackPanel><TextBlock Text="Hot usage" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="HotText" Text="0" FontSize="21" FontWeight="Bold"/></StackPanel>
+  </Border>
+  <Border Background="{DynamicResource Surface}" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+   <StackPanel><TextBlock Text="Warm usage" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="WarmText" Text="0" FontSize="21" FontWeight="Bold"/></StackPanel>
+  </Border>
+  <Border Background="{DynamicResource Surface}" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+   <StackPanel><TextBlock Text="Cold usage" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="ColdText" Text="0" FontSize="21" FontWeight="Bold"/></StackPanel>
+  </Border>
+  <Border Background="{DynamicResource Surface}" CornerRadius="8" Padding="10">
+   <StackPanel><TextBlock Text="No destination" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="UnplacedText" Text="0" FontSize="21" FontWeight="Bold"/></StackPanel>
+  </Border>
+ </UniformGrid>
+ <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+  BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,0,0,8">
+  <DockPanel>
+   <TextBlock DockPanel.Dock="Top" Text="Storage roots — assign tiers manually" FontWeight="SemiBold" Margin="4,2,4,8"/>
+   <DataGrid x:Name="RootsGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+    SelectionMode="Single" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+    RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+    BorderThickness="0" GridLinesVisibility="Horizontal" SelectionChanged="Root_SelectionChanged">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="Storage" Binding="{Binding DisplayName}" Width="*"/>
+     <DataGridTextColumn Header="Path" Binding="{Binding RootPath}" Width="2*"/>
+     <DataGridTextColumn Header="Current tier" Binding="{Binding Tier}" Width="110"/>
+     <DataGridTextColumn Header="Free space" Binding="{Binding FreeDisplay}" Width="120"/>
+    </DataGrid.Columns>
+   </DataGrid>
+  </DockPanel>
+ </Border>
+ <DockPanel Grid.Row="3" Margin="0,0,0,8">
+  <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+   <TextBlock Text="Selected root tier:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+   <ComboBox x:Name="TierBox" Width="150" SelectedIndex="0" Padding="6">
+    <ComboBoxItem Content="Unclassified"/><ComboBoxItem Content="Fast"/>
+    <ComboBoxItem Content="Balanced"/><ComboBoxItem Content="Archive"/>
+   </ComboBox>
+   <Button Content="Save tier" Style="{StaticResource SecondaryButton}" Click="SaveTier_Click" Margin="8,0,18,0"/>
+   <Button Content="Read benchmark (up to 128 MB)" Style="{StaticResource SecondaryButton}" Click="Benchmark_Click"/>
+  </StackPanel>
+  <TextBlock x:Name="BenchmarkText" DockPanel.Dock="Right" Foreground="{DynamicResource TextSecondary}"
+   VerticalAlignment="Center" TextWrapping="Wrap"/>
+ </DockPanel>
+ <Border Grid.Row="4" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+  BorderThickness="1" CornerRadius="10" Padding="8">
+  <DockPanel>
+   <TextBlock DockPanel.Dock="Top" Text="Media placement recommendations — select rows with Ctrl/Shift to queue multiple items"
+    FontWeight="SemiBold" Margin="4,2,4,8" TextWrapping="Wrap"/>
+   <DataGrid x:Name="RecommendationsGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+    SelectionMode="Extended" SelectionUnit="FullRow" Background="{DynamicResource Surface}"
+    Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}"
+    AlternatingRowBackground="{DynamicResource SurfaceHover}" BorderThickness="0" GridLinesVisibility="Horizontal">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="Usage" Binding="{Binding UsageClass}" Width="75"/>
+     <DataGridTextColumn Header="Score" Binding="{Binding UsageScore}" Width="60"/>
+     <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="2*"/>
+     <DataGridTextColumn Header="Kind" Binding="{Binding MediaKind}" Width="75"/>
+     <DataGridTextColumn Header="Size" Binding="{Binding SizeDisplay}" Width="95"/>
+     <DataGridTextColumn Header="Source tier" Binding="{Binding SourceTier}" Width="100"/>
+     <DataGridTextColumn Header="Target tier" Binding="{Binding TargetTier}" Width="100"/>
+     <DataGridTextColumn Header="Suggested destination" Binding="{Binding SuggestedDestinationRoot}" Width="2*"/>
+     <DataGridTextColumn Header="Plays" Binding="{Binding PlayCount}" Width="60"/>
+     <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110"/>
+     <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="2*"/>
+    </DataGrid.Columns>
+   </DataGrid>
+  </DockPanel>
+ </Border>
+ <DockPanel Grid.Row="5" Margin="0,10,0,0">
+  <TextBlock x:Name="StatusText" Text="Loading intelligence…" Foreground="{DynamicResource TextSecondary}"
+   TextWrapping="Wrap" VerticalAlignment="Center"/>
+  <Button Content="Close" Style="{StaticResource SecondaryButton}" IsCancel="True"
+   DockPanel.Dock="Right" Padding="18,8"/>
+ </DockPanel>
+ </Grid>
+</Window>

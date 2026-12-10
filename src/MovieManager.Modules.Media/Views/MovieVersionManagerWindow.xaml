@@ -1,0 +1,55 @@
+<Window x:Class="MovieManager.Modules.Media.Views.MovieVersionManagerWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Movie Version Manager" Height="720" Width="1240" MinHeight="580" MinWidth="900"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+   </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+ </Window.Resources>
+ <Grid Margin="22">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,14">
+   <TextBlock x:Name="MovieTitleText" Text="Movie Version Manager / مدیریت نسخه‌های فیلم"
+              FontSize="24" FontWeight="Bold"/>
+   <TextBlock x:Name="ProfileText" Text="Profile preference" Foreground="{DynamicResource TextSecondary}"
+              Margin="0,5,0,0"/>
+  </StackPanel>
+  <TextBlock Grid.Row="1" Text="Compare every stored file, audio/subtitle tracks, edition and technical score. Set a preferred file for the active profile."
+             Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+  <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="10" Padding="8">
+   <DataGrid x:Name="VersionsGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+             SelectionMode="Single" IsReadOnly="True" Background="{DynamicResource Surface}"
+             Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}"
+             AlternatingRowBackground="{DynamicResource SurfaceHover}" BorderThickness="0" GridLinesVisibility="None">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="Preferred" Binding="{Binding PreferredLabel}" Width="105"/>
+     <DataGridTextColumn Header="File" Binding="{Binding FileName}" Width="170"/>
+     <DataGridTextColumn Header="Version / Edition" Binding="{Binding VersionLabel}" Width="130"/>
+     <DataGridTextColumn Header="Edition detail" Binding="{Binding Edition}" Width="120"/>
+     <DataGridTextColumn Header="Resolution" Binding="{Binding Resolution}" Width="85"/>
+     <DataGridTextColumn Header="Video codec" Binding="{Binding VideoCodec}" Width="90"/>
+     <DataGridTextColumn Header="HDR / DV" Binding="{Binding DynamicRange}" Width="105"/>
+     <DataGridTextColumn Header="Tech score" Binding="{Binding TechnicalScore}" Width="85"/>
+     <DataGridTextColumn Header="Size (bytes)" Binding="{Binding SizeBytes}" Width="105"/>
+     <DataGridTextColumn Header="Audio tracks" Binding="{Binding AudioTracks}" Width="180"/>
+     <DataGridTextColumn Header="Subtitles" Binding="{Binding SubtitleTracks}" Width="130"/>
+    </DataGrid.Columns>
+   </DataGrid>
+  </Border>
+  <DockPanel Grid.Row="3" Margin="0,10,0,0">
+   <TextBlock x:Name="StatusText" Text="Select a file to compare or set as preferred."
+              Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+   <Button Content="Close / بستن" Style="{StaticResource SecondaryButton}" IsCancel="True"
+           DockPanel.Dock="Right" Padding="18,8"/>
+   <Button Content="Set preferred for profile / انتخاب نسخه ترجیحی"
+           Style="{StaticResource PrimaryButton}" Click="SetPreferred_Click"
+           DockPanel.Dock="Right" Margin="0,0,8,0"/>
+  </DockPanel>
+ </Grid>
+</Window>

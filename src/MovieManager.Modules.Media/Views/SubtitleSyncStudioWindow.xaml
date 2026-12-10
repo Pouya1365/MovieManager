@@ -1,0 +1,118 @@
+<Window x:Class="MovieManager.Modules.Media.Views.SubtitleSyncStudioWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Smart Subtitle Sync Studio" Height="880" Width="1020" MinHeight="760" MinWidth="900"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+ </ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+ <Grid Margin="22">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,16">
+   <TextBlock Text="Smart Subtitle Sync Studio" FontSize="25" FontWeight="Bold"/>
+   <TextBlock Text="Create verified subtitle-to-video time anchors. Use the same spoken line in both timelines."
+    Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+  </StackPanel>
+  <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+   BorderThickness="1" CornerRadius="9" Padding="12" Margin="0,0,0,12">
+   <StackPanel>
+    <TextBlock Text="How to calibrate" FontWeight="SemiBold"/>
+    <TextBlock Text="1. Find a clear spoken line in the subtitle file and enter its subtitle timestamp.  2. Play or seek to the exact moment that line should appear.  3. Capture the current video position.  4. Repeat near the beginning, middle and end. Two anchors detect drift; three are recommended."
+     TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0"/>
+   </StackPanel>
+  </Border>
+  <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+   BorderThickness="1" CornerRadius="9" Padding="14">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+     <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <TextBlock Text="Subtitle timestamp (source file)" FontWeight="SemiBold"/>
+    <TextBlock Grid.Column="1" Text="Correct video timestamp" FontWeight="SemiBold"/>
+    <TextBlock Grid.Column="2" Text="Capture" FontWeight="SemiBold" Margin="12,0,0,0"/>
+    <TextBox x:Name="SubtitleTime1" TextChanged="Anchor_TextChanged" Grid.Row="1" Margin="0,8,8,8" Padding="9" Text=""/>
+    <TextBox x:Name="MediaTime1" TextChanged="Anchor_TextChanged" Grid.Row="1" Grid.Column="1" Margin="8,8" Padding="9"/>
+    <Button Grid.Row="1" Grid.Column="2" Content="Use current position" Click="Capture1_Click"
+     Style="{StaticResource SecondaryButton}" Margin="8,8,0,8" Padding="12,7"/>
+    <TextBox x:Name="SubtitleTime2" TextChanged="Anchor_TextChanged" Grid.Row="2" Margin="0,8,8,8" Padding="9" Text=""/>
+    <TextBox x:Name="MediaTime2" TextChanged="Anchor_TextChanged" Grid.Row="2" Grid.Column="1" Margin="8,8" Padding="9"/>
+    <Button Grid.Row="2" Grid.Column="2" Content="Use current position" Click="Capture2_Click"
+     Style="{StaticResource SecondaryButton}" Margin="8,8,0,8" Padding="12,7"/>
+    <TextBox x:Name="SubtitleTime3" TextChanged="Anchor_TextChanged" Grid.Row="3" Margin="0,8,8,8" Padding="9" Text=""/>
+    <TextBox x:Name="MediaTime3" TextChanged="Anchor_TextChanged" Grid.Row="3" Grid.Column="1" Margin="8,8" Padding="9"/>
+    <Button Grid.Row="3" Grid.Column="2" Content="Use current position" Click="Capture3_Click"
+     Style="{StaticResource SecondaryButton}" Margin="8,8,0,8" Padding="12,7"/>
+    <TextBlock Grid.Row="4" Grid.ColumnSpan="3" Text="Accepted time formats: HH:MM:SS.mmm, MM:SS.mmm, or seconds (e.g. 125.4). Enter the subtitle cue start time and the video time at which that same line belongs."
+     TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Top" Margin="0,8,0,0"/>
+   </Grid>
+  </Border>
+  <Border Grid.Row="3" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+   BorderThickness="1" CornerRadius="9" Padding="12" Margin="0,12,0,0">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <TextBlock Text="AI audio alignment (offline / local)" FontWeight="SemiBold" FontSize="15"/>
+    <Grid Grid.Row="1" Margin="0,8,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <StackPanel Margin="0,0,8,0">
+      <TextBlock Text="FFmpeg executable" Foreground="{DynamicResource TextSecondary}"/>
+      <DockPanel Margin="0,4,0,0">
+       <Button Content="Browse…" Click="BrowseFfmpeg_Click" Style="{StaticResource SecondaryButton}" DockPanel.Dock="Right" Padding="9,5" Margin="5,0,0,0"/>
+       <TextBox x:Name="FfmpegPathBox" Text="ffmpeg.exe" Padding="7"/>
+      </DockPanel>
+     </StackPanel>
+     <StackPanel Grid.Column="1" Margin="8,0">
+      <TextBlock Text="Whisper.cpp executable" Foreground="{DynamicResource TextSecondary}"/>
+      <DockPanel Margin="0,4,0,0">
+       <Button Content="Browse…" Click="BrowseWhisper_Click" Style="{StaticResource SecondaryButton}" DockPanel.Dock="Right" Padding="9,5" Margin="5,0,0,0"/>
+       <TextBox x:Name="WhisperPathBox" Text="whisper-cli.exe" Padding="7"/>
+      </DockPanel>
+     </StackPanel>
+     <StackPanel Grid.Column="2" Margin="8,0,0,0">
+      <TextBlock Text="Local Whisper GGML model" Foreground="{DynamicResource TextSecondary}"/>
+      <DockPanel Margin="0,4,0,0">
+       <Button Content="Browse…" Click="BrowseModel_Click" Style="{StaticResource SecondaryButton}" DockPanel.Dock="Right" Padding="9,5" Margin="5,0,0,0"/>
+       <TextBox x:Name="WhisperModelPathBox" Padding="7"/>
+      </DockPanel>
+     </StackPanel>
+    </Grid>
+    <TextBlock Grid.Row="2" x:Name="AudioSourceText"
+     Text="Local processing only. The selected audio is transcribed by whisper.cpp and matched against the active subtitle."
+     Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+    <DockPanel Grid.Row="3" Margin="0,9,0,0">
+     <TextBlock x:Name="AudioProgressText" Text="Requires FFmpeg, whisper-cli and a downloaded GGML model."
+      Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+      <Button x:Name="CancelAudioButton" Content="Cancel AI" Click="CancelAudio_Click"
+       Style="{StaticResource SecondaryButton}" IsEnabled="False" Padding="12,7" Margin="0,0,8,0"/>
+      <Button x:Name="RunAudioAlignmentButton" Content="Recognize &amp; Match Audio"
+       Click="RunAudioAlignment_Click" Style="{StaticResource PrimaryButton}" Padding="14,7"/>
+     </StackPanel>
+    </DockPanel>
+   </Grid>
+  </Border>
+  <Border Grid.Row="4" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+   BorderThickness="1" CornerRadius="9" Padding="12" Margin="0,12,0,12">
+   <StackPanel>
+    <TextBlock x:Name="ResultText" Text="Enter at least two matching anchors, then choose Analyze."
+     TextWrapping="Wrap" FontWeight="SemiBold"/>
+    <TextBlock x:Name="DetailsText" Text="The engine estimates fixed offset and progressive drift. It does not use speech recognition or claim automatic audio alignment."
+     TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0"/>
+   </StackPanel>
+  </Border>
+  <DockPanel Grid.Row="5">
+   <Button Content="Analyze anchors" Click="Analyze_Click" Style="{StaticResource SecondaryButton}"
+    Padding="14,8" Margin="0,0,8,0"/>
+   <Button Content="Reset this subtitle profile" Click="Reset_Click" Style="{StaticResource SecondaryButton}"
+    Padding="14,8" Margin="0,0,8,0"/>
+   <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+    <Button Content="Cancel" IsCancel="True" Style="{StaticResource SecondaryButton}" Padding="16,8" Margin="0,0,8,0"/>
+    <Button x:Name="ApplyButton" Content="Apply &amp; Save" Click="Apply_Click" IsEnabled="False"
+     Style="{StaticResource PrimaryButton}" Padding="16,8"/>
+   </StackPanel>
+  </DockPanel>
+ </Grid>
+</Window>

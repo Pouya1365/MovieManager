@@ -1,0 +1,94 @@
+<Window x:Class="MovieManager.Modules.Media.Views.StorageDashboardWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Intelligent Storage Dashboard" Height="820" Width="1380" MinHeight="650" MinWidth="1050"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+ </ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+ <Grid Margin="22"><Grid.RowDefinitions>
+  <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="2*"/>
+  <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+ </Grid.RowDefinitions>
+ <DockPanel Margin="0,0,0,12">
+  <StackPanel>
+   <TextBlock Text="Intelligent Storage Management Dashboard" FontSize="25" FontWeight="Bold"/>
+   <TextBlock Text="Monitor registered storage roots, capacity, media usage, missing files and growth trends. The dashboard is read-only."
+    Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+  </StackPanel>
+  <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+   <Button Content="Health diagnostics…" Style="{StaticResource SecondaryButton}" Click="HealthDiagnostics_Click" Margin="0,0,8,0"/>
+   <Button Content="Storage intelligence…" Style="{StaticResource SecondaryButton}" Click="Intelligence_Click" Margin="0,0,8,0"/>
+   <Button Content="Refresh" Style="{StaticResource SecondaryButton}" Click="Refresh_Click" Margin="0,0,8,0"/>
+   <Button Content="Export report…" Style="{StaticResource PrimaryButton}" Click="Export_Click"/>
+  </StackPanel>
+ </DockPanel>
+ <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,12">
+  <Border Background="{DynamicResource Surface}" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+   <StackPanel><TextBlock Text="Total capacity" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="CapacityText" Text="—" FontSize="20" FontWeight="Bold"/></StackPanel>
+  </Border>
+  <Border Background="{DynamicResource Surface}" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+   <StackPanel><TextBlock Text="Available space" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="FreeText" Text="—" FontSize="20" FontWeight="Bold"/></StackPanel>
+  </Border>
+  <Border Background="{DynamicResource Surface}" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+   <StackPanel><TextBlock Text="Library footprint" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="LibraryText" Text="—" FontSize="20" FontWeight="Bold"/></StackPanel>
+  </Border>
+  <Border Background="{DynamicResource Surface}" CornerRadius="8" Padding="10" Margin="0,0,6,0">
+   <StackPanel><TextBlock Text="Movie / Episode" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="MediaSplitText" Text="—" FontSize="17" FontWeight="Bold"/></StackPanel>
+  </Border>
+  <Border Background="{DynamicResource Surface}" CornerRadius="8" Padding="10">
+   <StackPanel><TextBlock Text="Alerts / Missing" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="AlertsText" Text="—" FontSize="20" FontWeight="Bold"/></StackPanel>
+  </Border>
+ </UniformGrid>
+ <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+  BorderThickness="1" CornerRadius="10" Padding="8" Margin="0,0,0,10">
+  <DockPanel>
+   <TextBlock DockPanel.Dock="Top" Text="Registered storage roots and capacity" FontWeight="SemiBold" Margin="4,2,4,8"/>
+   <DataGrid x:Name="VolumesGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+    SelectionMode="Single" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+    RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+    BorderThickness="0" GridLinesVisibility="Horizontal">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="Storage root" Binding="{Binding DisplayName}" Width="*"/>
+     <DataGridTextColumn Header="Path" Binding="{Binding RootPath}" Width="2*"/>
+     <DataGridTextColumn Header="Type" Binding="{Binding DriveType}" Width="80"/>
+     <DataGridTextColumn Header="Format" Binding="{Binding DriveFormat}" Width="80"/>
+     <DataGridTextColumn Header="Total" Binding="{Binding TotalDisplay}" Width="100"/>
+     <DataGridTextColumn Header="Free" Binding="{Binding FreeDisplay}" Width="100"/>
+     <DataGridTextColumn Header="Free %" Binding="{Binding FreePercent, StringFormat={}{0:0.0}%}" Width="75"/>
+     <DataGridTextColumn Header="Library" Binding="{Binding LibraryDisplay}" Width="100"/>
+     <DataGridTextColumn Header="Movies" Binding="{Binding MovieFileCount}" Width="70"/>
+     <DataGridTextColumn Header="Episodes" Binding="{Binding EpisodeFileCount}" Width="75"/>
+     <DataGridTextColumn Header="Missing" Binding="{Binding MissingFileCount}" Width="75"/>
+     <DataGridTextColumn Header="Health" Binding="{Binding Health}" Width="90"/>
+     <DataGridTextColumn Header="Recommendation" Binding="{Binding Recommendation}" Width="2*"/>
+    </DataGrid.Columns>
+   </DataGrid>
+  </DockPanel>
+ </Border>
+ <Border Grid.Row="3" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+  BorderThickness="1" CornerRadius="10" Padding="8">
+  <DockPanel>
+   <TextBlock DockPanel.Dock="Top" Text="Growth forecast and smart recommendations" FontWeight="SemiBold" Margin="4,2,4,8"/>
+   <DataGrid x:Name="ForecastGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+    SelectionMode="Single" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+    RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+    BorderThickness="0" GridLinesVisibility="Horizontal">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="Storage root" Binding="{Binding DisplayName}" Width="*"/>
+     <DataGridTextColumn Header="Current library" Binding="{Binding CurrentLibraryBytes, StringFormat={}{0:N0} bytes}" Width="150"/>
+     <DataGridTextColumn Header="Estimated monthly growth" Binding="{Binding ForecastDisplay}" Width="190"/>
+     <DataGridTextColumn Header="Estimated days until full" Binding="{Binding DaysUntilFullDisplay}" Width="180"/>
+    </DataGrid.Columns>
+   </DataGrid>
+  </DockPanel>
+ </Border>
+ <DockPanel Grid.Row="4" Margin="0,10,0,0">
+  <TextBlock x:Name="StatusText" Text="Loading storage information…"
+   Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+  <Button Content="Close" Style="{StaticResource SecondaryButton}" IsCancel="True"
+   DockPanel.Dock="Right" Padding="18,8"/>
+ </DockPanel>
+ </Grid>
+</Window>

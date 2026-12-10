@@ -1,0 +1,245 @@
+<UserControl x:Class="MovieManager.Modules.Profiles.Views.ProfilesView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Background="{DynamicResource AppBackground}">
+ <Grid Margin="22">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,14">
+   <TextBlock Text="Profiles / پروفایل‌ها" FontSize="27" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+   <TextBlock Text="Manage users, personal preferences and favorites / مدیریت کاربران و علاقه‌مندی‌ها"
+              Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+  </StackPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="300"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Grid.Column="0" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+           BorderThickness="1" CornerRadius="9" Padding="10">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+      <TextBlock Text="User profiles" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="2,2,0,8"/>
+      <Button x:Name="NewProfileButton" Content="+ New profile / پروفایل جدید" Click="NewProfile_Click" Padding="8"/>
+     </StackPanel>
+     <ListBox x:Name="ProfilesList" BorderThickness="0" Background="Transparent"
+              SelectionChanged="Profiles_SelectionChanged">
+      <ListBox.ItemTemplate>
+       <DataTemplate>
+        <Border Padding="8" Margin="2" CornerRadius="7" Background="{DynamicResource SurfaceHover}">
+         <StackPanel Orientation="Horizontal">
+          <Border Width="42" Height="42" CornerRadius="21" Background="{DynamicResource BorderColor}" ClipToBounds="True">
+           <Image Source="{Binding AvatarPath}" Stretch="UniformToFill"/>
+          </Border>
+          <StackPanel VerticalAlignment="Center" Margin="10,0,0,0">
+           <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+           <TextBlock Text="{Binding PreferredLanguage}" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+          </StackPanel>
+         </StackPanel>
+        </Border>
+       </DataTemplate>
+      </ListBox.ItemTemplate>
+     </ListBox>
+    </DockPanel>
+   </Border>
+   <Border Grid.Column="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+           BorderThickness="1" CornerRadius="9" Padding="16">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel>
+      <TextBlock Text="Profile settings / تنظیمات پروفایل" FontSize="18" FontWeight="SemiBold"
+                 Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,12"/>
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+       </Grid.RowDefinitions>
+       <TextBlock Text="Display name / نام" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+       <TextBox x:Name="NameBox" Grid.Column="1" Padding="7" Margin="0,0,0,8"/>
+       <TextBlock Grid.Row="1" Text="Language / زبان" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+       <ComboBox x:Name="LanguageBox" Grid.Row="1" Grid.Column="1" Padding="6" Margin="0,0,0,8">
+        <ComboBoxItem Content="فارسی" Tag="fa"/><ComboBoxItem Content="English" Tag="en"/><ComboBoxItem Content="Deutsch" Tag="de"/><ComboBoxItem Content="Español" Tag="es"/><ComboBoxItem Content="Français" Tag="fr"/><ComboBoxItem Content="العربية" Tag="ar"/>
+       </ComboBox>
+       <TextBlock Grid.Row="2" Text="Theme / تم" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+       <ComboBox x:Name="ThemeBox" Grid.Row="2" Grid.Column="1" Padding="6" Margin="0,0,0,8">
+        <ComboBoxItem Content="Cinema Noir · Gold (Premium)" Tag="CinemaNoir"/>
+        <ComboBoxItem Content="Midnight Blue · Premium" Tag="MidnightBluePremium"/>
+        <ComboBoxItem Content="Velvet Red · Premium" Tag="VelvetRed"/>
+        <ComboBoxItem Content="OLED Black · Premium" Tag="OledBlack"/>
+        <ComboBoxItem Content="Dark Cinema" Tag="Dark"/><ComboBoxItem Content="Light Minimal" Tag="Light"/>
+        <ComboBoxItem Content="Midnight Blue" Tag="MidnightBlue"/><ComboBoxItem Content="Emerald Studio" Tag="Emerald"/>
+        <ComboBoxItem Content="Crimson Theater" Tag="Crimson"/><ComboBoxItem Content="Warm Cinema" Tag="WarmCinema"/>
+        <ComboBoxItem Content="Graphite Pro" Tag="Graphite"/>
+               <ComboBoxItem Content="Arctic Silver" Tag="ArcticSilver"/>
+        <ComboBoxItem Content="Amethyst Velvet" Tag="Amethyst"/>
+        <ComboBoxItem Content="Sakura Blush" Tag="Sakura"/>
+        <ComboBoxItem Content="Forest Emerald" Tag="Forest"/>
+        <ComboBoxItem Content="Copper Lounge" Tag="Copper"/>
+        <ComboBoxItem Content="Monochrome Studio" Tag="Monochrome"/>
+        <ComboBoxItem Content="Cyber Cyan" Tag="CyberCyan"/>
+        <ComboBoxItem Content="Burgundy Velvet" Tag="Burgundy"/>
+        <ComboBoxItem Content="Desert Dusk" Tag="DesertDusk"/>
+        <ComboBoxItem Content="Aurora Borealis" Tag="Aurora"/>
+        <ComboBoxItem Content="Oceanic Blue" Tag="Oceanic"/>
+        <ComboBoxItem Content="Rose Gold Lounge" Tag="RoseGold"/>
+        <ComboBoxItem Content="Deep Purple" Tag="DeepPurple"/>
+        <ComboBoxItem Content="Nordic Calm" Tag="Nord"/>
+        <ComboBoxItem Content="Obsidian Gold" Tag="ObsidianGold"/>
+        <ComboBoxItem Content="Royal Sapphire" Tag="RoyalSapphire"/>
+        <ComboBoxItem Content="Champagne" Tag="Champagne"/>
+        <ComboBoxItem Content="Pearl White" Tag="PearlWhite"/>
+        <ComboBoxItem Content="Lavender Mist" Tag="LavenderMist"/>
+        <ComboBoxItem Content="Mint Glass" Tag="MintGlass"/>
+        <ComboBoxItem Content="Ivory Paper" Tag="IvoryPaper"/>
+        <ComboBoxItem Content="Rose Quartz" Tag="RoseQuartz"/>
+        <ComboBoxItem Content="Glacier Blue" Tag="GlacierBlue"/>
+        <ComboBoxItem Content="Mocha Lounge" Tag="Mocha"/>
+        <ComboBoxItem Content="Olive Night" Tag="OliveNight"/>
+        <ComboBoxItem Content="Teal Lagoon" Tag="TealLagoon"/>
+        <ComboBoxItem Content="Plum Night" Tag="PlumNight"/>
+        <ComboBoxItem Content="Amber Theater" Tag="AmberTheater"/>
+        <ComboBoxItem Content="Retro VHS" Tag="RetroVHS"/>
+        <ComboBoxItem Content="Terminal Green" Tag="TerminalGreen"/>
+        <ComboBoxItem Content="Solarized Dark" Tag="SolarizedDark"/>
+        <ComboBoxItem Content="Solarized Light" Tag="SolarizedLight"/>
+        <ComboBoxItem Content="High Contrast Dark" Tag="HighContrastDark"/>
+        <ComboBoxItem Content="High Contrast Light" Tag="HighContrastLight"/>
+         <ComboBoxItem Content="Black Diamond" Tag="BlackDiamond"/>
+         <ComboBoxItem Content="Royal Emerald" Tag="RoyalEmerald"/>
+         <ComboBoxItem Content="Platinum" Tag="Platinum"/>
+         <ComboBoxItem Content="Imperial Purple" Tag="ImperialPurple"/>
+         <ComboBoxItem Content="Black Marble" Tag="BlackMarble"/>
+         <ComboBoxItem Content="IMAX Night" Tag="IMAXNight"/>
+         <ComboBoxItem Content="Hollywood Premiere" Tag="HollywoodPremiere"/>
+         <ComboBoxItem Content="Classic Film" Tag="ClassicFilm"/>
+         <ComboBoxItem Content="Golden Age" Tag="GoldenAge"/>
+         <ComboBoxItem Content="Drive-In" Tag="DriveIn"/>
+         <ComboBoxItem Content="Cyberpunk 2077" Tag="Cyberpunk2077"/>
+         <ComboBoxItem Content="Neon Tokyo" Tag="NeonTokyo"/>
+         <ComboBoxItem Content="Holographic" Tag="Holographic"/>
+         <ComboBoxItem Content="Matrix Code" Tag="MatrixCode"/>
+         <ComboBoxItem Content="Electric Violet" Tag="ElectricViolet"/>
+         <ComboBoxItem Content="Rainforest" Tag="Rainforest"/>
+         <ComboBoxItem Content="Autumn Leaves" Tag="AutumnLeaves"/>
+         <ComboBoxItem Content="Alpine Lake" Tag="AlpineLake"/>
+         <ComboBoxItem Content="Bamboo Zen" Tag="BambooZen"/>
+         <ComboBoxItem Content="Volcanic Lava" Tag="VolcanicLava"/>
+         <ComboBoxItem Content="Galaxy" Tag="Galaxy"/>
+         <ComboBoxItem Content="Nebula" Tag="Nebula"/>
+         <ComboBoxItem Content="Black Hole" Tag="BlackHole"/>
+         <ComboBoxItem Content="Lunar Silver" Tag="LunarSilver"/>
+         <ComboBoxItem Content="Mars Colony" Tag="MarsColony"/>
+         <ComboBoxItem Content="Snow White" Tag="SnowWhite"/>
+         <ComboBoxItem Content="Porcelain" Tag="Porcelain"/>
+         <ComboBoxItem Content="Sand Beige" Tag="SandBeige"/>
+         <ComboBoxItem Content="Paper Gray" Tag="PaperGray"/>
+         <ComboBoxItem Content="Light Aqua" Tag="LightAqua"/>
+         <ComboBoxItem Content="Peach Cream" Tag="PeachCream"/>
+         <ComboBoxItem Content="Cotton Candy" Tag="CottonCandy"/>
+         <ComboBoxItem Content="Baby Blue" Tag="BabyBlue"/>
+         <ComboBoxItem Content="Lilac Dream" Tag="LilacDream"/>
+         <ComboBoxItem Content="Pistachio" Tag="Pistachio"/>
+         <ComboBoxItem Content="Windows Fluent" Tag="WindowsFluent"/>
+         <ComboBoxItem Content="macOS Midnight" Tag="macOSMidnight"/>
+         <ComboBoxItem Content="Material You" Tag="MaterialYou"/>
+         <ComboBoxItem Content="Dracula" Tag="Dracula"/>
+         <ComboBoxItem Content="Tokyo Night" Tag="TokyoNight"/>
+         <ComboBoxItem Content="Retro Arcade" Tag="RetroArcade"/>
+         <ComboBoxItem Content="Synthwave" Tag="Synthwave"/>
+         <ComboBoxItem Content="Vintage Newspaper" Tag="VintageNewspaper"/>
+         <ComboBoxItem Content="Sepia Cinema" Tag="SepiaCinema"/>
+         <ComboBoxItem Content="Classic Computer" Tag="ClassicComputer"/>
+         <ComboBoxItem Content="Fire &amp; Ice" Tag="FireIce"/>
+         <ComboBoxItem Content="Coral Sunset" Tag="CoralSunset"/>
+         <ComboBoxItem Content="Espresso" Tag="Espresso"/>
+         <ComboBoxItem Content="Deep Ocean" Tag="DeepOcean"/>
+         <ComboBoxItem Content="Polar Night" Tag="PolarNight"/>
+         <ComboBoxItem Content="Reading Mode" Tag="ReadingMode"/>
+         <ComboBoxItem Content="Low Blue Light" Tag="LowBlueLight"/>
+         <ComboBoxItem Content="True Grayscale" Tag="TrueGrayscale"/>
+         <ComboBoxItem Content="Color Vision Friendly" Tag="ColorVisionFriendly"/>
+         <ComboBoxItem Content="Artwork Palette" Tag="ArtworkPalette"/>
+</ComboBox>
+       <TextBlock Grid.Row="3" Text="Avatar / آواتار" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+       <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
+        <TextBox x:Name="AvatarPathBox" IsReadOnly="True" Padding="7" Width="300"/>
+        <Button Content="Browse..." Click="BrowseAvatar_Click" Margin="8,0,0,0" Padding="10,5"/>
+       </StackPanel>
+      </Grid>
+      <StackPanel Orientation="Horizontal" Margin="0,8,0,18">
+       <Button x:Name="SaveProfileButton" Content="Save profile / ذخیره" Click="SaveProfile_Click" Padding="12,7"/>
+       <Button x:Name="DeleteProfileButton" Content="Delete profile / حذف" Click="DeleteProfile_Click" Padding="12,7" Margin="8,0,0,0"/>
+      </StackPanel>
+      <Separator/>
+      <TextBlock Text="Favorites / علاقه‌مندی‌ها" FontSize="18" FontWeight="SemiBold"
+                 Foreground="{DynamicResource TextPrimary}" Margin="0,14,0,8"/>
+      <TextBlock Text="Genre, Actor, Director or Movie. For people/movies, enter their local record ID or name."
+                 TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,8"/>
+      <StackPanel Orientation="Horizontal">
+       <ComboBox x:Name="FavoriteTypeBox" Width="125" SelectedIndex="0" Padding="6">
+        <ComboBoxItem Content="Genre"/><ComboBoxItem Content="Actor"/><ComboBoxItem Content="Director"/><ComboBoxItem Content="Movie"/>
+       </ComboBox>
+       <TextBox x:Name="FavoriteValueBox" Width="260" Padding="7" Margin="8,0,0,0"
+                ToolTip="Genre or local record ID/name"/>
+       <Button Content="Add / افزودن" Click="AddFavorite_Click" Padding="10,5" Margin="8,0,0,0"/>
+      </StackPanel>
+      <DataGrid x:Name="FavoritesGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                IsReadOnly="True" Height="210" Margin="0,10,0,0" SelectionMode="Single">
+       <DataGrid.Columns>
+        <DataGridTextColumn Header="Type" Binding="{Binding FavoriteType}" Width="110"/>
+        <DataGridTextColumn Header="Favorite" Binding="{Binding Value}" Width="*"/>
+        <DataGridTextColumn Header="Record ID" Binding="{Binding TargetId}" Width="90"/>
+       </DataGrid.Columns>
+      </DataGrid>
+      <Button Content="Remove selected favorite / حذف علاقه‌مندی انتخاب‌شده"
+              Click="RemoveFavorite_Click" HorizontalAlignment="Left" Padding="10,6" Margin="0,8,0,0"/>
+      <Separator Margin="0,18,0,12"/>
+      <DockPanel Margin="0,0,0,8">
+       <Button Content="Refresh dashboard" Click="RefreshDashboard_Click"
+               DockPanel.Dock="Right" Padding="10,5"/>
+       <TextBlock Text="Watch dashboard / داشبورد تماشا" FontSize="18" FontWeight="SemiBold"
+                  Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+      </DockPanel>
+      <TextBlock x:Name="WatchSummaryText" Text="Select a profile to view its watch activity."
+                 Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,10"/>
+      <TextBlock Text="Series progress / پیشرفت سریال‌ها" FontWeight="SemiBold"
+                 Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,6"/>
+      <DataGrid x:Name="SeriesProgressGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                IsReadOnly="True" Height="160" Margin="0,0,0,12" SelectionMode="Single">
+       <DataGrid.Columns>
+        <DataGridTextColumn Header="Series" Binding="{Binding Title}" Width="2*"/>
+        <DataGridTextColumn Header="Episodes watched" Binding="{Binding ProgressText}" Width="*"/>
+       </DataGrid.Columns>
+      </DataGrid>
+      <TextBlock Text="Continue watching / ادامه تماشا" FontWeight="SemiBold"
+                 Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,6"/>
+      <DataGrid x:Name="ContinueWatchingGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                IsReadOnly="True" Height="190" Margin="0,0,0,6" SelectionMode="Single">
+       <DataGrid.Columns>
+        <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="2*"/>
+        <DataGridTextColumn Header="Series / Type" Binding="{Binding Detail}" Width="2*"/>
+        <DataGridTextColumn Header="Progress" Binding="{Binding ProgressText}" Width="85"/>
+        <DataGridTextColumn Header="Last played" Binding="{Binding LastPlayedUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="140"/>
+       </DataGrid.Columns>
+      </DataGrid>
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+       <Button Content="Mark watched" Click="DashboardMarkWatched_Click" Padding="10,5"/>
+       <Button Content="Mark unwatched" Click="DashboardMarkUnwatched_Click"
+               Padding="10,5" Margin="8,0,0,0"/>
+      </StackPanel>
+      <DockPanel Margin="0,0,0,6">
+       <Button Content="Clear history" Click="ClearWatchHistory_Click"
+               DockPanel.Dock="Right" Padding="10,5"/>
+       <TextBlock Text="Watch history / تاریخچه تماشا" FontWeight="SemiBold"
+                  Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+      </DockPanel>
+      <DataGrid x:Name="WatchHistoryGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                IsReadOnly="True" Height="210" Margin="0,0,0,8" SelectionMode="Single">
+       <DataGrid.Columns>
+        <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="2*"/>
+        <DataGridTextColumn Header="Series / Type" Binding="{Binding Detail}" Width="2*"/>
+        <DataGridTextColumn Header="Watched at" Binding="{Binding WatchedAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="150"/>
+       </DataGrid.Columns>
+      </DataGrid>
+     </StackPanel>
+    </ScrollViewer>
+   </Border>
+  </Grid>
+  <TextBlock x:Name="StatusText" Grid.Row="2" Foreground="{DynamicResource TextSecondary}" Margin="2,10,0,0"/>
+ </Grid>
+</UserControl>

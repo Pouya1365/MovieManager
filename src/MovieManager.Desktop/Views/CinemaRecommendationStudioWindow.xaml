@@ -1,0 +1,101 @@
+<Window x:Class="MovieManager.Desktop.Views.CinemaRecommendationStudioWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Cinema Intelligence" Width="1220" Height="850" MinWidth="940" MinHeight="650"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}">
+ <Window.Resources>
+  <Style x:Key="PanelCard" TargetType="Border">
+   <Setter Property="Background" Value="{DynamicResource Surface}"/><Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="12"/><Setter Property="Padding" Value="15"/><Setter Property="Margin" Value="5"/>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="5,0,5,12">
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+    <TextBlock Text="Profile" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+    <ComboBox x:Name="ProfileBox" Width="210" Height="34" DisplayMemberPath="DisplayName" SelectionChanged="Profile_Changed" VerticalContentAlignment="Center"/>
+   </StackPanel>
+   <StackPanel>
+    <TextBlock x:Name="EyebrowText" Text="CINEMA INTELLIGENCE · PHASE 208" Foreground="{DynamicResource AccentBrush}" FontWeight="Bold" FontSize="10"/>
+    <TextBlock x:Name="PageTitleText" Text="Your next favorite, discovered" Foreground="{DynamicResource TextPrimary}" FontSize="27" FontWeight="SemiBold" Margin="0,4"/>
+    <TextBlock x:Name="SubtitleText" Text="Recommendations grounded in your library, taste and watch plans." Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+    <TextBlock x:Name="MethodNoteText" Text="Match scores are relative ranking signals, not probabilities. Recommendations use your profile's movie ratings, favorites and feedback." Foreground="{DynamicResource TextSecondary}" FontSize="10" TextWrapping="Wrap" Margin="0,3,0,0"/>
+   </StackPanel>
+  </DockPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Style="{StaticResource PanelCard}"><StackPanel><TextBlock Text="Rated titles" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="RatedCountText" FontSize="23" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/></StackPanel></Border>
+   <Border Grid.Column="1" Style="{StaticResource PanelCard}"><StackPanel><TextBlock Text="Favorite titles" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="FavoriteCountText" FontSize="23" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/></StackPanel></Border>
+   <Border Grid.Column="2" Style="{StaticResource PanelCard}"><StackPanel><TextBlock Text="Taste confidence" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="ConfidenceText" FontSize="23" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/></StackPanel></Border>
+   <Border Grid.Column="3" Style="{StaticResource PanelCard}"><StackPanel><TextBlock Text="Next planned session" Foreground="{DynamicResource TextSecondary}"/><TextBlock x:Name="NextPlanText" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/></StackPanel></Border>
+  </Grid>
+  <Grid Grid.Row="2">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
+   <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
+    <StackPanel>
+     <Border Style="{StaticResource PanelCard}">
+      <StackPanel>
+       <TextBlock Text="Your cinema taste" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,10"/>
+       <TextBlock Text="Favorite genres" Foreground="{DynamicResource TextSecondary}"/>
+       <TextBlock x:Name="GenresText" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,12"/>
+       <TextBlock Text="Favorite people" Foreground="{DynamicResource TextSecondary}"/>
+       <TextBlock x:Name="PeopleText" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,12"/>
+       <TextBlock Text="Genres to de-emphasize" Foreground="{DynamicResource TextSecondary}"/>
+       <TextBlock x:Name="AvoidText" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}" Margin="0,4,0,12"/>
+       <TextBlock x:Name="TasteSummaryText" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}"/>
+      </StackPanel>
+     </Border>
+     <Border Style="{StaticResource PanelCard}">
+      <StackPanel>
+       <TextBlock Text="Smart queue" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+       <TextBlock x:Name="QueueSummaryText" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,6,0,10"/>
+       <Button x:Name="OptimizeQueueButton" Content="Optimize queue order" Click="OptimizeQueue_Click" Padding="12,8"/>
+      </StackPanel>
+     </Border>
+     <Border Style="{StaticResource PanelCard}">
+      <StackPanel>
+       <TextBlock Text="Calendar-aware planning" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+       <TextBlock x:Name="CalendarSummaryText" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+   </ScrollViewer>
+   <Border Grid.Column="1" Style="{StaticResource PanelCard}">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <DockPanel Margin="0,0,0,10">
+      <Button DockPanel.Dock="Right" Content="Refresh" Click="Refresh_Click" Padding="12,6"/>
+      <StackPanel>
+       <TextBlock Text="Recommended for you" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+       <TextBlock x:Name="RecommendationCountText" Foreground="{DynamicResource TextSecondary}" FontSize="11"/>
+      </StackPanel>
+     </DockPanel>
+     <DataGrid x:Name="RecommendationsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+       SelectionMode="Single" HeadersVisibility="Column" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+       RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}" BorderThickness="0" GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Type" Binding="{Binding CatalogType}" Width="75"/>
+      <DataGridTextColumn Header="Title / next episode" Binding="{Binding Title}" Width="2*"/>
+       <DataGridTextColumn Header="Year" Binding="{Binding Year}" Width="65"/>
+       <DataGridTextColumn Header="Match" Binding="{Binding ScoreLabel}" Width="90"/>
+       <DataGridTextColumn Header="Rating" Binding="{Binding Rating}" Width="75"/>
+       <DataGridTextColumn Header="Genres" Binding="{Binding Genres}" Width="*"/>
+       <DataGridTextColumn Header="Why this?" Binding="{Binding Reasons}" Width="2*"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </Grid>
+   </Border>
+  </Grid>
+  <DockPanel Grid.Row="3" Margin="5,10,5,0">
+   <WrapPanel DockPanel.Dock="Right">
+    <Button x:Name="LikeButton" Content="Like" Click="Like_Click" Padding="12,7" Margin="4,0"/>
+    <Button x:Name="DislikeButton" Content="Dislike" Click="Dislike_Click" Padding="12,7" Margin="4,0"/>
+    <Button x:Name="HideButton" Content="Not interested" Click="Hide_Click" Padding="12,7" Margin="4,0"/>
+    <Button x:Name="AddQueueButton" Content="Add to queue" Click="AddQueue_Click" Padding="12,7" Margin="4,0"/>
+    <Button x:Name="CloseButton" Content="Close" Click="Close_Click" Padding="12,7" Margin="4,0"/>
+   </WrapPanel>
+   <TextBlock x:Name="StatusText" Text="Loading your cinema taste..." Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+  </DockPanel>
+ </Grid>
+</Window>

@@ -1,0 +1,53 @@
+<Window x:Class="MovieManager.Modules.Media.Views.MediaRepairWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Media &amp; Artwork Repair" Height="700" Width="1120" MinHeight="580" MinWidth="860"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+   </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+ </Window.Resources>
+ <Grid Margin="22">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,14">
+   <TextBlock Text="Media &amp; Artwork Repair / تعمیر تصاویر و رسانه" FontSize="24" FontWeight="Bold"/>
+   <TextBlock Text="Find missing files and safely relink existing replacements. Original files are never deleted or moved."
+              Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+  </StackPanel>
+  <DockPanel Grid.Row="1" Margin="0,0,0,10">
+   <TextBlock x:Name="SummaryText" Text="Scanning library..." VerticalAlignment="Center"
+              Foreground="{DynamicResource TextSecondary}"/>
+   <Button Content="Rescan" Style="{StaticResource SecondaryButton}" Click="Rescan_Click"
+           DockPanel.Dock="Right"/>
+  </DockPanel>
+  <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="10" Padding="8">
+   <DataGrid x:Name="MissingGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+             SelectionMode="Single" IsReadOnly="True" Background="{DynamicResource Surface}"
+             Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}"
+             AlternatingRowBackground="{DynamicResource SurfaceHover}" BorderThickness="0" GridLinesVisibility="None">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="Kind" Binding="{Binding Kind}" Width="115"/>
+     <DataGridTextColumn Header="Movie / Person" Binding="{Binding Owner}" Width="180"/>
+     <DataGridTextColumn Header="Asset" Binding="{Binding Asset}" Width="120"/>
+     <DataGridTextColumn Header="Missing path" Binding="{Binding MissingPath}" Width="*"/>
+     <DataGridTextColumn Header="Replacement" Binding="{Binding SuggestedPath}" Width="*"/>
+    </DataGrid.Columns>
+   </DataGrid>
+  </Border>
+  <DockPanel Grid.Row="3" Margin="0,10,0,0">
+   <TextBlock x:Name="StatusText" Text="Select a row, then choose a replacement file."
+              Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+   <Button Content="Close" Style="{StaticResource SecondaryButton}" IsCancel="True"
+           DockPanel.Dock="Right" Padding="18,8"/>
+   <Button Content="Choose replacement…" Style="{StaticResource SecondaryButton}"
+           Click="ChooseReplacement_Click" DockPanel.Dock="Right" Margin="0,0,8,0"/>
+   <Button Content="Relink selected" Style="{StaticResource PrimaryButton}"
+           Click="Relink_Click" DockPanel.Dock="Right" Margin="0,0,8,0"/>
+  </DockPanel>
+ </Grid>
+</Window>

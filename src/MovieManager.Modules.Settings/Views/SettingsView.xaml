@@ -1,0 +1,484 @@
+<UserControl x:Class="MovieManager.Modules.Settings.Views.SettingsView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Background="{DynamicResource AppBackground}">
+ <Grid Margin="22">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,14">
+   <TextBlock Text="Settings &amp; Customization / تنظیمات و شخصی‌سازی" FontSize="27" FontWeight="Bold"
+              Foreground="{DynamicResource TextPrimary}"/>
+   <TextBlock Text="Control the appearance, library paths, metadata providers and backups / مدیریت ظاهر و منابع برنامه"
+              Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+  </StackPanel>
+  <TabControl Grid.Row="1">
+   <TabItem Header="Appearance Studio">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="14">
+      <TextBlock Text="Interface" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,10"/>
+      <UniformGrid Columns="2">
+       <StackPanel Margin="5"><TextBlock Text="Language / زبان" Foreground="{DynamicResource TextSecondary}"/>
+        <ComboBox x:Name="LanguageBox" Padding="7"><ComboBoxItem Content="فارسی" Tag="fa"/><ComboBoxItem Content="English" Tag="en"/><ComboBoxItem Content="Deutsch" Tag="de"/><ComboBoxItem Content="Español" Tag="es"/><ComboBoxItem Content="Français" Tag="fr"/><ComboBoxItem Content="العربية" Tag="ar"/></ComboBox></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="Theme / تم" Foreground="{DynamicResource TextSecondary}"/>
+        <ComboBox x:Name="ThemeBox" Padding="7" MinWidth="240" SelectionChanged="ThemeBox_SelectionChanged">
+         <ComboBoxItem Content="Cinema Noir · Gold (Premium)" Tag="CinemaNoir"/>
+         <ComboBoxItem Content="Midnight Blue · Premium" Tag="MidnightBluePremium"/>
+         <ComboBoxItem Content="Velvet Red · Premium" Tag="VelvetRed"/>
+         <ComboBoxItem Content="OLED Black · Premium" Tag="OledBlack"/>
+         <ComboBoxItem Content="Dark Cinema" Tag="Dark"/><ComboBoxItem Content="Light Minimal" Tag="Light"/>
+         <ComboBoxItem Content="Midnight Blue" Tag="MidnightBlue"/><ComboBoxItem Content="Emerald Studio" Tag="Emerald"/>
+         <ComboBoxItem Content="Crimson Theater" Tag="Crimson"/><ComboBoxItem Content="Warm Cinema" Tag="WarmCinema"/>
+         <ComboBoxItem Content="Graphite Pro" Tag="Graphite"/>
+         <ComboBoxItem Content="Arctic Silver" Tag="ArcticSilver"/>
+         <ComboBoxItem Content="Amethyst Velvet" Tag="Amethyst"/>
+         <ComboBoxItem Content="Sakura Blush" Tag="Sakura"/>
+         <ComboBoxItem Content="Forest Emerald" Tag="Forest"/>
+         <ComboBoxItem Content="Copper Lounge" Tag="Copper"/>
+         <ComboBoxItem Content="Monochrome Studio" Tag="Monochrome"/>
+         <ComboBoxItem Content="Cyber Cyan" Tag="CyberCyan"/>
+         <ComboBoxItem Content="Burgundy Velvet" Tag="Burgundy"/>
+         <ComboBoxItem Content="Desert Dusk" Tag="DesertDusk"/>
+         <ComboBoxItem Content="Aurora Borealis" Tag="Aurora"/>
+         <ComboBoxItem Content="Oceanic Blue" Tag="Oceanic"/>
+         <ComboBoxItem Content="Rose Gold Lounge" Tag="RoseGold"/>
+         <ComboBoxItem Content="Deep Purple" Tag="DeepPurple"/>
+         <ComboBoxItem Content="Nordic Calm" Tag="Nord"/>
+         <ComboBoxItem Content="Obsidian Gold" Tag="ObsidianGold"/>
+         <ComboBoxItem Content="Royal Sapphire" Tag="RoyalSapphire"/>
+         <ComboBoxItem Content="Champagne" Tag="Champagne"/>
+         <ComboBoxItem Content="Pearl White" Tag="PearlWhite"/>
+         <ComboBoxItem Content="Lavender Mist" Tag="LavenderMist"/>
+         <ComboBoxItem Content="Mint Glass" Tag="MintGlass"/>
+         <ComboBoxItem Content="Ivory Paper" Tag="IvoryPaper"/>
+         <ComboBoxItem Content="Rose Quartz" Tag="RoseQuartz"/>
+         <ComboBoxItem Content="Glacier Blue" Tag="GlacierBlue"/>
+         <ComboBoxItem Content="Mocha Lounge" Tag="Mocha"/>
+         <ComboBoxItem Content="Olive Night" Tag="OliveNight"/>
+         <ComboBoxItem Content="Teal Lagoon" Tag="TealLagoon"/>
+         <ComboBoxItem Content="Plum Night" Tag="PlumNight"/>
+         <ComboBoxItem Content="Amber Theater" Tag="AmberTheater"/>
+         <ComboBoxItem Content="Retro VHS" Tag="RetroVHS"/>
+         <ComboBoxItem Content="Terminal Green" Tag="TerminalGreen"/>
+         <ComboBoxItem Content="Solarized Dark" Tag="SolarizedDark"/>
+         <ComboBoxItem Content="Solarized Light" Tag="SolarizedLight"/>
+         <ComboBoxItem Content="High Contrast Dark" Tag="HighContrastDark"/>
+         <ComboBoxItem Content="High Contrast Light" Tag="HighContrastLight"/>
+         <ComboBoxItem Content="Custom" Tag="Custom"/>
+                 <ComboBoxItem Content="Black Diamond" Tag="BlackDiamond"/>
+         <ComboBoxItem Content="Royal Emerald" Tag="RoyalEmerald"/>
+         <ComboBoxItem Content="Platinum" Tag="Platinum"/>
+         <ComboBoxItem Content="Imperial Purple" Tag="ImperialPurple"/>
+         <ComboBoxItem Content="Black Marble" Tag="BlackMarble"/>
+         <ComboBoxItem Content="IMAX Night" Tag="IMAXNight"/>
+         <ComboBoxItem Content="Hollywood Premiere" Tag="HollywoodPremiere"/>
+         <ComboBoxItem Content="Classic Film" Tag="ClassicFilm"/>
+         <ComboBoxItem Content="Golden Age" Tag="GoldenAge"/>
+         <ComboBoxItem Content="Drive-In" Tag="DriveIn"/>
+         <ComboBoxItem Content="Cyberpunk 2077" Tag="Cyberpunk2077"/>
+         <ComboBoxItem Content="Neon Tokyo" Tag="NeonTokyo"/>
+         <ComboBoxItem Content="Holographic" Tag="Holographic"/>
+         <ComboBoxItem Content="Matrix Code" Tag="MatrixCode"/>
+         <ComboBoxItem Content="Electric Violet" Tag="ElectricViolet"/>
+         <ComboBoxItem Content="Rainforest" Tag="Rainforest"/>
+         <ComboBoxItem Content="Autumn Leaves" Tag="AutumnLeaves"/>
+         <ComboBoxItem Content="Alpine Lake" Tag="AlpineLake"/>
+         <ComboBoxItem Content="Bamboo Zen" Tag="BambooZen"/>
+         <ComboBoxItem Content="Volcanic Lava" Tag="VolcanicLava"/>
+         <ComboBoxItem Content="Galaxy" Tag="Galaxy"/>
+         <ComboBoxItem Content="Nebula" Tag="Nebula"/>
+         <ComboBoxItem Content="Black Hole" Tag="BlackHole"/>
+         <ComboBoxItem Content="Lunar Silver" Tag="LunarSilver"/>
+         <ComboBoxItem Content="Mars Colony" Tag="MarsColony"/>
+         <ComboBoxItem Content="Snow White" Tag="SnowWhite"/>
+         <ComboBoxItem Content="Porcelain" Tag="Porcelain"/>
+         <ComboBoxItem Content="Sand Beige" Tag="SandBeige"/>
+         <ComboBoxItem Content="Paper Gray" Tag="PaperGray"/>
+         <ComboBoxItem Content="Light Aqua" Tag="LightAqua"/>
+         <ComboBoxItem Content="Peach Cream" Tag="PeachCream"/>
+         <ComboBoxItem Content="Cotton Candy" Tag="CottonCandy"/>
+         <ComboBoxItem Content="Baby Blue" Tag="BabyBlue"/>
+         <ComboBoxItem Content="Lilac Dream" Tag="LilacDream"/>
+         <ComboBoxItem Content="Pistachio" Tag="Pistachio"/>
+         <ComboBoxItem Content="Windows Fluent" Tag="WindowsFluent"/>
+         <ComboBoxItem Content="macOS Midnight" Tag="macOSMidnight"/>
+         <ComboBoxItem Content="Material You" Tag="MaterialYou"/>
+         <ComboBoxItem Content="Dracula" Tag="Dracula"/>
+         <ComboBoxItem Content="Tokyo Night" Tag="TokyoNight"/>
+         <ComboBoxItem Content="Retro Arcade" Tag="RetroArcade"/>
+         <ComboBoxItem Content="Synthwave" Tag="Synthwave"/>
+         <ComboBoxItem Content="Vintage Newspaper" Tag="VintageNewspaper"/>
+         <ComboBoxItem Content="Sepia Cinema" Tag="SepiaCinema"/>
+         <ComboBoxItem Content="Classic Computer" Tag="ClassicComputer"/>
+         <ComboBoxItem Content="Fire &amp; Ice" Tag="FireIce"/>
+         <ComboBoxItem Content="Coral Sunset" Tag="CoralSunset"/>
+         <ComboBoxItem Content="Espresso" Tag="Espresso"/>
+         <ComboBoxItem Content="Deep Ocean" Tag="DeepOcean"/>
+         <ComboBoxItem Content="Polar Night" Tag="PolarNight"/>
+         <ComboBoxItem Content="Reading Mode" Tag="ReadingMode"/>
+         <ComboBoxItem Content="Low Blue Light" Tag="LowBlueLight"/>
+         <ComboBoxItem Content="True Grayscale" Tag="TrueGrayscale"/>
+         <ComboBoxItem Content="Color Vision Friendly" Tag="ColorVisionFriendly"/>
+         <ComboBoxItem Content="Artwork Palette" Tag="ArtworkPalette"/>
+</ComboBox></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="Design Studio / سبک طراحی" Foreground="{DynamicResource TextSecondary}"/>
+        <ComboBox x:Name="DesignStyleBox" Padding="7" SelectionChanged="DesignStyleBox_SelectionChanged">
+         <ComboBoxItem Content="Cinema Premium" Tag="CinemaPremium"/>
+         <ComboBoxItem Content="Modern Streaming" Tag="ModernStreaming"/>
+         <ComboBoxItem Content="Apple TV Inspired" Tag="AppleMinimal"/>
+         <ComboBoxItem Content="Professional Studio" Tag="ProfessionalStudio"/>
+         <ComboBoxItem Content="Retro Cinema" Tag="RetroCinema"/>
+         <ComboBoxItem Content="Cyberpunk Neon" Tag="CyberpunkNeon"/>
+         <ComboBoxItem Content="Ocean Glass" Tag="OceanGlass"/>
+         <ComboBoxItem Content="Nordic Light" Tag="NordicLight"/>
+         <ComboBoxItem Content="Warm Paper" Tag="WarmPaper"/>
+         <ComboBoxItem Content="Forest Night" Tag="ForestNight"/>
+         <ComboBoxItem Content="Monochrome Pro" Tag="MonochromePro"/>
+         <ComboBoxItem Content="Sunset Cinema" Tag="SunsetCinema"/>
+        </ComboBox>
+        <CheckBox x:Name="UseDesignPaletteCheck" Content="Use design style colors instead of theme" Checked="DesignPalette_Changed" Unchecked="DesignPalette_Changed" Margin="8,4" Foreground="{DynamicResource TextPrimary}"/>
+        <TextBlock Text="Changes the visual character while keeping the same pages, data and features."
+                   Foreground="{DynamicResource TextSecondary}" FontSize="10" Margin="8,3,8,4" TextWrapping="Wrap"/>
+       </StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="Application layout / چیدمان برنامه" Foreground="{DynamicResource TextSecondary}"/>
+        <ComboBox x:Name="AppLayoutBox" Padding="7">
+         <ComboBoxItem Content="Sidebar left" Tag="SidebarLeft"/>
+         <ComboBoxItem Content="Sidebar right" Tag="SidebarRight"/>
+        </ComboBox></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="Interface density / تراکم رابط کاربری" Foreground="{DynamicResource TextSecondary}"/>
+        <ComboBox x:Name="AppDensityBox" Padding="7">
+         <ComboBoxItem Content="Comfortable" Tag="Comfortable"/>
+         <ComboBoxItem Content="Standard" Tag="Standard"/>
+         <ComboBoxItem Content="Compact" Tag="Compact"/>
+        </ComboBox></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="Font family / فونت" Foreground="{DynamicResource TextSecondary}"/>
+        <ComboBox x:Name="FontBox" IsEditable="True" Padding="7">
+         <ComboBoxItem Content="Segoe UI"/><ComboBoxItem Content="Tahoma"/><ComboBoxItem Content="Arial"/>
+         <ComboBoxItem Content="Aptos"/><ComboBoxItem Content="Calibri"/><ComboBoxItem Content="Georgia"/>
+         <ComboBoxItem Content="Trebuchet MS"/><ComboBoxItem Content="Bahnschrift"/><ComboBoxItem Content="Verdana"/>
+         <ComboBoxItem Content="Cambria"/><ComboBoxItem Content="Consolas"/><ComboBoxItem Content="Times New Roman"/>
+         <ComboBoxItem Content="Segoe UI Variable"/><ComboBoxItem Content="Vazirmatn"/>
+         <ComboBoxItem Content="IRANSans"/><ComboBoxItem Content="IRANSansX"/>
+        </ComboBox></StackPanel>
+       <TextBlock x:Name="FontAvailabilityText"
+                  Text="IRANSans requires a licensed Windows installation; Tahoma is used as a fallback."
+                  Foreground="{DynamicResource TextSecondary}" FontSize="10" Margin="8,0,8,4" TextWrapping="Wrap"/>
+       <StackPanel Margin="5"><TextBlock Text="Font size / اندازه فونت" Foreground="{DynamicResource TextSecondary}"/>
+        <ComboBox x:Name="FontSizeBox" Padding="7"><ComboBoxItem Content="10"/><ComboBoxItem Content="11"/><ComboBoxItem Content="12"/><ComboBoxItem Content="13"/><ComboBoxItem Content="14"/><ComboBoxItem Content="15"/><ComboBoxItem Content="16"/><ComboBoxItem Content="18"/><ComboBoxItem Content="20"/></ComboBox></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="Poster layout / نمایش پوستر" Foreground="{DynamicResource TextSecondary}"/>
+        <ComboBox x:Name="PosterLayoutBox" Padding="7"></ComboBox></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="Poster card theme / پوسته کارت پوستر" Foreground="{DynamicResource TextSecondary}"/>
+        <ComboBox x:Name="PosterCardThemeBox" Padding="7"><ComboBoxItem Tag="Cinema" Content="Cinema"/><ComboBoxItem Tag="Minimal" Content="Minimal"/><ComboBoxItem Tag="Warm" Content="Warm"/><ComboBoxItem Tag="Noir" Content="Noir"/><ComboBoxItem Tag="Emerald" Content="Emerald"/><ComboBoxItem Tag="Vibrant" Content="Vibrant"/><ComboBoxItem Tag="Classic" Content="Classic"/>
+         <ComboBoxItem Tag="Ocean" Content="Ocean"/><ComboBoxItem Tag="RoseGold" Content="RoseGold"/><ComboBoxItem Tag="Purple" Content="Purple"/><ComboBoxItem Tag="Nord" Content="Nord"/></ComboBox></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="People card theme" Foreground="{DynamicResource TextSecondary}"/><ComboBox x:Name="PeopleCardThemeBox" Padding="7"/></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="People layout / نمایش بازیگران" Foreground="{DynamicResource TextSecondary}"/>
+        <ComboBox x:Name="PeopleLayoutBox" Padding="7"></ComboBox></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="Poster size / اندازه پوستر" Foreground="{DynamicResource TextSecondary}"/>
+        <ComboBox x:Name="PosterSizeBox" Padding="7"><ComboBoxItem Tag="ExtraSmall" Content="Extra small"/><ComboBoxItem Tag="Small" Content="Small"/><ComboBoxItem Tag="Medium" Content="Medium"/><ComboBoxItem Tag="Large" Content="Large"/><ComboBoxItem Tag="ExtraLarge" Content="Extra large"/></ComboBox></StackPanel>
+      </UniformGrid>
+      <TextBlock Text="Advanced card appearance" FontSize="16" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="5,16,5,6"/>
+      <UniformGrid Columns="2" Margin="5">
+       <StackPanel Margin="5"><DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding ElementName=CardSpacingSlider, Path=Value, StringFormat=F2}" Foreground="{DynamicResource TextSecondary}"/><TextBlock Text="Card spacing" Foreground="{DynamicResource TextPrimary}"/></DockPanel><Slider x:Name="CardSpacingSlider" Minimum="0" Maximum="30" Value="14" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel>
+       <StackPanel Margin="5"><DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding ElementName=CardColumnsSlider, Path=Value, StringFormat=F2}" Foreground="{DynamicResource TextSecondary}"/><TextBlock Text="Columns (0 = automatic)" Foreground="{DynamicResource TextPrimary}"/></DockPanel><Slider x:Name="CardColumnsSlider" Minimum="0" Maximum="12" Value="0" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel>
+       <StackPanel Margin="5"><DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding ElementName=CardCornerRadiusSlider, Path=Value, StringFormat=F2}" Foreground="{DynamicResource TextSecondary}"/><TextBlock Text="Corner radius" Foreground="{DynamicResource TextPrimary}"/></DockPanel><Slider x:Name="CardCornerRadiusSlider" Minimum="0" Maximum="32" Value="10" TickFrequency="1" IsSnapToTickEnabled="True"/></StackPanel>
+       <StackPanel Margin="5"><DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding ElementName=CardShadowSlider, Path=Value, StringFormat=F2}" Foreground="{DynamicResource TextSecondary}"/><TextBlock Text="Card shadow" Foreground="{DynamicResource TextPrimary}"/></DockPanel><Slider x:Name="CardShadowSlider" Minimum="0" Maximum="1" Value="0.15" TickFrequency="0.05" IsSnapToTickEnabled="True"/></StackPanel>
+       <StackPanel Margin="5"><DockPanel><TextBlock DockPanel.Dock="Right" Text="{Binding ElementName=CardOpacitySlider, Path=Value, StringFormat=F2}" Foreground="{DynamicResource TextSecondary}"/><TextBlock Text="Card opacity" Foreground="{DynamicResource TextPrimary}"/></DockPanel><Slider x:Name="CardOpacitySlider" Minimum="0.3" Maximum="1" Value="1" TickFrequency="0.05" IsSnapToTickEnabled="True"/></StackPanel>
+       <CheckBox x:Name="CardHoverZoomCheck" Content="Hover zoom" IsChecked="True" Margin="5"/>
+       <CheckBox x:Name="CardTooltipsCheck" Content="Card tooltips" IsChecked="True" Margin="5"/>
+       <CheckBox x:Name="CardShowTitleCheck" Content="Show title / name" IsChecked="True" Margin="5"/>
+       <CheckBox x:Name="CardShowYearCheck" Content="Show year / birth date" IsChecked="True" Margin="5"/>
+       <CheckBox x:Name="CardShowRatingCheck" Content="Show rating" IsChecked="True" Margin="5"/>
+       <CheckBox x:Name="CardShowGenreCheck" Content="Show genre / role" IsChecked="True" Margin="5"/>
+      </UniformGrid>
+      <Button Content="Reset card appearance" Click="ResetCardAppearance_Click" HorizontalAlignment="Left" Margin="5" Padding="12,6"/>
+      <TextBlock Text="Live movie layout preview" FontWeight="SemiBold" Margin="5,10,5,4" Foreground="{DynamicResource TextPrimary}"/>
+      <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="6" Margin="5" Height="240" ClipToBounds="True"><ListBox x:Name="MovieLayoutPreview" Background="Transparent" BorderThickness="0" IsHitTestVisible="False"/></Border>
+      <TextBlock Text="Live people layout preview" FontWeight="SemiBold" Margin="5,10,5,4" Foreground="{DynamicResource TextPrimary}"/>
+      <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="6" Margin="5" Height="240" ClipToBounds="True"><ListBox x:Name="PeopleLayoutPreview" Background="Transparent" BorderThickness="0" IsHitTestVisible="False"/></Border>
+      <TextBlock Text="Theme library" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="5,16,5,6"/>
+      <TextBlock Text="Search themes" Foreground="{DynamicResource TextSecondary}" Margin="5"/>
+      <TextBox x:Name="ThemeSearchBox" Margin="5" Padding="7" TextChanged="ThemeSearch_Changed"/>
+      <WrapPanel Margin="5">
+       <CheckBox x:Name="FavoriteThemesOnly" Content="Favorite themes only" Checked="ThemeSearch_Changed" Unchecked="ThemeSearch_Changed" Margin="0,4,12,4"/>
+       <Button Content="Toggle selected theme favorite" Click="ToggleThemeFavorite_Click" Padding="8,4"/>
+      </WrapPanel>
+      <WrapPanel Margin="5">
+       <Button Content="Export appearance preset" Click="ExportAppearance_Click" Padding="8,4" Margin="0,0,8,0"/>
+       <Button Content="Import appearance preset" Click="ImportAppearance_Click" Padding="8,4"/>
+      </WrapPanel>
+      <TextBlock x:Name="ThemeMatchCount" Foreground="{DynamicResource TextSecondary}" Margin="5"/>
+      <UniformGrid x:Name="ThemeCardsPanel" Columns="4" Margin="0,0,0,8"/>
+      <TextBlock x:Name="SelectedThemeText" Text="Selected theme: Cinema Noir" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" Margin="6,0,0,8"/>
+      <Separator Margin="0,14"/>
+      <TextBlock Text="Custom theme builder / ساخت تم اختصاصی" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,10"/>
+      <UniformGrid Columns="2">
+       <StackPanel Margin="5"><TextBlock Text="Theme name"/><TextBox x:Name="CustomThemeNameBox" Padding="7"/></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="Background (#RRGGBB)"/><TextBox x:Name="CustomBackgroundBox" Padding="7"/></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="Surface (#RRGGBB)"/><TextBox x:Name="CustomSurfaceBox" Padding="7"/></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="Text (#RRGGBB)"/><TextBox x:Name="CustomTextBox" Padding="7"/></StackPanel>
+       <StackPanel Margin="5"><TextBlock Text="Accent (#RRGGBB)"/><TextBox x:Name="CustomAccentBox" Padding="7"/></StackPanel>
+      </UniformGrid>
+      <Button Content="Generate custom theme / ساخت تم" Click="GenerateTheme_Click" HorizontalAlignment="Left" Padding="12,7" Margin="5,8"/>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem Header="Advanced appearance" x:Name="AdvancedAppearanceTab">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="14">
+      <TextBlock Text="Advanced appearance" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+      <TextBlock Text="Choose independent designs for each page. Save settings to apply. Original appearance restores the existing page." TextWrapping="Wrap" Margin="0,8,0,12" Foreground="{DynamicResource TextSecondary}"/>
+      <UniformGrid x:Name="AdvancedAppearanceChoices" Columns="2"/>
+      <Button Content="Preview advanced appearance" Click="PreviewAdvancedAppearance_Click" HorizontalAlignment="Left" Margin="5,12,5,0" Padding="12,6"/>
+      <Button Content="Reset advanced appearance" Click="ResetAdvancedAppearance_Click" HorizontalAlignment="Left" Margin="5,12" Padding="12,6"/>
+      <TextBlock Text="Page and control presets share templates. Motion respects the application animation setting." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}"/>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem Header="Playback / MPV">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="14">
+      <TextBlock Text="MPV player settings / تنظیمات پخش‌کننده MPV"
+                 FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+      <TextBlock Text="Choose the MPV executable used by Smart Playback. Leave the path as mpv.exe to use the system PATH."
+                 TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,6,0,14"/>
+      <TextBlock Text="MPV executable path / مسیر فایل اجرایی MPV" Foreground="{DynamicResource TextSecondary}"/>
+      <Grid Margin="0,5,0,12">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <TextBox x:Name="MpvExecutableBox" Padding="8" VerticalContentAlignment="Center"/>
+       <Button Grid.Column="1" Content="Browse… / انتخاب فایل" Click="BrowseMpv_Click" Padding="12,7" Margin="8,0,0,0"/>
+      </Grid>
+      <TextBlock Text="Examples: C:\\Program Files\\mpv\\mpv.exe or mpv.exe"
+                 Foreground="{DynamicResource TextSecondary}"/>
+      <TextBlock Text="The new path will be used when the next playback window opens."
+                 Foreground="{DynamicResource TextSecondary}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem x:Name="TechnicalToolsTab" Header="Technical tools">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="14">
+      <TextBlock x:Name="FfprobeSettingsHeader" Text="FFprobe settings" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8"/>
+      <TextBlock x:Name="FfprobePathLabel" Text="FFprobe executable path" Margin="0,0,0,5"/>
+      <Grid Margin="0,0,0,8">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <TextBox x:Name="FfprobePathBox" Padding="8" FlowDirection="LeftToRight" TextAlignment="Left"/>
+       <Button x:Name="BrowseFfprobeButton" Grid.Column="1" Content="Browse ffprobe.exe" Click="BrowseFfprobe_Click" Padding="12,7" Margin="8,0,0,0"/>
+      </Grid>
+      <Button x:Name="TestFfprobeButton" Content="Test FFprobe" Click="TestFfprobe_Click" HorizontalAlignment="Left" Padding="12,7"/>
+      <TextBlock x:Name="FfprobeStatusText" Text="Not tested" TextWrapping="Wrap" Margin="0,6,0,18"/>
+      <Separator Margin="0,0,0,16"/>
+      <TextBlock x:Name="MediaInfoCliSettingsHeader" Text="MediaInfo CLI settings" FontSize="17" FontWeight="SemiBold"
+                 Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,8"/>
+      <TextBlock x:Name="MediaInfoCliDescriptionText" Text="Configure the MediaInfo CLI once; its path is used for advanced scans of all movie files."
+                 Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+      <TextBlock x:Name="MediaInfoCliPathLabel" Text="MediaInfo CLI executable path" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,5"/>
+      <Grid Margin="0,0,0,12">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <TextBox x:Name="MediaInfoCliPathBox" Text="mediainfo.exe" Padding="8" VerticalContentAlignment="Center" FlowDirection="LeftToRight" TextAlignment="Left"/>
+       <Button x:Name="BrowseMediaInfoCliButton" Grid.Column="1" Content="Select mediainfo.exe" Click="BrowseMediaInfoCli_Click"
+               Padding="12,7" Margin="8,0,0,0"/>
+      </Grid>
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+       <Button x:Name="TestMediaInfoCliButton" Content="Test MediaInfo CLI" Click="TestMediaInfoCli_Click"
+               Padding="12,7"/>
+      </StackPanel>
+      <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+              BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,12">
+       <TextBlock x:Name="MediaInfoCliStatusText" Text="MediaInfo CLI has not been tested."
+                  Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+      </Border>
+      <TextBlock x:Name="MediaInfoCliHelpText" Text="You need the CLI version, not just the MediaInfo graphical application. Leave mediainfo.exe to use the Windows PATH."
+                 Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+      <TextBlock x:Name="MediaInfoCliSaveHelpText" Text="Save settings to apply this path to movie scans. MediaInfo remains optional; ffprobe and manual editing are unaffected."
+                 Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem Header="Library / کتابخانه">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="14">
+      <TextBlock Text="Storage locations / مسیرهای ذخیره‌سازی" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+      <Grid Margin="0,10">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="150"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+       <TextBlock Text="Data directory" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+       <TextBox x:Name="DataDirectoryBox" Grid.Column="1" Padding="7" Margin="0,0,8,8"/>
+       <Button Grid.Column="2" Content="Browse" Click="BrowseData_Click" Margin="0,0,0,8" Padding="9,5"/>
+       <TextBlock Grid.Row="1" Text="Images directory" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+       <TextBox x:Name="ImageDirectoryBox" Grid.Row="1" Grid.Column="1" Padding="7" Margin="0,0,8,8"/>
+       <Button Grid.Row="1" Grid.Column="2" Content="Browse" Click="BrowseImages_Click" Margin="0,0,0,8" Padding="9,5"/>
+       <TextBlock Grid.Row="2" Text="Cache directory" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+       <TextBox x:Name="CacheDirectoryBox" Grid.Row="2" Grid.Column="1" Padding="7" Margin="0,0,8,8"/>
+       <Button Grid.Row="2" Grid.Column="2" Content="Browse" Click="BrowseCache_Click" Margin="0,0,0,8" Padding="9,5"/>
+      </Grid>
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+       <TextBlock Text="Cache limit (MB)" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+       <TextBox x:Name="CacheLimitBox" Width="100" Padding="7" Margin="10,0"/>
+       <Button Content="Clear cache / پاک‌سازی کش" Click="ClearCache_Click" Padding="10,5"/>
+      </StackPanel>
+      <CheckBox x:Name="AutoPostersCheck" Content="Automatically download movie posters / دانلود خودکار پوستر فیلم" Margin="0,6"/>
+      <CheckBox x:Name="AutoPeopleCheck" Content="Automatically download people images / دانلود خودکار تصاویر عوامل" Margin="0,6"/>
+      <CheckBox x:Name="PersianMetadataCheck" Content="Prefer Persian metadata when available / اولویت اطلاعات فارسی" Margin="0,6"/>
+      <Separator Margin="0,16,0,12"/>
+      <TextBlock Text="Media lifecycle defaults / سیاست پیش‌فرض چرخه عمر فایل‌ها" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8"/>
+      <UniformGrid Columns="4" Margin="0,0,0,8">
+       <StackPanel Margin="0,0,8,0"><TextBlock Text="Hot days / روزهای داغ"/><TextBox x:Name="LifecycleHotDaysBox" Padding="7"/></StackPanel>
+       <StackPanel Margin="0,0,8,0"><TextBlock Text="Cold after / شروع سرد"/><TextBox x:Name="LifecycleColdDaysBox" Padding="7"/></StackPanel>
+       <StackPanel Margin="0,0,8,0"><TextBlock Text="Archive after / بایگانی پس از"/><TextBox x:Name="LifecycleArchiveDaysBox" Padding="7"/></StackPanel>
+       <StackPanel><TextBlock Text="Keep versions / حفظ نسخه‌ها"/><TextBox x:Name="LifecycleKeepVersionsBox" Padding="7"/></StackPanel>
+      </UniformGrid>
+      <TextBlock Text="Archive destination / مسیر بایگانی"/><TextBox x:Name="LifecycleArchiveRootBox" Padding="7" Margin="0,4,0,8"/>
+      <TextBlock Text="Lifecycle planning reads this policy. No media files are moved automatically." Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+      <Separator Margin="0,12"/>
+      <CheckBox x:Name="LibraryMonitoringEnabledCheck" Content="Enable library monitoring by default" Margin="0,6"/>
+      <TextBlock Text="Monitoring is started when the library monitoring dashboard is opened. Configure the default here." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}"/>
+      <Separator Margin="0,12"/>
+      <TextBlock Text="Default subtitle synchronization (seconds, -30 to +30)"/>
+      <TextBox x:Name="DefaultSubtitleDelayBox" Width="100" HorizontalAlignment="Left" Padding="7" Margin="0,4,0,8"/>
+      <TextBlock Text="Playback defaults for new profiles (existing profile preferences remain unchanged)" FontWeight="SemiBold" Margin="0,6"/>
+      <TextBlock Text="Audio language (auto, fa, en, etc.)"/>
+      <TextBox x:Name="DefaultAudioLanguageBox" Padding="7" Margin="0,4,0,8"/>
+      <TextBlock Text="Subtitle language (auto, fa, en, etc.)"/>
+      <TextBox x:Name="DefaultSubtitleLanguageBox" Padding="7" Margin="0,4,0,8"/>
+      <TextBlock Text="Subtitle font size (16–60)"/>
+      <TextBox x:Name="DefaultSubtitleSizeBox" Padding="7" Margin="0,4,0,8"/>
+      <TextBlock Text="Subtitle position (0–100)"/>
+      <TextBox x:Name="DefaultSubtitlePositionBox" Padding="7" Margin="0,4,0,8"/>
+      <CheckBox x:Name="PersianSubtitlesCheck" Content="Prefer Persian subtitles / اولویت زیرنویس فارسی" Margin="0,6"/>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem Header="Providers / منابع اطلاعات">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="14">
+      <TextBlock Text="API credentials / کلیدهای دسترسی" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+      <TextBlock Text="Keys are stored in the local app settings file. Keep your Windows account protected and do not share this file."
+                 Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,6,0,12"/>
+      <TextBlock x:Name="OpenSubtitlesSettingsHeader" Text="OpenSubtitles.com settings" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8"/>
+      <TextBlock x:Name="OpenSubtitlesApiKeyLabel" Text="OpenSubtitles API key"/>
+      <PasswordBox x:Name="OpenSubtitlesApiKeyBox" Background="{DynamicResource SurfaceHover}" Foreground="{DynamicResource TextPrimary}" BorderBrush="{DynamicResource BorderColor}" Padding="7" Margin="0,4,0,12"/>
+      <TextBlock x:Name="OpenSubtitlesUsernameLabel" Text="OpenSubtitles username"/>
+      <TextBox x:Name="OpenSubtitlesUsernameBox" Padding="7" Margin="0,4,0,8"/>
+      <TextBlock x:Name="OpenSubtitlesPasswordNote" Text="Your account password is requested only when downloading; it is not stored in settings." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,18"/>
+      <Separator Margin="0,0,0,16"/>
+      <TextBlock Text="TMDB API Key"/><PasswordBox x:Name="TmdbKeyBox" Background="{DynamicResource SurfaceHover}" Foreground="{DynamicResource TextPrimary}" BorderBrush="{DynamicResource BorderColor}" Padding="7" Margin="0,4,0,12"/>
+      <TextBlock Text="IMDb scraping mode" Foreground="{DynamicResource TextSecondary}"/>
+      <ComboBox x:Name="ImdbModeBox" Padding="7" Margin="0,4,0,12">
+       <ComboBoxItem Content="Enabled" Tag="Enabled"/><ComboBoxItem Content="Disabled" Tag="Disabled"/>
+       <ComboBoxItem Content="Respectful / rate limited" Tag="RateLimited"/>
+      </ComboBox>
+      <TextBlock Text="Provider note: IMDb scraping may be subject to IMDb terms, robots rules and rate limits. Use official APIs where possible."
+                 TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}"/>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem Header="Local AI / هوش مصنوعی محلی">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="14">
+      <TextBlock Text="Ollama local model server" FontSize="17" FontWeight="SemiBold"
+                 Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,8"/>
+      <TextBlock Text="Connect MovieManager to a model running on this computer. Requests stay on the configured Ollama server."
+                 Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+      <CheckBox x:Name="OllamaEnabledCheck" Content="Enable local AI features" IsChecked="True" Margin="0,0,0,12"/>
+      <TextBlock Text="Ollama server URL" Foreground="{DynamicResource TextSecondary}"/>
+      <TextBox x:Name="OllamaUrlBox" Text="http://localhost:11434" Padding="8" Margin="0,4,0,12"/>
+      <TextBlock Text="Installed model" Foreground="{DynamicResource TextSecondary}"/>
+      <DockPanel LastChildFill="True" Margin="0,4,0,10">
+       <Button Content="Refresh models" Click="RefreshOllamaModels_Click" DockPanel.Dock="Right"
+               Padding="12,7" Margin="8,0,0,0"/>
+       <ComboBox x:Name="OllamaModelBox" IsEditable="True" Padding="7"/>
+      </DockPanel>
+      <StackPanel Orientation="Horizontal" Margin="0,2,0,12">
+       <Button Content="Test connection &amp; model" Click="TestOllama_Click" Padding="12,7"/>
+      </StackPanel>
+      <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+              BorderThickness="1" CornerRadius="6" Padding="10">
+       <TextBlock x:Name="OllamaStatusText" Text="Not tested yet." Foreground="{DynamicResource TextSecondary}"
+                  TextWrapping="Wrap"/>
+      </Border>
+      <TextBlock Text="Default local endpoint: http://localhost:11434. The model must already be downloaded with `ollama pull` or `ollama run`."
+                 Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,12,0,0"/>
+      <Separator Margin="0,18,0,14"/>
+      <TextBlock Text="Persian voice assistant / دستیار صوتی فارسی" FontSize="17" FontWeight="SemiBold"
+                 Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,8"/>
+      <TextBlock Text="Voice input is processed locally with whisper.cpp (Persian language). Persian speech output uses a local Piper voice model. No audio is uploaded to a cloud service."
+                 Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+      <CheckBox x:Name="PersianVoiceEnabledCheck" Content="Enable Persian voice assistant / فعال‌سازی دستیار صوتی فارسی" IsChecked="True" Margin="0,0,0,10"/>
+      <TextBlock Text="Whisper CLI executable" Foreground="{DynamicResource TextSecondary}"/>
+      <DockPanel Margin="0,4,0,10">
+       <Button Content="Browse…" DockPanel.Dock="Right" Click="BrowseWhisperCli_Click" Margin="8,0,0,0"/>
+       <TextBox x:Name="WhisperCliPathBox" Text="whisper-cli.exe" Padding="7"/>
+      </DockPanel>
+      <TextBlock Text="Whisper multilingual model (GGML .bin)" Foreground="{DynamicResource TextSecondary}"/>
+      <DockPanel Margin="0,4,0,10">
+       <Button Content="Browse…" DockPanel.Dock="Right" Click="BrowseWhisperModel_Click" Margin="8,0,0,0"/>
+       <TextBox x:Name="WhisperModelPathBox" Padding="7"/>
+      </DockPanel>
+      <TextBlock Text="Piper executable" Foreground="{DynamicResource TextSecondary}"/>
+      <DockPanel Margin="0,4,0,10">
+       <Button Content="Browse…" DockPanel.Dock="Right" Click="BrowsePiperExe_Click" Margin="8,0,0,0"/>
+       <TextBox x:Name="PiperExecutablePathBox" Text="piper.exe" Padding="7"/>
+      </DockPanel>
+      <TextBlock Text="Persian Piper voice model (.onnx)" Foreground="{DynamicResource TextSecondary}"/>
+      <DockPanel Margin="0,4,0,10">
+       <Button Content="Browse…" DockPanel.Dock="Right" Click="BrowsePiperModel_Click" Margin="8,0,0,0"/>
+       <TextBox x:Name="PersianPiperModelPathBox" Padding="7"/>
+      </DockPanel>
+      <TextBlock Text="Install a Persian-compatible Whisper model and a Persian Piper .onnx voice model. The models are not bundled with MovieManager; choose files you have obtained and licensed."
+                 Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+      <StackPanel Orientation="Horizontal" Margin="0,12,0,4">
+       <Button Content="Check voice setup" Click="CheckPersianVoiceSetup_Click" Padding="14,8" Style="{StaticResource PrimaryButton}"/>
+       <TextBlock x:Name="PersianVoiceSetupStatusText" Text="Not checked yet." Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="10,0,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+   <TabItem x:Name="BackupSafetyTab" Header="Backup &amp; Safety / پشتیبان‌گیری">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+     <StackPanel Margin="14">
+      <TextBlock x:Name="BackupBehaviorHeader" Text="Application behavior" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+      <CheckBox x:Name="ConfirmDeleteCheck" Content="Ask before deleting records / تأیید قبل از حذف" Margin="0,10,0,5"/>
+      <CheckBox x:Name="MaximizedCheck" Content="Start maximized / شروع در حالت بزرگ" Margin="0,5"/>
+      <CheckBox x:Name="AnimationsCheck" Content="Enable animations / فعال بودن انیمیشن‌ها" Margin="0,5"/>
+      <CheckBox x:Name="BackupBeforeRestoreCheck" Content="Create safety backup before restore / پشتیبان قبل از بازیابی" Margin="0,5"/>
+      <Separator Margin="0,16"/>
+      <TextBlock x:Name="AutomaticBackupsHeader" Text="Automatic backups / پشتیبان‌گیری خودکار" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+      <CheckBox x:Name="AutoBackupCheck" Content="Create backup automatically on startup when due" Margin="0,8"/>
+      <StackPanel Orientation="Horizontal" Margin="0,4,0,10">
+       <TextBlock x:Name="BackupEveryDaysLabel" Text="Every (days)" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+       <TextBox x:Name="BackupIntervalBox" Width="60" Padding="6" Margin="8,0,18,0"/>
+       <TextBlock x:Name="BackupKeepLatestLabel" Text="Keep latest" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+       <TextBox x:Name="BackupRetentionBox" Width="60" Padding="6" Margin="8,0"/>
+      </StackPanel>
+      <Separator Margin="0,10,0,14"/>
+      <TextBlock x:Name="BackupCreateVerifyRestoreHeader" Text="Create / verify / restore" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+      <TextBlock x:Name="BackupDescriptionText" Text="A full archive includes the SQLite database, app settings, images, subtitles and custom themes. Optionally protect it with a password."
+                 TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,6,0,10"/>
+      <TextBlock x:Name="BackupPasswordLabel" Text="Backup password (optional for encrypted export)"/>
+      <PasswordBox x:Name="BackupPasswordBox" Background="{DynamicResource SurfaceHover}" Foreground="{DynamicResource TextPrimary}" BorderBrush="{DynamicResource BorderColor}" Padding="7" Margin="0,4,0,8"/>
+      <StackPanel Orientation="Horizontal">
+       <Button x:Name="CreateFullBackupButton" Content="Create full backup" Click="Backup_Click" Padding="11,7"/>
+       <Button x:Name="ImportBackupButton" Content="Import backup file" Click="ImportBackup_Click" Padding="11,7" Margin="7,0,0,0"/>
+       <Button x:Name="ExportSelectedBackupButton" Content="Export selected" Click="ExportBackup_Click" Padding="11,7" Margin="7,0,0,0"/>
+       <Button x:Name="RefreshBackupListButton" Content="Refresh list" Click="RefreshBackups_Click" Padding="11,7" Margin="7,0,0,0"/>
+      </StackPanel>
+      <ListBox x:Name="BackupsList" DisplayMemberPath="FileName" Height="125" Margin="0,10,0,8"/>
+      <CheckBox x:Name="RestoreAssetsCheck" IsChecked="True"
+                Content="Restore images, subtitles and custom themes too (uncheck for database/config only)"
+                Margin="0,0,0,8"/>
+      <StackPanel Orientation="Horizontal">
+       <Button x:Name="VerifySelectedBackupButton" Content="Verify selected" Click="VerifyBackup_Click" Padding="10,6"/>
+       <Button x:Name="RestoreSelectedBackupButton" Content="Restore selected" Click="RestoreBackup_Click" Padding="10,6" Margin="6,0,0,0"/>
+       <Button x:Name="DeleteSelectedBackupButton" Content="Delete selected" Click="DeleteBackup_Click" Padding="10,6" Margin="6,0,0,0"/>
+       <Button x:Name="PruneOldBackupsButton" Content="Prune old backups" Click="PruneBackups_Click" Padding="10,6" Margin="6,0,0,0"/>
+      </StackPanel>
+      <Button x:Name="OpenApplicationDataFolderButton" Content="Open application data folder" Click="OpenDataFolder_Click"
+              HorizontalAlignment="Left" Padding="12,7" Margin="0,12,0,0"/>
+     </StackPanel>
+    </ScrollViewer>
+   </TabItem>
+  </TabControl>
+  <DockPanel Grid.Row="2" Margin="0,12,0,0">
+   <TextBlock x:Name="StatusText" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+   <Button DockPanel.Dock="Right" Content="Save settings" Click="Save_Click" Padding="16,8"/>
+  </DockPanel>
+ </Grid>
+</UserControl>

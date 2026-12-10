@@ -1,0 +1,17 @@
+<Application x:Class="MovieManager.Desktop.App"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+>
+ <Application.Resources>
+  <ResourceDictionary>
+   <FontFamily x:Key="AppFontFamily">Segoe UI</FontFamily>
+   <CornerRadius x:Key="AdvancedButtonCorner">8</CornerRadius>
+   <ResourceDictionary.MergedDictionaries>
+    <!-- Theme palette must load before shared controls that consume its brushes. -->
+    <ResourceDictionary Source="/MovieManager.Themes;component/Themes/Dark.xaml"/>
+    <!-- Shared styles: PrimaryButton, SecondaryButton, InputBox, FieldLabel. -->
+    <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+   </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+ </Application.Resources>
+</Application>

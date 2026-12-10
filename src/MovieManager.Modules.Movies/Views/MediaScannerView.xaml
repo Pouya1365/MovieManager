@@ -1,0 +1,104 @@
+<UserControl x:Class="MovieManager.Modules.Movies.Views.MediaScannerView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Background="{DynamicResource AppBackground}">
+ <UserControl.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+   </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+ </UserControl.Resources>
+ <Grid Margin="26">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+   <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <StackPanel>
+   <TextBlock Text="File Scanner &amp; Media Analyzer" FontSize="26" FontWeight="Bold"
+              Foreground="{DynamicResource TextPrimary}"/>
+   <TextBlock Text="اسکن پوشه‌ها، استخراج مشخصات فنی و افزودن فایل‌ها به کتابخانه"
+              Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,16" TextWrapping="Wrap"/>
+  </StackPanel>
+  <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,12">
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel>
+     <TextBlock Text="Folder / پوشه" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,5"/>
+     <TextBox x:Name="FolderBox" Style="{StaticResource InputBox}" Height="38"
+              ToolTip="Choose a folder containing video files"/>
+    </StackPanel>
+    <Button Grid.Column="1" Content="Browse..." Style="{StaticResource SecondaryButton}"
+            Click="Browse_Click" Margin="10,20,0,0"/>
+   </Grid>
+  </Border>
+  <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,12">
+   <DockPanel>
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+     <Button Content="Scan folder" Style="{StaticResource PrimaryButton}" Click="Scan_Click"/>
+     <Button Content="Clear" Style="{StaticResource SecondaryButton}" Click="Clear_Click" Margin="8,0,0,0"/>
+    </StackPanel>
+    <TextBlock Text="Suggested matches are based on your existing library. Review each row before importing."
+               Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+   </DockPanel>
+  </Border>
+  <Border Grid.Row="3" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="10" Padding="10">
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <DockPanel Margin="4,0,4,10">
+     <TextBlock x:Name="SummaryText" Text="Choose a folder and scan to find video files."
+                Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+     <TextBlock DockPanel.Dock="Right" Text="Video extensions: MKV, MP4, AVI, MOV, WEBM, TS..."
+                Foreground="{DynamicResource TextSecondary}" FontSize="11" VerticalAlignment="Center"/>
+    </DockPanel>
+    <DataGrid x:Name="FilesGrid" Grid.Row="1" AutoGenerateColumns="False" CanUserAddRows="False"
+              IsReadOnly="False" SelectionMode="Extended" SelectionUnit="FullRow"
+              Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+              RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+              BorderThickness="0" GridLinesVisibility="Horizontal">
+     <DataGrid.Columns>
+      <DataGridTextColumn Header="File" Binding="{Binding FileName}" IsReadOnly="True" Width="2*"/>
+      <DataGridTextColumn Header="Parsed title" Binding="{Binding ParsedTitle}" IsReadOnly="True" Width="*"/>
+      <DataGridTextColumn Header="Year" Binding="{Binding ParsedYear}" IsReadOnly="True" Width="60"/>
+      <DataGridTemplateColumn Header="Suggested movie" Width="190">
+       <DataGridTemplateColumn.CellTemplate>
+        <DataTemplate>
+         <ComboBox ItemsSource="{Binding MovieOptions}" DisplayMemberPath="DisplayTitle"
+                   SelectedValuePath="Id" SelectedValue="{Binding MatchedMovieId, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                   Padding="3" MinWidth="150"/>
+        </DataTemplate>
+       </DataGridTemplateColumn.CellTemplate>
+      </DataGridTemplateColumn>
+      <DataGridTextColumn Header="Match %" Binding="{Binding MatchScore}" IsReadOnly="True" Width="65"/>
+      <DataGridTextColumn Header="Version" Binding="{Binding DetectedVersion}" IsReadOnly="True" Width="95"/>
+      <DataGridTextColumn Header="Subtitles" Binding="{Binding SubtitleSummary}" IsReadOnly="True" Width="120"/>
+      <DataGridTextColumn Header="Duplicate" Binding="{Binding DuplicateWarning}" IsReadOnly="True" Width="120"/>
+      <DataGridTextColumn Header="Size" Binding="{Binding SizeDisplay}" IsReadOnly="True" Width="90"/>
+      <DataGridTextColumn Header="Container" Binding="{Binding Container}" IsReadOnly="True" Width="90"/>
+      <DataGridTextColumn Header="Resolution" Binding="{Binding Resolution}" IsReadOnly="True" Width="100"/>
+      <DataGridTextColumn Header="Video" Binding="{Binding VideoCodec}" Width="90"/>
+      <DataGridTextColumn Header="Audio" Binding="{Binding AudioCodec}" Width="90"/>
+      <DataGridTextColumn Header="Duration" Binding="{Binding DurationMinutes}" Width="80"/>
+      <DataGridTextColumn Header="HDR" Binding="{Binding DynamicRange}" Width="80"/>
+      <DataGridTextColumn Header="Status" Binding="{Binding ScanStatus}" Width="175"/>
+     </DataGrid.Columns>
+    </DataGrid>
+   </Grid>
+  </Border>
+  <DockPanel Grid.Row="4" Margin="0,12,0,0">
+   <StackPanel>
+    <TextBlock x:Name="StatusText" Foreground="{DynamicResource TextSecondary}"/>
+    <ProgressBar x:Name="ScanProgress" Height="4" Width="220" IsIndeterminate="False"
+                 Visibility="Collapsed" Margin="0,7,0,0" HorizontalAlignment="Left"/>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+    <Button Content="Import selected matches" Style="{StaticResource SecondaryButton}" Click="ImportSelected_Click" Margin="0,0,8,0"/>
+    <Button Content="Create entries for unmatched" Style="{StaticResource SecondaryButton}" Click="ImportUnmatched_Click" Margin="0,0,8,0"/>
+    <Button Content="Import all matched files" Style="{StaticResource PrimaryButton}" Click="ImportAll_Click"/>
+   </StackPanel>
+  </DockPanel>
+ </Grid>
+</UserControl>

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableDefaultPageItems>true</EnableDefaultPageItems>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MovieManager.Modules.Metadata</RootNamespace>
+    <AssemblyName>MovieManager.Modules.Metadata</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MovieManager.Core/MovieManager.Core.csproj" />
+    <ProjectReference Include="../MovieManager.Infrastructure/MovieManager.Infrastructure.csproj" />
+    <ProjectReference Include="../MovieManager.DesignSystem/MovieManager.DesignSystem.csproj" />
+    <ProjectReference Include="..\MovieManager.Modules.Settings\MovieManager.Modules.Settings.csproj" />
+      <ProjectReference Include="../MovieManager.Localization/MovieManager.Localization.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="PuppeteerSharp" Version="26.0.0" />
+  </ItemGroup>
+</Project>

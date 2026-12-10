@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Premium Cinema palette: DesertDusk. Semantic keys are shared across all desktop views. -->
+  <SolidColorBrush x:Key="AppBackground" Color="#17130D"/>
+  <SolidColorBrush x:Key="SidebarBackground" Color="#211B12"/>
+  <SolidColorBrush x:Key="Surface" Color="#302719"/>
+  <SolidColorBrush x:Key="SurfaceHover" Color="#433522"/>
+  <SolidColorBrush x:Key="BorderColor" Color="#655037"/>
+  <SolidColorBrush x:Key="TextPrimary" Color="#FFF7E9"/>
+  <SolidColorBrush x:Key="TextSecondary" Color="#D0BFA0"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="#D5AA68"/>
+  <SolidColorBrush x:Key="AccentSoftBrush" Color="#D5AA68" Opacity="0.16"/>
+  <SolidColorBrush x:Key="SuccessBrush" Color="#34D399"/>
+  <SolidColorBrush x:Key="WarningBrush" Color="#FBBF24"/>
+  <SolidColorBrush x:Key="DangerBrush" Color="#FB7185"/>
+</ResourceDictionary>

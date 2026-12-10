@@ -1,0 +1,23 @@
+<Window x:Class="MovieManager.Modules.Media.Views.PictureInPictureWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MovieManager · Picture in Picture"
+        Width="480" Height="300" MinWidth="320" MinHeight="200"
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize"
+        Background="#FF000000" Foreground="White" ShowInTaskbar="True">
+    <Grid Background="#FF000000">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Border x:Name="VideoSurface" Grid.Row="0" Background="Black"/>
+        <Border Grid.Row="1" Background="#FF101318" Padding="8">
+            <DockPanel LastChildFill="False">
+                <TextBlock Text="PICTURE IN PICTURE" Foreground="#99FFFFFF" FontSize="9"
+                           FontWeight="Bold" VerticalAlignment="Center" Margin="4,0,12,0"/>
+                <Button Content="Pause / Resume" Click="PauseResume_Click" Padding="12,7" Margin="0,0,7,0"/>
+                <Button Content="Return to player" Click="ReturnToPlayer_Click" Padding="12,7"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

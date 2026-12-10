@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><TargetFramework>net11.0-windows</TargetFramework><UseWPF>true</UseWPF><EnableDefaultPageItems>true</EnableDefaultPageItems><EnableDefaultApplicationDefinition>true</EnableDefaultApplicationDefinition>
+    <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+  <RootNamespace>MovieManager.Desktop</RootNamespace><AssemblyName>MovieManager.Desktop</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="3.3.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MovieManager.Core/MovieManager.Core.csproj" />
+    <ProjectReference Include="../MovieManager.Infrastructure/MovieManager.Infrastructure.csproj" />
+    <ProjectReference Include="../MovieManager.Localization/MovieManager.Localization.csproj" />
+    <ProjectReference Include="../MovieManager.DesignSystem/MovieManager.DesignSystem.csproj" />
+    <ProjectReference Include="../MovieManager.Themes/MovieManager.Themes.csproj" />
+    <ProjectReference Include="../MovieManager.Modules.Movies/MovieManager.Modules.Movies.csproj" />
+    <ProjectReference Include="../MovieManager.Modules.Series/MovieManager.Modules.Series.csproj" />
+    <ProjectReference Include="../MovieManager.Modules.People/MovieManager.Modules.People.csproj" />
+    <ProjectReference Include="../MovieManager.Modules.Media/MovieManager.Modules.Media.csproj" />
+    <ProjectReference Include="../MovieManager.Modules.Metadata/MovieManager.Modules.Metadata.csproj" />
+    <ProjectReference Include="../MovieManager.Modules.Profiles/MovieManager.Modules.Profiles.csproj" />
+    <ProjectReference Include="../MovieManager.Modules.Collections/MovieManager.Modules.Collections.csproj" />
+    <ProjectReference Include="../MovieManager.Modules.Statistics/MovieManager.Modules.Statistics.csproj" />
+    <ProjectReference Include="../MovieManager.Modules.Settings/MovieManager.Modules.Settings.csproj" />
+    <ProjectReference Include="../MovieManager.Modules.Sync/MovieManager.Modules.Sync.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../MovieManager.PluginHost/MovieManager.PluginHost.csproj"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Target Name="CopyPluginHostToDesktopOutput" AfterTargets="Build">
+    <PropertyGroup>
+      <PluginHostOutput>$(MSBuildThisFileDirectory)..\MovieManager.PluginHost\bin\$(Configuration)\net11.0-windows\</PluginHostOutput>
+    </PropertyGroup>
+    <ItemGroup>
+      <PluginHostFiles Include="$(PluginHostOutput)MovieManager.PluginHost.exe" Condition="Exists('$(PluginHostOutput)MovieManager.PluginHost.exe')" />
+      <PluginHostFiles Include="$(PluginHostOutput)MovieManager.PluginHost.dll" Condition="Exists('$(PluginHostOutput)MovieManager.PluginHost.dll')" />
+      <PluginHostFiles Include="$(PluginHostOutput)MovieManager.PluginHost.deps.json" Condition="Exists('$(PluginHostOutput)MovieManager.PluginHost.deps.json')" />
+      <PluginHostFiles Include="$(PluginHostOutput)MovieManager.PluginHost.runtimeconfig.json" Condition="Exists('$(PluginHostOutput)MovieManager.PluginHost.runtimeconfig.json')" />
+    </ItemGroup>
+    <MakeDir Directories="$(TargetDir)PluginHost" />
+    <Copy SourceFiles="@(PluginHostFiles)" DestinationFolder="$(TargetDir)PluginHost"
+          SkipUnchangedFiles="true" />
+  </Target>
+</Project>

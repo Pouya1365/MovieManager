@@ -1,0 +1,83 @@
+<Window x:Class="MovieManager.Modules.Media.Views.SubtitleIntelligenceWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Advanced Subtitle Intelligence" Height="790" Width="1400" MinHeight="620" MinWidth="980"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+ </ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+ <Grid Margin="22"><Grid.RowDefinitions>
+  <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+  <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+ </Grid.RowDefinitions>
+ <StackPanel Margin="0,0,0,14">
+  <TextBlock Text="Advanced Subtitle Intelligence" FontSize="25" FontWeight="Bold"/>
+  <TextBlock Text="Inspect external and embedded subtitle tracks: language, encoding, format, cue timing, missing tracks, forced and SDH flags, and exact duplicates."
+   Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+ </StackPanel>
+ <DockPanel Grid.Row="1" Margin="0,0,0,10">
+  <TextBlock x:Name="SummaryText" Text="Ready to analyze registered subtitles."
+   VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+  <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+   <Button Content="Export CSV…" Style="{StaticResource SecondaryButton}" Click="Export_Click" Margin="0,0,8,0"/>
+   <Button Content="Analyze again" Style="{StaticResource PrimaryButton}" Click="Analyze_Click"/>
+  </StackPanel>
+ </DockPanel>
+ <Grid Grid.Row="2" Margin="0,0,0,10"><Grid.ColumnDefinitions>
+  <ColumnDefinition Width="165"/><ColumnDefinition Width="165"/><ColumnDefinition Width="*"/>
+ </Grid.ColumnDefinitions>
+  <ComboBox x:Name="StatusFilterBox" Grid.Column="0" SelectedIndex="0" Padding="7" SelectionChanged="Filter_Changed">
+   <ComboBoxItem Content="All findings"/><ComboBoxItem Content="Analyzed"/><ComboBoxItem Content="Embedded"/><ComboBoxItem Content="Warning"/>
+   <ComboBoxItem Content="Duplicate"/><ComboBoxItem Content="Invalid"/><ComboBoxItem Content="Missing"/>
+   <ComboBoxItem Content="Unavailable"/><ComboBoxItem Content="Unanalyzed"/>
+  </ComboBox>
+  <ComboBox x:Name="LanguageFilterBox" Grid.Column="1" Margin="8,0,0,0" SelectedIndex="0"
+   Padding="7" SelectionChanged="Filter_Changed">
+   <ComboBoxItem Content="All languages"/><ComboBoxItem Content="Persian"/>
+   <ComboBoxItem Content="English"/>
+   <ComboBoxItem Content="Arabic"/><ComboBoxItem Content="Urdu"/>
+   <ComboBoxItem Content="French"/><ComboBoxItem Content="German"/><ComboBoxItem Content="Spanish"/>
+   <ComboBoxItem Content="Italian"/><ComboBoxItem Content="Portuguese"/>
+   <ComboBoxItem Content="Cyrillic script"/><ComboBoxItem Content="Greek"/><ComboBoxItem Content="Hebrew"/>
+   <ComboBoxItem Content="Devanagari script"/><ComboBoxItem Content="CJK script"/>
+   <ComboBoxItem Content="Latin script (language uncertain)"/>
+   <ComboBoxItem Content="Arabic-script (Persian/Arabic/Urdu)"/><ComboBoxItem Content="Unknown"/>
+  </ComboBox>
+  <TextBlock x:Name="StatusText" Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center"
+   Foreground="{DynamicResource TextSecondary}" Text="External files and embedded tracks are inspected. FFprobe is required for embedded-track discovery." TextWrapping="Wrap"/>
+ </Grid>
+ <Border Grid.Row="3" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+  BorderThickness="1" CornerRadius="10" Padding="8">
+  <DataGrid x:Name="SubtitleGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+   SelectionMode="Single" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+   RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+   BorderThickness="0" GridLinesVisibility="Horizontal">
+   <DataGrid.Columns>
+    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="90"/>
+    <DataGridTextColumn Header="Media" Binding="{Binding MediaKind}" Width="75"/>
+    <DataGridTextColumn Header="Title / Episode" Binding="{Binding Owner}" Width="180"/>
+    <DataGridTextColumn Header="Stored lang." Binding="{Binding LanguageStored}" Width="85"/>
+    <DataGridTextColumn Header="Detected lang." Binding="{Binding LanguageDetected}" Width="145"/>
+    <DataGridTextColumn Header="Format" Binding="{Binding Format}" Width="80"/>
+    <DataGridTextColumn Header="Encoding" Binding="{Binding EncodingName}" Width="150"/>
+    <DataGridTextColumn Header="Cues" Binding="{Binding CueCount}" Width="55"/>
+    <DataGridTextColumn Header="Default" Binding="{Binding IsDefault}" Width="65"/>
+    <DataGridTextColumn Header="Forced" Binding="{Binding IsForced}" Width="60"/>
+    <DataGridTextColumn Header="SDH / HI" Binding="{Binding IsHearingImpaired}" Width="70"/>
+    <DataGridTextColumn Header="Source" Binding="{Binding RegistrationStatus}" Width="95"/>
+    <DataGridTextColumn Header="Embedded verified" Binding="{Binding IsEmbeddedVerified}" Width="110"/>
+    <DataGridTextColumn Header="Stream #" Binding="{Binding StreamIndex}" Width="75"/>
+    <DataGridTextColumn Header="Timing" Binding="{Binding TimingStatus}" Width="120"/>
+    <DataGridTextColumn Header="File path" Binding="{Binding FilePath}" Width="2*"/>
+    <DataGridTextColumn Header="Recommendation / Details" Binding="{Binding Recommendation}" Width="180"/>
+   </DataGrid.Columns>
+  </DataGrid>
+ </Border>
+ <DockPanel Grid.Row="4" Margin="0,10,0,0">
+  <TextBlock Text="Language detection is heuristic. Cue timing checks detect malformed/out-of-range timestamps, not actual audio sync. Bitmap subtitles are detected but not OCR-processed. No files are changed."
+   Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+  <Button Content="Close" Style="{StaticResource SecondaryButton}" IsCancel="True" DockPanel.Dock="Right"
+   Padding="18,8" Margin="12,0,0,0"/>
+ </DockPanel></Grid>
+</Window>

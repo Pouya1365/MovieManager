@@ -1,0 +1,93 @@
+<Window x:Class="MovieManager.Modules.Metadata.Views.MetadataQualityWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Metadata Quality Center" Height="760" Width="1180" MinHeight="620" MinWidth="900"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+   </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+ </Window.Resources>
+ <Grid Margin="22">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,14">
+   <StackPanel>
+    <TextBlock Text="Metadata Quality Center / مرکز سلامت اطلاعات" FontSize="24" FontWeight="Bold"/>
+    <TextBlock Text="Audit metadata, artwork, people, media files and subtitles without changing your library."
+               Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+    <Button Content="Smart repair / تعمیر هوشمند" Style="{StaticResource SecondaryButton}"
+            Click="OpenRepair_Click" Margin="0,0,8,0" Padding="14,9"/>
+    <Button Content="Run full audit / بررسی کامل" Style="{StaticResource PrimaryButton}"
+            Click="RunAudit_Click" Padding="18,9"/>
+   </StackPanel>
+  </DockPanel>
+  <UniformGrid Grid.Row="1" Columns="5" Margin="0,0,0,14">
+   <Border Background="{DynamicResource Surface}" CornerRadius="9" Padding="12" Margin="0,0,8,0">
+    <StackPanel><TextBlock Text="Quality score" Foreground="{DynamicResource TextSecondary}"/>
+     <TextBlock x:Name="ScoreText" Text="—" FontSize="27" FontWeight="Bold"/></StackPanel>
+   </Border>
+   <Border Background="{DynamicResource Surface}" CornerRadius="9" Padding="12" Margin="0,0,8,0">
+    <StackPanel><TextBlock Text="Movies" Foreground="{DynamicResource TextSecondary}"/>
+     <TextBlock x:Name="MoviesText" Text="—" FontSize="27" FontWeight="Bold"/></StackPanel>
+   </Border>
+   <Border Background="{DynamicResource Surface}" CornerRadius="9" Padding="12" Margin="0,0,8,0">
+    <StackPanel><TextBlock Text="Series" Foreground="{DynamicResource TextSecondary}"/>
+     <TextBlock x:Name="SeriesText" Text="—" FontSize="27" FontWeight="Bold"/></StackPanel>
+   </Border>
+   <Border Background="{DynamicResource Surface}" CornerRadius="9" Padding="12" Margin="0,0,8,0">
+    <StackPanel><TextBlock Text="People" Foreground="{DynamicResource TextSecondary}"/>
+     <TextBlock x:Name="PeopleText" Text="—" FontSize="27" FontWeight="Bold"/></StackPanel>
+   </Border>
+   <Border Background="{DynamicResource Surface}" CornerRadius="9" Padding="12">
+    <StackPanel><TextBlock Text="Issues" Foreground="{DynamicResource TextSecondary}"/>
+     <TextBlock x:Name="IssuesText" Text="—" FontSize="27" FontWeight="Bold"/></StackPanel>
+   </Border>
+  </UniformGrid>
+  <Grid Grid.Row="2" Margin="0,0,0,10">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="170"/><ColumnDefinition Width="170"/></Grid.ColumnDefinitions>
+   <TextBox x:Name="SearchBox" Grid.Column="0" Style="{StaticResource InputBox}" Height="36"
+            ToolTip="Search title, person, issue or recommendation" TextChanged="Search_TextChanged"/>
+   <ComboBox x:Name="SeverityBox" Grid.Column="1" Margin="8,0,0,0" SelectedIndex="0"
+             Padding="6" SelectionChanged="Filter_Changed">
+    <ComboBoxItem Content="All severities"/><ComboBoxItem Content="Error"/>
+    <ComboBoxItem Content="Warning"/><ComboBoxItem Content="Info"/>
+   </ComboBox>
+   <ComboBox x:Name="CategoryBox" Grid.Column="2" Margin="8,0,0,0" SelectedIndex="0"
+             Padding="6" SelectionChanged="Filter_Changed">
+    <ComboBoxItem Content="All categories"/><ComboBoxItem Content="Metadata"/>
+    <ComboBoxItem Content="Bilingual"/><ComboBoxItem Content="Artwork"/>
+    <ComboBoxItem Content="People"/><ComboBoxItem Content="Credits"/>
+    <ComboBoxItem Content="Media"/><ComboBoxItem Content="Subtitles"/>
+    <ComboBoxItem Content="Audio"/><ComboBoxItem Content="Series"/>
+    <ComboBoxItem Content="Identifiers"/>
+   </ComboBox>
+  </Grid>
+  <Border Grid.Row="3" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="10" Padding="9">
+   <DataGrid x:Name="FindingsGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+             SelectionMode="Single" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+             RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+             BorderThickness="0" GridLinesVisibility="None">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="85"/>
+     <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="100"/>
+     <DataGridTextColumn Header="Type" Binding="{Binding EntityType}" Width="85"/>
+     <DataGridTextColumn Header="Title / Person" Binding="{Binding EntityName}" Width="170"/>
+     <DataGridTextColumn Header="Issue" Binding="{Binding Issue}" Width="*"/>
+     <DataGridTextColumn Header="Recommendation" Binding="{Binding Recommendation}" Width="*"/>
+    </DataGrid.Columns>
+   </DataGrid>
+  </Border>
+  <DockPanel Grid.Row="4" Margin="0,10,0,0">
+   <TextBlock x:Name="StatusText" Text="Run an audit to inspect your library."
+              Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+   <Button Content="Close" Style="{StaticResource SecondaryButton}" IsCancel="True"
+           DockPanel.Dock="Right" Padding="18,8"/>
+  </DockPanel>
+ </Grid>
+</Window>

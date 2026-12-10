@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Premium Cinema palette: MidnightBluePremium. Keep semantic keys stable across desktop and future mobile clients. -->
+  <SolidColorBrush x:Key="AppBackground" Color="#070D18"/>
+  <SolidColorBrush x:Key="SidebarBackground" Color="#0B1424"/>
+  <SolidColorBrush x:Key="Surface" Color="#14233B"/>
+  <SolidColorBrush x:Key="SurfaceHover" Color="#1C3150"/>
+  <SolidColorBrush x:Key="BorderColor" Color="#2A4568"/>
+  <SolidColorBrush x:Key="TextPrimary" Color="#F3F7FF"/>
+  <SolidColorBrush x:Key="TextSecondary" Color="#A9B9D1"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="#72A7FF"/>
+  <SolidColorBrush x:Key="AccentSoftBrush" Color="#72A7FF" Opacity="0.16"/>
+  <SolidColorBrush x:Key="SuccessBrush" Color="#34D399"/>
+  <SolidColorBrush x:Key="WarningBrush" Color="#FBBF24"/>
+  <SolidColorBrush x:Key="DangerBrush" Color="#FB7185"/>
+</ResourceDictionary>

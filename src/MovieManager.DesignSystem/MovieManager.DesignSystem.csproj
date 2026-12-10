@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net11.0-windows</TargetFramework><UseWPF>true</UseWPF><EnableDefaultPageItems>true</EnableDefaultPageItems><EnableDefaultApplicationDefinition>true</EnableDefaultApplicationDefinition><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><RootNamespace>MovieManager.DesignSystem</RootNamespace><AssemblyName>MovieManager.DesignSystem</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../MovieManager.Localization/MovieManager.Localization.csproj" />
+  </ItemGroup>
+</Project>

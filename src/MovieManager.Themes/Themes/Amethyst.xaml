@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Premium Cinema palette: Amethyst. Semantic keys are shared across all desktop views. -->
+  <SolidColorBrush x:Key="AppBackground" Color="#100C19"/>
+  <SolidColorBrush x:Key="SidebarBackground" Color="#191226"/>
+  <SolidColorBrush x:Key="Surface" Color="#251A36"/>
+  <SolidColorBrush x:Key="SurfaceHover" Color="#34244A"/>
+  <SolidColorBrush x:Key="BorderColor" Color="#59406F"/>
+  <SolidColorBrush x:Key="TextPrimary" Color="#F7F0FF"/>
+  <SolidColorBrush x:Key="TextSecondary" Color="#C3B2D8"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="#C69CFF"/>
+  <SolidColorBrush x:Key="AccentSoftBrush" Color="#C69CFF" Opacity="0.16"/>
+  <SolidColorBrush x:Key="SuccessBrush" Color="#34D399"/>
+  <SolidColorBrush x:Key="WarningBrush" Color="#FBBF24"/>
+  <SolidColorBrush x:Key="DangerBrush" Color="#FB7185"/>
+</ResourceDictionary>

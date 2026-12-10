@@ -1,0 +1,416 @@
+<Window x:Class="MovieManager.Modules.Movies.Views.MovieDetailsWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Movie details" Height="900" Width="1320" MinHeight="700" MinWidth="980"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources>
+  <ResourceDictionary>
+   <SolidColorBrush x:Key="Surface" Color="#D51B202C"/>
+   <SolidColorBrush x:Key="SurfaceHover" Color="#DE29303D"/>
+   <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+   </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+ </Window.Resources>
+ <Grid>
+  <!-- Backdrop spans the entire window; all interactive content stays above it. -->
+  <Image x:Name="BackdropImage" Stretch="UniformToFill" Opacity="0.62" IsHitTestVisible="False"/>
+  <Border IsHitTestVisible="False">
+   <Border.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+     <GradientStop Color="#B50A0D16" Offset="0"/>
+     <GradientStop Color="#D910121B" Offset="0.36"/>
+     <GradientStop Color="#F20C1019" Offset="1"/>
+    </LinearGradientBrush>
+   </Border.Background>
+  </Border>
+  <Grid>
+  <Grid.RowDefinitions>
+   <RowDefinition x:Name="AppearanceHeroRow" Height="270"/>
+   <RowDefinition Height="*"/>
+   <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+
+  <Grid Grid.Row="0" Background="#30090D16">
+   <Border>
+    <Border.Background>
+     <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#D9000000" Offset="0"/>
+      <GradientStop Color="#88000000" Offset="0.55"/>
+      <GradientStop Color="#EE000000" Offset="1"/>
+     </LinearGradientBrush>
+    </Border.Background>
+   </Border>
+   <Border VerticalAlignment="Bottom" Height="3" Background="{DynamicResource AccentBrush}" Opacity="0.9"/>
+   <Grid x:Name="AppearanceHeroGrid" Margin="34,26,34,24">
+    <Grid.ColumnDefinitions>
+     <ColumnDefinition x:Name="AppearancePosterColumn" Width="178"/>
+     <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+    <Border x:Name="AppearancePosterFrame" Width="154" Height="222" CornerRadius="14" Background="{DynamicResource Surface}"
+            BorderBrush="{DynamicResource AccentBrush}" BorderThickness="1.5" VerticalAlignment="Bottom" Padding="3">
+     <Grid>
+      <Image x:Name="PosterImage" Stretch="UniformToFill"/>
+      <TextBlock x:Name="PosterFallback" Text="🎬" FontSize="42" HorizontalAlignment="Center"
+                 VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+     </Grid>
+    </Border>
+    <StackPanel x:Name="AppearanceHeroText" Grid.Column="1" VerticalAlignment="Center" Margin="24,0,0,0">
+     <TextBlock x:Name="MovieTitle" FontSize="36" FontWeight="Bold" Foreground="White" TextWrapping="Wrap">
+      <TextBlock.Effect>
+       <DropShadowEffect BlurRadius="18" ShadowDepth="1" Opacity="0.65"/>
+      </TextBlock.Effect>
+     </TextBlock>
+     <TextBlock x:Name="OriginalTitle" FontSize="15" Foreground="#DDFFFFFF" Margin="0,7,0,0"/>
+     <TextBlock x:Name="MetaLine" FontSize="13" Foreground="#CCFFFFFF" Margin="0,12,0,0"/>
+     <WrapPanel Margin="0,12,0,0">
+      <Border x:Name="StatusBadge" Background="#805AD5" CornerRadius="12" Padding="10,4" Margin="0,0,8,0">
+       <TextBlock x:Name="StatusText" Foreground="White" FontSize="11"/>
+      </Border>
+      <TextBlock x:Name="GenresText" Foreground="#DDFFFFFF" VerticalAlignment="Center"/>
+     </WrapPanel>
+    </StackPanel>
+   </Grid>
+  </Grid>
+
+  <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Background="Transparent">
+   <Grid x:Name="AppearanceDetailsGrid" Margin="32,28">
+    <Grid.ColumnDefinitions>
+     <ColumnDefinition Width="1.35*"/>
+     <ColumnDefinition Width="0.95*"/>
+    </Grid.ColumnDefinitions>
+
+    <StackPanel x:Name="AppearanceStory" Grid.Column="0" Margin="0,0,24,0">
+     <WrapPanel Margin="0,0,0,14">
+      <Button Content="Edit movie" Style="{StaticResource PrimaryButton}" Click="EditMovie_Click" Margin="0,0,8,8"/>
+      <TextBlock Text="Poster variant:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+      <ComboBox x:Name="PosterVariantBox" Width="240" Padding="5" SelectionChanged="PosterVariant_Changed"/>
+      <Button Content="استفاده به‌عنوان پوستر دلخواه" Style="{StaticResource SecondaryButton}" Click="UsePoster_Click" Margin="6,0,0,8"/>
+      <Button Content="Manage gallery" Style="{StaticResource SecondaryButton}" Click="ManageGallery_Click" Margin="6,0,0,8"/>
+      <Button Content="Awards" Style="{StaticResource SecondaryButton}" Click="Awards_Click" Margin="6,0,0,8"/>
+      <Button Content="Watch trailer" Style="{StaticResource PrimaryButton}" Click="WatchTrailer_Click" Margin="6,0,0,8"/>
+     </WrapPanel>
+
+     <TextBlock Text="Overview / خلاصه داستان" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,10"/>
+     <TextBlock x:Name="OverviewText" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" FontSize="14" LineHeight="23"/>
+
+     <TextBlock Text="Personal notes / یادداشت شخصی" FontSize="19" FontWeight="SemiBold" Margin="0,28,0,12"/>
+     <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+             BorderThickness="1" CornerRadius="14" Padding="17">
+      <TextBlock x:Name="NotesText" TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}"/>
+     </Border>
+
+     <TextBlock Text="Versions / نسخه‌ها" FontSize="19" FontWeight="SemiBold" Margin="0,28,0,12"/>
+     <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+             BorderThickness="1" CornerRadius="14" Padding="11">
+      <DataGrid x:Name="VersionsGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                CanUserAddRows="False" HeadersVisibility="Column" MinHeight="90"
+                Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+                RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+                BorderThickness="0" GridLinesVisibility="None">
+       <DataGrid.Columns>
+        <DataGridTextColumn Header="Version" Binding="{Binding Label}" Width="*"/>
+        <DataGridTextColumn Header="Edition" Binding="{Binding Edition}" Width="*"/>
+        <DataGridTextColumn Header="رزولوشن" Binding="{Binding Resolution}" Width="100"/>
+        <DataGridTextColumn Header="Runtime" Binding="{Binding RuntimeMinutes}" Width="75"/>
+        <DataGridTextColumn Header="HDR" Binding="{Binding DynamicRange}" Width="75"/>
+       </DataGrid.Columns>
+      </DataGrid>
+     </Border>
+
+     <TextBlock Text="Local media files / فایل‌های محلی" FontSize="19" FontWeight="SemiBold" Margin="0,28,0,12"/>
+     <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+             BorderThickness="1" CornerRadius="14" Padding="11">
+      <StackPanel>
+       <DataGrid x:Name="FilesGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                 CanUserAddRows="False" HeadersVisibility="Column" MinHeight="90"
+                 Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+                 RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+                 BorderThickness="0" GridLinesVisibility="None">
+        <DataGrid.Columns>
+         <DataGridTextColumn Header="فایل" Binding="{Binding FilePath}" Width="2*"/>
+         <DataGridTextColumn Header="گروه انتشار" Binding="{Binding ReleaseGroupName}" Width="105"/>
+         <DataGridTextColumn Header="منبع" Binding="{Binding ReleaseSource}" Width="88"/>
+         <DataGridTextColumn Header="نسخه" Binding="{Binding ReleaseEdition}" Width="105"/>
+         <DataGridTextColumn Header="کیفیت" Binding="{Binding ReleaseQuality}" Width="90"/>
+         <DataGridTextColumn Header="رزولوشن" Binding="{Binding Resolution}" Width="100"/>
+         <DataGridTextColumn Header="کدک تصویر" Binding="{Binding VideoCodec}" Width="90"/>
+         <DataGridTextColumn Header="کدک صدا" Binding="{Binding AudioCodec}" Width="90"/>
+         <DataGridTextColumn Header="HDR" Binding="{Binding HdrFormat}" Width="145"/>
+         <DataGridTextColumn Header="Dolby Vision" Binding="{Binding DolbyVisionProfile}" Width="95"/>
+         <DataGridTextColumn Header="عمق رنگ" Binding="{Binding BitDepth}" Width="80"/>
+         <DataGridTextColumn Header="رنگ" Binding="{Binding ColorPrimaries}" Width="95"/>
+         <DataGridTextColumn Header="فریم‌ریت" Binding="{Binding FrameRate}" Width="90"/>
+         <DataGridTextColumn Header="صدای MediaInfo" Binding="{Binding AudioFormat}" Width="125"/>
+         <DataGridTextColumn Header="کانال صدا" Binding="{Binding AudioChannels}" Width="95"/>
+        </DataGrid.Columns>
+       </DataGrid>
+       <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+        <Button x:Name="ChooseAndScanMediaButton" Content="انتخاب فایل فیلم و خواندن ترک‌ها" Style="{StaticResource SecondaryButton}" Click="ChooseAndScanMedia_Click" Margin="0,0,8,0"/>
+        <Button x:Name="ScanSelectedMediaButton" Content="اسکن فایل انتخاب‌شده" Style="{StaticResource SecondaryButton}" Click="ScanSelectedMedia_Click"/>
+       </StackPanel>
+       <TextBlock x:Name="MediaScanStatusText" Text="برای خواندن خودکار صدا، زیرنویس، رزولوشن و مدت فایل از ffprobe استفاده کنید."
+                  Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+      </StackPanel>
+     </Border>
+
+     <TextBlock Text="Subtitles / زیرنویس‌ها" FontSize="19" FontWeight="SemiBold" Margin="0,28,0,12"/>
+     <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+             BorderThickness="1" CornerRadius="14" Padding="11">
+      <StackPanel>
+       <DataGrid x:Name="SubtitlesGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                 HeadersVisibility="Column" MinHeight="80" MaxHeight="180"
+                 Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+                 RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+                 BorderThickness="0" GridLinesVisibility="None">
+        <DataGrid.Columns>
+         <DataGridTextColumn Header="Language" Binding="{Binding LanguageCode}" Width="90"/>
+         <DataGridTextColumn Header="Label" Binding="{Binding Label}" Width="*"/>
+         <DataGridTextColumn Header="File" Binding="{Binding FilePath}" Width="2*"/>
+         <DataGridCheckBoxColumn Header="Default" Binding="{Binding IsDefault}" Width="70"/>
+         <DataGridCheckBoxColumn Header="Forced" Binding="{Binding IsForced}" Width="70"/>
+        </DataGrid.Columns>
+       </DataGrid>
+       <TextBlock Text="ترک‌های زیرنویس داخلی با برچسب ffprobe-subtitle مشخص می‌شوند؛ چون داخل ویدیو هستند مسیر فایل جداگانه ندارند."
+                  TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,4"/>
+       <WrapPanel Margin="0,8,0,0">
+        <ComboBox x:Name="SubtitleLanguageBox" Width="115" SelectedIndex="0" Padding="5" Margin="0,0,8,8">
+         <ComboBoxItem Content="fa"/>
+         <ComboBoxItem Content="en"/>
+         <ComboBoxItem Content="de"/>
+         <ComboBoxItem Content="fr"/>
+         <ComboBoxItem Content="ar"/>
+        </ComboBox>
+        <TextBox x:Name="SubtitleLabelBox" Width="145" Margin="0,0,8,8" Padding="5" ToolTip="Subtitle label (optional)"/>
+        <Button Content="افزودن فایل زیرنویس" Style="{StaticResource SecondaryButton}" Click="AddSubtitle_Click" Margin="0,0,8,8"/>
+        <Button Content="ویرایش زیرنویس انتخاب‌شده" Style="{StaticResource SecondaryButton}" Click="EditSubtitle_Click" Margin="0,0,8,8"/>
+        <Button Content="حذف زیرنویس انتخاب‌شده" Style="{StaticResource SecondaryButton}" Click="DeleteSubtitle_Click" Margin="0,0,8,8"/>
+       </WrapPanel>
+      </StackPanel>
+     </Border>
+
+     <TextBlock Text="Audio tracks &amp; dubbing / صدا و دوبله" FontSize="19" FontWeight="SemiBold" Margin="0,28,0,12"/>
+     <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+             BorderThickness="1" CornerRadius="14" Padding="11">
+      <StackPanel>
+       <DataGrid x:Name="AudioTracksGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                 HeadersVisibility="Column" MinHeight="80" MaxHeight="180"
+                 Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+                 RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+                 BorderThickness="0" GridLinesVisibility="None">
+        <DataGrid.Columns>
+         <DataGridTextColumn Header="Language" Binding="{Binding LanguageCode}" Width="90"/>
+         <DataGridTextColumn Header="Label" Binding="{Binding Label}" Width="*"/>
+         <DataGridTextColumn Header="Codec" Binding="{Binding Codec}" Width="100"/>
+         <DataGridCheckBoxColumn Header="Dubbed" Binding="{Binding IsDubbed}" Width="70"/>
+         <DataGridCheckBoxColumn Header="Default" Binding="{Binding IsDefault}" Width="70"/>
+        </DataGrid.Columns>
+       </DataGrid>
+       <WrapPanel Margin="0,8,0,0">
+        <ComboBox x:Name="AudioLanguageBox" Width="115" SelectedIndex="0" Padding="5" Margin="0,0,8,8">
+         <ComboBoxItem Content="fa"/>
+         <ComboBoxItem Content="en"/>
+         <ComboBoxItem Content="de"/>
+         <ComboBoxItem Content="fr"/>
+         <ComboBoxItem Content="ar"/>
+        </ComboBox>
+        <TextBox x:Name="AudioLabelBox" Width="120" Margin="0,0,8,8" Padding="5" ToolTip="Track label"/>
+        <TextBox x:Name="AudioCodecBox" Width="90" Margin="0,0,8,8" Padding="5" ToolTip="Codec (AAC, DTS...)"/>
+        <CheckBox x:Name="DubbedCheckBox" Content="Dubbed" VerticalAlignment="Center" Margin="0,0,8,8"/>
+        <Button Content="افزودن ترک صدا" Style="{StaticResource SecondaryButton}" Click="AddAudio_Click" Margin="0,0,8,8"/>
+        <Button Content="ویرایش ترک انتخاب‌شده" Style="{StaticResource SecondaryButton}" Click="EditAudio_Click" Margin="0,0,8,8"/>
+        <Button Content="حذف ترک انتخاب‌شده" Style="{StaticResource SecondaryButton}" Click="DeleteAudio_Click" Margin="0,0,8,8"/>
+       </WrapPanel>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+
+    <StackPanel x:Name="AppearanceFacts" Grid.Column="1">
+     <TextBlock Text="Ratings / امتیازها" FontSize="19" FontWeight="SemiBold" Margin="0,0,0,10"/>
+     <UniformGrid Columns="2" Rows="2">
+      <Border Background="{DynamicResource Surface}" CornerRadius="14" Padding="17" Margin="0,0,8,8">
+       <StackPanel>
+        <TextBlock Text="IMDb" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock x:Name="ImdbRatingText" FontSize="24" FontWeight="Bold"/>
+       </StackPanel>
+      </Border>
+      <Border Background="{DynamicResource Surface}" CornerRadius="14" Padding="17" Margin="0,0,0,8">
+       <StackPanel>
+        <TextBlock Text="TMDB" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock x:Name="TmdbRatingText" FontSize="24" FontWeight="Bold"/>
+       </StackPanel>
+      </Border>
+      <Border Background="{DynamicResource Surface}" CornerRadius="14" Padding="17" Margin="0,0,8,0">
+       <StackPanel>
+        <TextBlock Text="RT Critics" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock x:Name="RtCriticText" FontSize="24" FontWeight="Bold"/>
+       </StackPanel>
+      </Border>
+      <Border Background="{DynamicResource Surface}" CornerRadius="14" Padding="17">
+       <StackPanel>
+        <TextBlock Text="RT Audience" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock x:Name="RtAudienceText" FontSize="24" FontWeight="Bold"/>
+       </StackPanel>
+      </Border>
+     </UniformGrid>
+
+     <TextBlock Text="Movie information / مشخصات فیلم" FontSize="19" FontWeight="SemiBold" Margin="0,28,0,12"/>
+     <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+             BorderThickness="1" CornerRadius="14" Padding="17">
+      <StackPanel>
+       <TextBlock x:Name="YearInfo" Margin="0,4"/>
+       <TextBlock x:Name="RuntimeInfo" Margin="0,4"/>
+       <TextBlock x:Name="LanguageInfo" Margin="0,4"/>
+       <TextBlock x:Name="CountryInfo" Margin="0,4"/>
+       <TextBlock x:Name="FinancialInfo" Margin="0,4" TextWrapping="Wrap"/>
+       <TextBlock x:Name="AgeRatingInfo" Margin="0,4"/>
+       <TextBlock x:Name="ImdbIdInfo" Margin="0,4"/>
+       <TextBlock x:Name="TmdbIdInfo" Margin="0,4"/>
+       <TextBlock x:Name="PersonalRatingInfo" Margin="0,4"/>
+       <TextBlock x:Name="ImdbTopRankInfo" Margin="0,4" Text="IMDb Top 250: در حال بارگذاری…"/>
+      </StackPanel>
+     </Border>
+
+     <TextBlock Text="کالکشن رسمی TMDB" FontSize="19" FontWeight="SemiBold" Margin="0,28,0,12"/>
+     <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+             BorderThickness="1" CornerRadius="14" Padding="12">
+      <StackPanel>
+       <TextBlock x:Name="SagaCollectionText" Text="اطلاعات کالکشن هنوز ثبت نشده است."
+                  Cursor="Hand" ToolTip="برای نمایش فیلم‌های کالکشن کلیک کنید"
+                  MouseLeftButtonUp="SagaCollectionPoster_Click"
+                  TextWrapping="Wrap" Margin="0,0,0,10"/>
+       <Grid Height="180" HorizontalAlignment="Left" Width="130" Margin="0,0,0,10"
+             Cursor="Hand" ToolTip="نمایش فیلم‌های این کالکشن"
+             MouseLeftButtonUp="SagaCollectionPoster_Click">
+        <Border BorderThickness="1" BorderBrush="{DynamicResource BorderColor}" CornerRadius="8"/>
+        <Image x:Name="SagaPosterImage" Stretch="Uniform"/>
+        <TextBlock x:Name="SagaPosterFallback" Text="پوستر کالکشن موجود نیست" TextWrapping="Wrap"
+                   TextAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/>
+       </Grid>
+       <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+        <Button x:Name="OpenSagaCollectionButton" Content="مشاهده کالکشن و همه فیلم‌های مجموعه"
+                Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left"
+                IsEnabled="False" Click="OpenSagaCollection_Click" Margin="0,0,8,0"/>
+        <Button x:Name="RefreshSagaCollectionButton" Content="دریافت / ترمیم کالکشن و پوستر از TMDB"
+                Style="{StaticResource SecondaryButton}" HorizontalAlignment="Left"
+                Click="RefreshSagaCollection_Click"/>
+       </StackPanel>
+       <TextBlock x:Name="SagaCollectionStatus" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,9,0,0"/>
+      </StackPanel>
+     </Border>
+
+     <!-- Credits are grouped by the actual crew job, not only the stored Cast/Crew type. -->
+     <TextBlock x:Name="CreditsHeading" Text="Cast &amp; crew / بازیگران و عوامل" FontSize="19"
+                FontWeight="SemiBold" Margin="0,28,0,12"/>
+     <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+             BorderThickness="1" CornerRadius="14" Padding="11">
+      <StackPanel>
+       <TextBlock x:Name="CreditsEmptyText" Text="هنوز عوامل یا بازیگری ثبت نشده است."
+                  Foreground="{DynamicResource TextSecondary}" Visibility="Collapsed" Margin="8,10"
+                  TextWrapping="Wrap"/>
+       <ItemsControl x:Name="CreditGroupsList">
+        <ItemsControl.ItemTemplate>
+         <DataTemplate>
+          <StackPanel Margin="0,4,0,15">
+           <DockPanel Margin="6,4,6,9" LastChildFill="True">
+            <Border DockPanel.Dock="Right" Background="{DynamicResource SurfaceHover}" CornerRadius="9"
+                    Padding="8,3" Margin="9,0,0,0" VerticalAlignment="Center">
+             <TextBlock Text="{Binding CountLabel}" Foreground="{DynamicResource TextSecondary}" FontSize="11"/>
+            </Border>
+            <TextBlock Text="{Binding Heading}" FontSize="16" FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+           </DockPanel>
+           <ListBox ItemsSource="{Binding Credits}" MaxHeight="385" MinHeight="72"
+                    Background="{DynamicResource Surface}" BorderThickness="0"
+                    MouseDoubleClick="CreditsList_MouseDoubleClick"
+                    ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemsPanel>
+             <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+            <ListBox.ItemTemplate>
+             <DataTemplate>
+              <Border Width="205" Margin="4" Padding="8" CornerRadius="8"
+                      Background="{DynamicResource SurfaceHover}"
+                      ToolTip="Double-click to view person details">
+               <Border.Style>
+                <Style TargetType="Border">
+                 <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+                 <Setter Property="BorderThickness" Value="1"/>
+                 <Style.Triggers>
+                  <DataTrigger Binding="{Binding LeadRank}" Value="1">
+                   <Setter Property="BorderBrush" Value="#D8AE55"/>
+                   <Setter Property="BorderThickness" Value="2"/>
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding LeadRank}" Value="2">
+                   <Setter Property="BorderBrush" Value="#B9C7D2"/>
+                   <Setter Property="BorderThickness" Value="2"/>
+                  </DataTrigger>
+                  <DataTrigger Binding="{Binding LeadRank}" Value="3">
+                   <Setter Property="BorderBrush" Value="#BC8266"/>
+                   <Setter Property="BorderThickness" Value="2"/>
+                  </DataTrigger>
+                 </Style.Triggers>
+                </Style>
+               </Border.Style>
+               <StackPanel>
+                <!-- Only the top three billed actors get a distinctive label; all other cards remain unchanged. -->
+                <Border Visibility="{Binding LeadBadgeVisibility}" HorizontalAlignment="Right"
+                        CornerRadius="5" Padding="6,3" Margin="0,0,0,6"
+                        ToolTip="{Binding LeadBadgeToolTip}">
+                 <Border.Style>
+                  <Style TargetType="Border">
+                   <Setter Property="Background" Value="#D8AE55"/>
+                   <Style.Triggers>
+                    <DataTrigger Binding="{Binding LeadRank}" Value="2">
+                     <Setter Property="Background" Value="#B9C7D2"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding LeadRank}" Value="3">
+                     <Setter Property="Background" Value="#BC8266"/>
+                    </DataTrigger>
+                   </Style.Triggers>
+                  </Style>
+                 </Border.Style>
+                 <TextBlock Text="{Binding LeadBadgeLabel}" Foreground="#1F1B25"
+                            FontSize="11" FontWeight="Bold"/>
+                </Border>
+                <StackPanel Orientation="Horizontal">
+                <Grid Width="54" Height="68" Margin="0,0,9,0">
+                 <Border CornerRadius="5" Background="{DynamicResource Surface}"/>
+                 <Image Source="{Binding ProfilePath}" Stretch="UniformToFill"/>
+                 <TextBlock Text="👤" FontSize="22" HorizontalAlignment="Center"
+                            VerticalAlignment="Center" Visibility="{Binding ProfileFallback}"/>
+                </Grid>
+                <StackPanel VerticalAlignment="Center" Width="125">
+                 <TextBlock Text="{Binding PersonName}" FontWeight="SemiBold" TextWrapping="Wrap"
+                            Foreground="{DynamicResource TextPrimary}"/>
+                 <TextBlock Text="{Binding RoleDisplay}" FontSize="11" TextWrapping="Wrap"
+                            Foreground="{DynamicResource TextSecondary}" Margin="0,3,0,0"/>
+                 <TextBlock Text="{Binding CharacterDisplay}" FontSize="11" TextWrapping="Wrap"
+                            Foreground="{DynamicResource TextSecondary}"/>
+                </StackPanel>
+                </StackPanel>
+               </StackPanel>
+              </Border>
+             </DataTemplate>
+            </ListBox.ItemTemplate>
+           </ListBox>
+          </StackPanel>
+         </DataTemplate>
+        </ItemsControl.ItemTemplate>
+       </ItemsControl>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+   </Grid>
+  </ScrollViewer>
+
+  <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="0,1,0,0" Padding="20">
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+    <Button Content="Close / بستن" Style="{StaticResource SecondaryButton}" IsCancel="True"/>
+   </StackPanel>
+  </Border>
+ </Grid>
+ </Grid>
+</Window>

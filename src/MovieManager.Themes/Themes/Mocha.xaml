@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="AppBackground" Color="#201713"/>
+  <SolidColorBrush x:Key="SidebarBackground" Color="#2B201A"/>
+  <SolidColorBrush x:Key="Surface" Color="#382A22"/>
+  <SolidColorBrush x:Key="SurfaceHover" Color="#49382C"/>
+  <SolidColorBrush x:Key="BorderColor" Color="#665041"/>
+  <SolidColorBrush x:Key="TextPrimary" Color="#F6E9DB"/>
+  <SolidColorBrush x:Key="TextSecondary" Color="#CCB5A4"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="#D6A476"/>
+  <SolidColorBrush x:Key="AccentSoftBrush" Color="#D6A476" Opacity="0.16"/>
+  <SolidColorBrush x:Key="SuccessBrush" Color="#69D7A6"/>
+  <SolidColorBrush x:Key="WarningBrush" Color="#FFD078"/>
+  <SolidColorBrush x:Key="DangerBrush" Color="#FF91A5"/>
+</ResourceDictionary>

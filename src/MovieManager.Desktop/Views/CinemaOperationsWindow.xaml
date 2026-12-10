@@ -1,0 +1,221 @@
+<Window x:Class="MovieManager.Desktop.Views.CinemaOperationsWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Cinema Operations Center" Width="1180" Height="820" MinWidth="900" MinHeight="640"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Grid Margin="22">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,14">
+   <TextBlock Text="Cinema Operations Center" FontSize="26" FontWeight="Bold"/>
+   <TextBlock Text="Acquisition · Import / Export · Offline drive catalog · Lending" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+  </StackPanel>
+  <TabControl Grid.Row="1">
+   <TabItem Header="Acquisition queue">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,12">
+      <WrapPanel VerticalAlignment="Center">
+       <StackPanel Width="250" Margin="0,0,10,8"><TextBlock Text="Movie" Foreground="{DynamicResource TextSecondary}"/><ComboBox x:Name="AcquisitionMovieBox" DisplayMemberPath="Title" SelectedValuePath="Id" Padding="7"/></StackPanel>
+       <StackPanel Width="110" Margin="0,0,10,8"><TextBlock Text="Priority" Foreground="{DynamicResource TextSecondary}"/><ComboBox x:Name="PriorityBox" SelectedIndex="1" Padding="7"><ComboBoxItem Content="Low"/><ComboBoxItem Content="Normal"/><ComboBoxItem Content="High"/></ComboBox></StackPanel>
+       <StackPanel Width="150" Margin="0,0,10,8"><TextBlock Text="Preferred edition" Foreground="{DynamicResource TextSecondary}"/><TextBox x:Name="EditionBox" Padding="7"/></StackPanel>
+       <StackPanel Width="115" Margin="0,0,10,8"><TextBlock Text="Target price" Foreground="{DynamicResource TextSecondary}"/><TextBox x:Name="TargetPriceBox" Padding="7"/></StackPanel>
+       <StackPanel Width="95" Margin="0,0,10,8"><TextBlock Text="Currency" Foreground="{DynamicResource TextSecondary}"/><TextBox x:Name="CurrencyBox" Text="USD" Padding="7"/></StackPanel>
+       <StackPanel Width="220" Margin="0,0,10,8"><TextBlock Text="Notes" Foreground="{DynamicResource TextSecondary}"/><TextBox x:Name="AcquisitionNotesBox" Padding="7"/></StackPanel>
+       <Button Content="Add to acquisition queue" Style="{StaticResource PrimaryButton}" Click="AddAcquisition_Click" Margin="0,17,0,8"/>
+      </WrapPanel>
+     </Border>
+     <DataGrid x:Name="AcquisitionGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+               SelectionMode="Single" HeadersVisibility="Column" Background="{DynamicResource Surface}"
+               Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Movie" Binding="{Binding Title}" Width="2*"/>
+       <DataGridTextColumn Header="Year" Binding="{Binding Year}" Width="65"/>
+       <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="105"/>
+       <DataGridTextColumn Header="Priority" Binding="{Binding Priority}" Width="85"/>
+       <DataGridTextColumn Header="Edition" Binding="{Binding PreferredEdition}" Width="130"/>
+       <DataGridTextColumn Header="Target" Binding="{Binding TargetPrice}" Width="90"/>
+       <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="2*"/>
+      </DataGrid.Columns>
+     </DataGrid>
+     <WrapPanel Grid.Row="2" Margin="0,10,0,0">
+      <Button Content="Mark researching" Style="{StaticResource SecondaryButton}" Click="ResearchAcquisition_Click" Margin="0,0,8,0"/>
+      <Button Content="Mark ordered" Style="{StaticResource SecondaryButton}" Click="OrderAcquisition_Click" Margin="0,0,8,0"/>
+      <Button Content="Mark acquired" Style="{StaticResource PrimaryButton}" Click="AcquireAcquisition_Click" Margin="0,0,8,0"/>
+      <Button Content="Cancel request" Style="{StaticResource SecondaryButton}" Click="CancelAcquisition_Click"/>
+     </WrapPanel>
+    </Grid>
+   </TabItem>
+   <TabItem Header="Drive inventory &amp; offline catalog">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,12">
+      <WrapPanel>
+       <StackPanel Width="115" Margin="0,0,8,8"><TextBlock Text="Drive code"/><TextBox x:Name="DriveCodeBox" Padding="7"/></StackPanel>
+       <StackPanel Width="170" Margin="0,0,8,8"><TextBlock Text="Display name"/><TextBox x:Name="DriveNameBox" Padding="7"/></StackPanel>
+       <StackPanel Width="145" Margin="0,0,8,8"><TextBlock Text="Device type"/><ComboBox x:Name="DriveTypeBox" SelectedIndex="0" Padding="7"><ComboBoxItem Content="ExternalHdd"/><ComboBoxItem Content="InternalHdd"/><ComboBoxItem Content="SSD"/><ComboBoxItem Content="NAS"/><ComboBoxItem Content="Optical"/></ComboBox></StackPanel>
+       <StackPanel Width="260" Margin="0,0,8,8"><TextBlock Text="Root path"/><TextBox x:Name="DrivePathBox" Padding="7"/></StackPanel>
+       <Button Content="Register drive" Style="{StaticResource PrimaryButton}" Click="RegisterDrive_Click" Margin="0,17,8,8"/>
+       <Button Content="Browse…" Style="{StaticResource SecondaryButton}" Click="BrowseDrive_Click" Margin="0,17,0,8"/>
+      </WrapPanel>
+     </Border>
+     <DataGrid x:Name="DriveGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+               SelectionMode="Single" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+               RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="90"/>
+       <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+       <DataGridTextColumn Header="Type" Binding="{Binding DeviceType}" Width="110"/>
+       <DataGridTextColumn Header="Root" Binding="{Binding RootPath}" Width="180"/>
+       <DataGridTextColumn Header="Online" Binding="{Binding IsOnline}" Width="75"/>
+       <DataGridTextColumn Header="Capacity (bytes)" Binding="{Binding CapacityBytes}" Width="120"/>
+       <DataGridTextColumn Header="Free (bytes)" Binding="{Binding FreeBytes}" Width="120"/>
+      </DataGrid.Columns>
+     </DataGrid>
+     <WrapPanel Grid.Row="2" Margin="0,10,0,0">
+      <Button Content="Refresh drive status" Style="{StaticResource SecondaryButton}" Click="RefreshDrives_Click" Margin="0,0,8,0"/>
+      <Button Content="Change selected root…" Style="{StaticResource SecondaryButton}" Click="ChangeDriveRoot_Click" Margin="0,0,8,0"/>
+      <Button Content="Export offline HTML catalog" Style="{StaticResource PrimaryButton}" Click="ExportHtml_Click" Margin="0,0,8,0"/>
+      <Button Content="Export drive CSV" Style="{StaticResource SecondaryButton}" Click="ExportCsv_Click"/>
+     </WrapPanel>
+    </Grid>
+   </TabItem>
+   <TabItem Header="Archive map">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <WrapPanel Margin="0,0,0,10">
+      <Button Content="Refresh archive map" Style="{StaticResource SecondaryButton}" Click="RefreshArchiveMap_Click"/>
+      <Button Content="Export inventory report (CSV)" Style="{StaticResource PrimaryButton}" Click="ExportArchiveInventory_Click" Margin="8,0,0,0"/>
+     </WrapPanel>
+     <DataGrid x:Name="ArchiveMapGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+               Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+               RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Drive" Binding="{Binding DriveCode}" Width="90"/>
+       <DataGridTextColumn Header="Container type" Binding="{Binding ContainerType}" Width="120"/>
+       <DataGridTextColumn Header="Container" Binding="{Binding ContainerCode}" Width="120"/>
+       <DataGridTextColumn Header="Inventory #" Binding="{Binding InventoryNumber}" Width="130"/>
+       <DataGridTextColumn Header="Movie" Binding="{Binding ItemTitle}" Width="2*"/>
+       <DataGridTextColumn Header="Slot" Binding="{Binding SlotLabel}" Width="130"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </Grid>
+   </TabItem>
+   <TabItem Header="Lending">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,12">
+      <WrapPanel>
+       <StackPanel Width="290" Margin="0,0,10,8"><TextBlock Text="Movie file"/><ComboBox x:Name="LendingFileBox" DisplayMemberPath="Title" SelectedValuePath="Id" Padding="7"/></StackPanel>
+       <StackPanel Width="190" Margin="0,0,10,8"><TextBlock Text="Borrower"/><TextBox x:Name="BorrowerBox" Padding="7"/></StackPanel>
+       <StackPanel Width="150" Margin="0,0,10,8"><TextBlock Text="Due date"/><DatePicker x:Name="DueDatePicker"/></StackPanel>
+       <StackPanel Width="190" Margin="0,0,10,8"><TextBlock Text="Contact note"/><TextBox x:Name="BorrowerContactBox" Padding="7"/></StackPanel>
+       <Button Content="Record loan" Style="{StaticResource PrimaryButton}" Click="AddLending_Click" Margin="0,17,0,8"/>
+      </WrapPanel>
+     </Border>
+     <DataGrid x:Name="LendingGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+               SelectionMode="Single" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+               RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Media" Binding="{Binding MediaTitle}" Width="2*"/>
+       <DataGridTextColumn Header="Borrower" Binding="{Binding Borrower}" Width="*"/>
+       <DataGridTextColumn Header="Lent" Binding="{Binding LentUtc}" Width="150"/>
+       <DataGridTextColumn Header="Due" Binding="{Binding DueUtc}" Width="150"/>
+       <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+      </DataGrid.Columns>
+     </DataGrid>
+     <WrapPanel Grid.Row="2" Margin="0,10,0,0">
+      <Button Content="Mark returned" Style="{StaticResource PrimaryButton}" Click="ReturnLending_Click"/>
+     </WrapPanel>
+    </Grid>
+   </TabItem>
+   <TabItem Header="Upcoming movies">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <WrapPanel Margin="0,0,0,10">
+      <StackPanel Width="120" Margin="0,0,8,0"><TextBlock Text="Release region"/><TextBox x:Name="UpcomingRegionBox" Text="US" Padding="7"/></StackPanel>
+      <Button Content="Refresh from TMDB" Style="{StaticResource PrimaryButton}" Click="RefreshUpcoming_Click" Margin="0,17,8,0"/>
+      <Button Content="Reload saved releases" Style="{StaticResource SecondaryButton}" Click="ReloadUpcoming_Click" Margin="0,17,0,0"/>
+     </WrapPanel>
+     <DataGrid x:Name="UpcomingGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+               Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+               RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="TMDB ID" Binding="{Binding TmdbId}" Width="90"/>
+       <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="2*"/>
+       <DataGridTextColumn Header="Release date" Binding="{Binding ReleaseDate}" Width="125"/>
+       <DataGridTextColumn Header="Region" Binding="{Binding RegionCode}" Width="75"/>
+       <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/>
+       <DataGridTextColumn Header="Overview" Binding="{Binding Overview}" Width="3*"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </Grid>
+   </TabItem>
+   <TabItem Header="Movie &amp; series relationships">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <TextBlock Text="Create verified relationships across movies, series and episodes. Relationships are kept separately from provider metadata." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,12"/>
+     <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="10" Padding="14" Margin="0,0,0,12">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="150"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+       <StackPanel Grid.Column="0" Margin="0,0,10,8"><TextBlock Text="Source type"/><ComboBox x:Name="SourceCatalogTypeBox" SelectedIndex="0" SelectionChanged="CatalogType_Changed" Padding="7"><ComboBoxItem Content="Movie"/><ComboBoxItem Content="Series"/><ComboBoxItem Content="Episode"/></ComboBox></StackPanel>
+       <StackPanel Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,8"><TextBlock Text="Relationship type"/><ComboBox x:Name="CatalogRelationshipTypeBox" SelectedIndex="0" Padding="7">
+        <ComboBoxItem Content="Related" Tag="Related"/><ComboBoxItem Content="Sequel" Tag="Sequel"/><ComboBoxItem Content="Prequel" Tag="Prequel"/><ComboBoxItem Content="SpinOff" Tag="SpinOff"/><ComboBoxItem Content="Remake" Tag="Remake"/><ComboBoxItem Content="Reboot" Tag="Reboot"/><ComboBoxItem Content="BasedOn" Tag="BasedOn"/><ComboBoxItem Content="Adaptation" Tag="Adaptation"/><ComboBoxItem Content="SharedUniverse" Tag="SharedUniverse"/><ComboBoxItem Content="MovieAdaptation" Tag="MovieAdaptation"/><ComboBoxItem Content="SeriesAdaptation" Tag="SeriesAdaptation"/>
+       </ComboBox></StackPanel>
+       <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,10,8"><TextBlock Text="Source item"/><ComboBox x:Name="SourceCatalogItemBox" DisplayMemberPath="Title" SelectedValuePath="Id" Padding="7"/></StackPanel>
+       <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,0,0,8"><TextBlock Text="Target type"/><ComboBox x:Name="TargetCatalogTypeBox" SelectedIndex="0" SelectionChanged="CatalogType_Changed" Padding="7"><ComboBoxItem Content="Movie"/><ComboBoxItem Content="Series"/><ComboBoxItem Content="Episode"/></ComboBox></StackPanel>
+       <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,10,0"><TextBlock Text="Target item"/><ComboBox x:Name="TargetCatalogItemBox" DisplayMemberPath="Title" SelectedValuePath="Id" Padding="7"/></StackPanel>
+       <StackPanel Grid.Row="2" Grid.Column="2"><TextBlock Text="Notes"/><TextBox x:Name="CatalogRelationshipNotesBox" Padding="7"/></StackPanel>
+       <Button Grid.Row="3" Grid.Column="2" Content="Save relationship" Style="{StaticResource PrimaryButton}" Click="AddCatalogRelationship_Click" HorizontalAlignment="Right" Margin="0,10,0,0"/>
+      </Grid>
+     </Border>
+     <TextBlock Grid.Row="2" Text="Relationship data is user-controlled and does not overwrite TMDB or TVmaze records." Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Top" TextWrapping="Wrap"/>
+    </Grid>
+   </TabItem>
+   <TabItem Header="Collection comparison">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <WrapPanel Margin="0,0,0,10">
+      <StackPanel Width="250" Margin="0,0,10,0"><TextBlock Text="First collection"/><ComboBox x:Name="CollectionABox" DisplayMemberPath="Name" SelectedValuePath="Id" Padding="7"/></StackPanel>
+      <StackPanel Width="250" Margin="0,0,10,0"><TextBlock Text="Second collection"/><ComboBox x:Name="CollectionBBox" DisplayMemberPath="Name" SelectedValuePath="Id" Padding="7"/></StackPanel>
+      <Button Content="Compare collections" Style="{StaticResource PrimaryButton}" Click="CompareCollections_Click" Margin="0,17,0,0"/>
+      <Button Content="Generate first collection poster…" Style="{StaticResource SecondaryButton}" Click="GenerateCollectionPoster_Click" Margin="8,17,0,0"/>
+     </WrapPanel>
+     <DataGrid x:Name="CollectionComparisonGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+               Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+               RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Movie" Binding="{Binding Title}" Width="2*"/>
+       <DataGridTextColumn Header="Year" Binding="{Binding Year}" Width="80"/>
+       <DataGridCheckBoxColumn Header="In first" Binding="{Binding InFirst}" Width="100"/>
+       <DataGridCheckBoxColumn Header="In second" Binding="{Binding InSecond}" Width="100"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </Grid>
+   </TabItem>
+   <TabItem Header="Import / Export">
+    <StackPanel Margin="18">
+     <TextBlock Text="Letterboxd CSV importer" FontSize="18" FontWeight="SemiBold"/>
+     <TextBlock Text="Select a Letterboxd or Trakt watch-history CSV export. Preview matches against your existing MovieManager library first; unmatched or ambiguous rows are skipped and reported." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,6,0,14"/>
+     <WrapPanel>
+      <ComboBox x:Name="ImportProviderBox" Width="125" SelectedIndex="0" Padding="7" Margin="0,0,8,0">
+       <ComboBoxItem Content="Letterboxd"/><ComboBoxItem Content="Trakt"/>
+      </ComboBox>
+      <TextBox x:Name="ImportPathBox" Width="430" Padding="8" IsReadOnly="True" Margin="0,0,8,0"/>
+      <Button Content="Choose CSV…" Style="{StaticResource SecondaryButton}" Click="ChooseImport_Click"/>
+      <Button Content="Preview import" Style="{StaticResource SecondaryButton}" Click="PreviewImport_Click" Margin="8,0,0,0"/>
+      <Button Content="Import matched entries" Style="{StaticResource PrimaryButton}" Click="CommitImport_Click" Margin="8,0,0,0"/>
+     </WrapPanel>
+     <TextBlock x:Name="ImportResultText" TextWrapping="Wrap" Margin="0,14,0,0" Foreground="{DynamicResource TextPrimary}"/>
+     <TextBlock Text="Export &amp; publishing" FontSize="18" FontWeight="SemiBold" Margin="0,28,0,8"/>
+     <TextBlock Text="Create an offline HTML archive catalog, drive inventory CSV, archive map CSV, or a personal cinema diary export." Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,0,0,10"/>
+     <WrapPanel>
+      <Button Content="Export personal cinema diary (CSV)" Style="{StaticResource PrimaryButton}" Click="ExportDiary_Click"/>
+     </WrapPanel>
+    </StackPanel>
+   </TabItem>
+  </TabControl>
+  <TextBlock x:Name="StatusText" Grid.Row="2" Text="Ready" Foreground="{DynamicResource TextSecondary}" Margin="0,12,0,0"/>
+ </Grid>
+</Window>

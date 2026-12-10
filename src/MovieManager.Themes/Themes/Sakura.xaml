@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Premium Cinema palette: Sakura. Semantic keys are shared across all desktop views. -->
+  <SolidColorBrush x:Key="AppBackground" Color="#1B1018"/>
+  <SolidColorBrush x:Key="SidebarBackground" Color="#25151F"/>
+  <SolidColorBrush x:Key="Surface" Color="#35202D"/>
+  <SolidColorBrush x:Key="SurfaceHover" Color="#482A3B"/>
+  <SolidColorBrush x:Key="BorderColor" Color="#694153"/>
+  <SolidColorBrush x:Key="TextPrimary" Color="#FFF4F8"/>
+  <SolidColorBrush x:Key="TextSecondary" Color="#D7B8C5"/>
+  <SolidColorBrush x:Key="AccentBrush" Color="#F28FB5"/>
+  <SolidColorBrush x:Key="AccentSoftBrush" Color="#F28FB5" Opacity="0.16"/>
+  <SolidColorBrush x:Key="SuccessBrush" Color="#34D399"/>
+  <SolidColorBrush x:Key="WarningBrush" Color="#FBBF24"/>
+  <SolidColorBrush x:Key="DangerBrush" Color="#FB7185"/>
+</ResourceDictionary>

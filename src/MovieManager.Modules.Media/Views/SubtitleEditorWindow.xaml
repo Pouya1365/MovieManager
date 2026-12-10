@@ -1,0 +1,122 @@
+<Window x:Class="MovieManager.Modules.Media.Views.SubtitleEditorWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Professional Subtitle Editor" Height="900" Width="1450" MinHeight="700" MinWidth="1050"
+ WindowStartupLocation="CenterOwner" Closing="Window_Closing" Background="{DynamicResource AppBackground}"
+ Foreground="{DynamicResource TextPrimary}">
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+ </ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+ <Grid Margin="20">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,12">
+   <TextBlock Text="Professional Subtitle Editor" FontSize="25" FontWeight="Bold"/>
+   <TextBlock x:Name="FileInfoText" Text="Loading subtitle…" Foreground="{DynamicResource TextSecondary}" Margin="0,4,0,0"/>
+  </StackPanel>
+  <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+   BorderThickness="1" CornerRadius="9" Padding="10" Margin="0,0,0,10">
+   <DockPanel LastChildFill="False">
+    <WrapPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+     <Button Content="Add cue" Click="AddCue_Click" Style="{StaticResource PrimaryButton}" Padding="12,7" Margin="0,0,7,0"/>
+     <Button Content="Delete" Click="DeleteCue_Click" Style="{StaticResource SecondaryButton}" Padding="12,7" Margin="0,0,7,0"/>
+     <Button Content="Move up" Click="MoveUp_Click" Style="{StaticResource SecondaryButton}" Padding="12,7" Margin="0,0,7,0"/>
+     <Button Content="Move down" Click="MoveDown_Click" Style="{StaticResource SecondaryButton}" Padding="12,7" Margin="0,0,7,0"/>
+     <Button Content="Sort by time" Click="Sort_Click" Style="{StaticResource SecondaryButton}" Padding="12,7" Margin="0,0,7,0"/>
+     <Button x:Name="UndoButton" Content="Undo" Click="Undo_Click" Style="{StaticResource SecondaryButton}" Padding="12,7" Margin="0,0,7,0" IsEnabled="False"/>
+     <Button x:Name="RedoButton" Content="Redo" Click="Redo_Click" Style="{StaticResource SecondaryButton}" Padding="12,7" IsEnabled="False"/>
+    </WrapPanel>
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+     <TextBlock Text="Shift (ms)" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" Margin="0,0,6,0"/>
+     <TextBox x:Name="ShiftMillisecondsBox" Text="250" Width="75" Padding="6" VerticalContentAlignment="Center"/>
+     <Button Content="Shift selected" Click="ShiftSelected_Click" Style="{StaticResource SecondaryButton}" Padding="10,7" Margin="6,0,0,0"/>
+     <Button Content="Shift all" Click="ShiftAll_Click" Style="{StaticResource SecondaryButton}" Padding="10,7" Margin="6,0,0,0"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <TabControl x:Name="EditorTabs" Grid.Row="2">
+   <TabItem Header="Dialogue events">
+    <DataGrid x:Name="CueGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+     SelectionMode="Extended" SelectionUnit="FullRow" BeginningEdit="CueGrid_BeginningEdit"
+     SelectionChanged="CueGrid_SelectionChanged"
+     Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+     RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+     BorderBrush="{DynamicResource BorderColor}" GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+     <DataGrid.Columns>
+      <DataGridTextColumn Header="#" Binding="{Binding Number}" Width="45" IsReadOnly="True"/>
+      <DataGridTextColumn Header="Start" Binding="{Binding StartTime, UpdateSourceTrigger=PropertyChanged}" Width="125"/>
+      <DataGridTextColumn Header="End" Binding="{Binding EndTime, UpdateSourceTrigger=PropertyChanged}" Width="125"/>
+      <DataGridTextColumn Header="Layer" Binding="{Binding AssLayer, UpdateSourceTrigger=PropertyChanged}" Width="60"/>
+      <DataGridTextColumn Header="Style" Binding="{Binding AssStyle, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
+      <DataGridTextColumn Header="Actor" Binding="{Binding AssActor, UpdateSourceTrigger=PropertyChanged}" Width="110"/>
+      <DataGridTextColumn Header="Effect" Binding="{Binding AssEffect, UpdateSourceTrigger=PropertyChanged}" Width="110"/>
+      <DataGridTextColumn Header="Subtitle text (editable)" Binding="{Binding Text, UpdateSourceTrigger=PropertyChanged}" Width="*"/>
+     </DataGrid.Columns>
+    </DataGrid>
+   </TabItem>
+   <TabItem x:Name="StylesTab" Header="ASS Styles" Visibility="Collapsed">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8">
+      <TextBlock Text="Edit style definitions. ASS colour format: &amp;HAABBGGRR (00 alpha = opaque). Unknown style fields and script sections are preserved."
+       TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="2,0,12,0"/>
+      <Button Content="Add style" Click="AddStyle_Click" Style="{StaticResource SecondaryButton}" Padding="10,6" Margin="0,0,6,0"/>
+      <Button Content="Delete style" Click="DeleteStyle_Click" Style="{StaticResource SecondaryButton}" Padding="10,6"/>
+     </StackPanel>
+     <DataGrid x:Name="StyleGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+      SelectionMode="Single" SelectionUnit="FullRow" BeginningEdit="StyleGrid_BeginningEdit"
+      SelectionChanged="StyleGrid_SelectionChanged"
+      Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+      RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}"
+      BorderBrush="{DynamicResource BorderColor}" GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Style name" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
+       <DataGridTextColumn Header="Font" Binding="{Binding FontName, UpdateSourceTrigger=PropertyChanged}" Width="150"/>
+       <DataGridTextColumn Header="Size" Binding="{Binding FontSize, UpdateSourceTrigger=PropertyChanged}" Width="65"/>
+       <DataGridTextColumn Header="Primary colour" Binding="{Binding PrimaryColour, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
+       <DataGridTextColumn Header="Secondary" Binding="{Binding SecondaryColour, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
+       <DataGridTextColumn Header="Outline colour" Binding="{Binding OutlineColour, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
+       <DataGridTextColumn Header="Tertiary colour" Binding="{Binding TertiaryColour, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
+       <DataGridTextColumn Header="Alpha" Binding="{Binding AlphaLevel, UpdateSourceTrigger=PropertyChanged}" Width="60"/>
+       <DataGridTextColumn Header="Kerning" Binding="{Binding Kerning, UpdateSourceTrigger=PropertyChanged}" Width="65"/>
+       <DataGridTextColumn Header="Back colour" Binding="{Binding BackColour, UpdateSourceTrigger=PropertyChanged}" Width="130"/>
+       <DataGridTextColumn Header="Bold" Binding="{Binding Bold, UpdateSourceTrigger=PropertyChanged}" Width="55"/>
+       <DataGridTextColumn Header="Italic" Binding="{Binding Italic, UpdateSourceTrigger=PropertyChanged}" Width="55"/>
+       <DataGridTextColumn Header="Underline" Binding="{Binding Underline, UpdateSourceTrigger=PropertyChanged}" Width="75"/>
+       <DataGridTextColumn Header="StrikeOut" Binding="{Binding StrikeOut, UpdateSourceTrigger=PropertyChanged}" Width="75"/>
+       <DataGridTextColumn Header="Outline" Binding="{Binding Outline, UpdateSourceTrigger=PropertyChanged}" Width="65"/>
+       <DataGridTextColumn Header="Shadow" Binding="{Binding Shadow, UpdateSourceTrigger=PropertyChanged}" Width="65"/>
+       <DataGridTextColumn Header="Alignment" Binding="{Binding Alignment, UpdateSourceTrigger=PropertyChanged}" Width="75"/>
+       <DataGridTextColumn Header="Margin L" Binding="{Binding MarginL, UpdateSourceTrigger=PropertyChanged}" Width="75"/>
+       <DataGridTextColumn Header="Margin R" Binding="{Binding MarginR, UpdateSourceTrigger=PropertyChanged}" Width="75"/>
+       <DataGridTextColumn Header="Margin V" Binding="{Binding MarginV, UpdateSourceTrigger=PropertyChanged}" Width="75"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </DockPanel>
+   </TabItem>
+  </TabControl>
+  <Border Grid.Row="3" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+   BorderThickness="1" CornerRadius="9" Padding="10" Margin="0,10,0,0">
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel>
+     <TextBlock Text="Selected cue preview" FontWeight="SemiBold"/>
+     <TextBlock x:Name="PreviewText" Text="Select a cue to preview its text." TextWrapping="Wrap"
+      Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0"/>
+    </StackPanel>
+    <TextBlock x:Name="ValidationText" Grid.Column="1" VerticalAlignment="Center"
+     Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" MaxWidth="470" Margin="12,0,0,0"/>
+   </Grid>
+  </Border>
+  <DockPanel Grid.Row="4" Margin="0,12,0,0">
+   <TextBlock x:Name="FormatInfoText" Text="SRT, WebVTT, ASS and SSA · source backup (.bak) is created before overwriting."
+    Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+   <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+    <Button Content="Save as copy…" Click="SaveCopy_Click" Style="{StaticResource SecondaryButton}" Padding="14,8" Margin="0,0,8,0"/>
+    <Button Content="Save changes" Click="Save_Click" Style="{StaticResource PrimaryButton}" Padding="16,8" Margin="0,0,8,0"/>
+    <Button Content="Close" IsCancel="True" Style="{StaticResource SecondaryButton}" Padding="16,8"/>
+   </StackPanel>
+  </DockPanel>
+ </Grid>
+</Window>

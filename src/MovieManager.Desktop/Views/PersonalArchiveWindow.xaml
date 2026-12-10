@@ -1,0 +1,93 @@
+<Window x:Class="MovieManager.Desktop.Views.PersonalArchiveWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Personal Archive &amp; Cinema Workspace" Height="850" Width="1420" MinHeight="680" MinWidth="1050"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}">
+    <Grid Margin="18">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,12">
+            <TextBlock Text="PERSONAL ARCHIVE &amp; CINEMA WORKSPACE" FontSize="21" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+            <TextBlock Text="Your physical catalog, preservation records, crew credits, private journal, planner and portable backup." Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+        <TabControl Grid.Row="1">
+            <TabItem Header="Physical Archive Catalog">
+                <Grid Margin="14"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <GroupBox Header="Register a hard drive / storage unit" Margin="0,0,0,10"><WrapPanel Margin="10">
+                        <TextBox x:Name="StorageCodeBox" Width="110" ToolTip="Unique code e.g. HDD-03" Margin="0,0,8,8"/>
+                        <TextBox x:Name="StorageNameBox" Width="180" ToolTip="Display name" Margin="0,0,8,8"/>
+                        <ComboBox x:Name="StorageTypeBox" Width="130" SelectedIndex="0" Margin="0,0,8,8"><ComboBoxItem Content="ExternalHdd"/><ComboBoxItem Content="InternalHdd"/><ComboBoxItem Content="SSD"/><ComboBoxItem Content="NAS"/><ComboBoxItem Content="OpticalMedia"/><ComboBoxItem Content="Other"/></ComboBox>
+                        <TextBox x:Name="StoragePhysicalBox" Width="180" ToolTip="Physical location e.g. Cabinet 2" Margin="0,0,8,8"/>
+                        <TextBox x:Name="StorageSerialBox" Width="150" ToolTip="Volume serial (optional)" Margin="0,0,8,8"/>
+                        <TextBox x:Name="StorageNotesBox" Width="180" ToolTip="Notes" Margin="0,0,8,8"/>
+                        <Button Content="Add storage" Padding="14,7" Click="AddStorage_Click" Margin="0,0,8,8"/>
+                    </WrapPanel></GroupBox>
+                    <GroupBox Grid.Row="1" Header="Create a shelf / box / case and assign an exact media file" Margin="0,0,0,10"><WrapPanel Margin="10">
+                        <ComboBox x:Name="ArchiveStorageBox" Width="190" DisplayMemberPath="Label" SelectedValuePath="Id" SelectionChanged="ArchiveStorage_SelectionChanged" Margin="0,0,8,8"/>
+                        <ComboBox x:Name="ContainerTypeBox" Width="100" SelectedIndex="0" Margin="0,0,8,8"><ComboBoxItem Content="Shelf"/><ComboBoxItem Content="Box"/><ComboBoxItem Content="Case"/><ComboBoxItem Content="Drawer"/></ComboBox>
+                        <TextBox x:Name="ContainerCodeBox" Width="90" ToolTip="Container code e.g. BOX-12" Margin="0,0,8,8"/>
+                        <TextBox x:Name="ContainerLabelBox" Width="140" ToolTip="Container label" Margin="0,0,8,8"/>
+                        <Button Content="Add container" Padding="12,7" Click="AddContainer_Click" Margin="0,0,8,8"/>
+                        <ComboBox x:Name="ArchiveFileBox" Width="330" DisplayMemberPath="Label" SelectedValuePath="Id" Margin="0,0,8,8"/>
+                        <ComboBox x:Name="ArchiveContainerBox" Width="180" DisplayMemberPath="Label" SelectedValuePath="Id" Margin="0,0,8,8"/>
+                        <TextBox x:Name="InventoryNumberBox" Width="130" ToolTip="Optional custom inventory number; leave blank for automatic" Margin="0,0,8,8"/>
+                        <TextBox x:Name="ArchiveSlotBox" Width="100" ToolTip="Slot / position e.g. 08" Margin="0,0,8,8"/>
+                        <Button Content="Assign archive location" Padding="12,7" Click="AssignArchive_Click" Margin="0,0,8,8"/>
+                    </WrapPanel></GroupBox>
+                    <DataGrid x:Name="ArchiveGrid" Grid.Row="2" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"><DataGrid.Columns>
+                        <DataGridTextColumn Header="Inventory #" Binding="{Binding InventoryNumber}" Width="120"/><DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*"/><DataGridTextColumn Header="Storage code" Binding="{Binding StorageCode}" Width="110"/><DataGridTextColumn Header="Storage name" Binding="{Binding StorageName}" Width="160"/><DataGridTextColumn Header="Container" Binding="{Binding Container}" Width="120"/><DataGridTextColumn Header="Folder" Binding="{Binding FolderPath}" Width="170"/><DataGridTextColumn Header="Slot" Binding="{Binding SlotLabel}" Width="80"/><DataGridTextColumn Header="File path" Binding="{Binding MediaPath}" Width="2*"/>
+                    </DataGrid.Columns></DataGrid>
+                    <DockPanel Grid.Row="3" Margin="0,8,0,0"><TextBlock x:Name="ArchiveLabelText" Text="Select a row to prepare a printable text label." VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}"/><Button Content="Copy selected label" DockPanel.Dock="Right" Padding="12,6" Click="CopyArchiveLabel_Click"/></DockPanel>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Digital Preservation">
+                <Grid Margin="14"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <GroupBox Header="Capture or verify a SHA-256 preservation snapshot" Margin="0,0,0,10"><WrapPanel Margin="10">
+                        <ComboBox x:Name="PreservationFileBox" Width="520" DisplayMemberPath="Label" SelectedValuePath="Id" Margin="0,0,8,8"/>
+                        <Button Content="Capture baseline" Padding="14,7" Click="CapturePreservation_Click" Margin="0,0,8,8"/>
+                        <Button Content="Verify selected record" Padding="14,7" Click="VerifyPreservation_Click" Margin="0,0,8,8"/>
+                    </WrapPanel></GroupBox>
+                    <DataGrid x:Name="PreservationGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"><DataGrid.Columns><DataGridTextColumn Header="File" Binding="{Binding FileName}" Width="180"/><DataGridTextColumn Header="Path" Binding="{Binding FilePath}" Width="2*"/><DataGridTextColumn Header="Size" Binding="{Binding SizeBytes}" Width="100"/><DataGridTextColumn Header="SHA-256" Binding="{Binding Sha256}" Width="2*"/><DataGridTextColumn Header="Captured" Binding="{Binding CapturedUtc}" Width="150"/><DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/></DataGrid.Columns></DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Complete Film Crew">
+                <Grid Margin="14"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <GroupBox Header="Add a crew credit to the canonical People record" Margin="0,0,0,10"><WrapPanel Margin="10">
+                        <ComboBox x:Name="CrewMovieBox" Width="260" DisplayMemberPath="Label" SelectedValuePath="Id" SelectionChanged="CrewMovie_SelectionChanged" Margin="0,0,8,8"/>
+                        <ComboBox x:Name="CrewPersonBox" Width="220" DisplayMemberPath="Label" SelectedValuePath="Id" Margin="0,0,8,8"/>
+                        <ComboBox x:Name="CrewTypeBox" Width="150" SelectedIndex="0" Margin="0,0,8,8"><ComboBoxItem Content="Cast"/><ComboBoxItem Content="Director"/><ComboBoxItem Content="Writer"/><ComboBoxItem Content="Producer"/><ComboBoxItem Content="Cinematographer"/><ComboBoxItem Content="Editor"/><ComboBoxItem Content="Composer"/><ComboBoxItem Content="Production Design"/><ComboBoxItem Content="Costume Design"/><ComboBoxItem Content="Visual Effects"/><ComboBoxItem Content="Other"/></ComboBox>
+                        <TextBox x:Name="CrewJobBox" Width="150" ToolTip="Job / role" Margin="0,0,8,8"/><TextBox x:Name="CrewDepartmentBox" Width="150" ToolTip="Department" Margin="0,0,8,8"/><TextBox x:Name="CrewCharacterBox" Width="150" ToolTip="Character (cast only)" Margin="0,0,8,8"/>
+                        <Button Content="Add credit" Padding="14,7" Click="AddCrew_Click" Margin="0,0,8,8"/>
+                    </WrapPanel></GroupBox>
+                    <DataGrid x:Name="CrewGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"><DataGrid.Columns><DataGridTextColumn Header="Movie" Binding="{Binding Movie}" Width="*"/><DataGridTextColumn Header="Person" Binding="{Binding Person}" Width="*"/><DataGridTextColumn Header="Credit" Binding="{Binding CreditType}" Width="140"/><DataGridTextColumn Header="Job" Binding="{Binding Job}" Width="150"/><DataGridTextColumn Header="Department" Binding="{Binding Department}" Width="150"/><DataGridTextColumn Header="Character" Binding="{Binding Character}" Width="150"/></DataGrid.Columns></DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Personal Film Journal">
+                <Grid Margin="14"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <GroupBox Header="Private review / diary entry (profile-scoped)" Margin="0,0,0,10"><Grid Margin="10"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="90"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <ComboBox x:Name="JournalProfileBox" Grid.Column="0" Width="180" DisplayMemberPath="Label" SelectedValuePath="Id" SelectionChanged="JournalProfile_SelectionChanged" Margin="0,0,8,8"/><ComboBox x:Name="JournalMovieBox" Grid.Column="1" Width="260" DisplayMemberPath="Label" SelectedValuePath="Id" Margin="0,0,8,8"/><TextBox x:Name="JournalHeadlineBox" Grid.Column="2" ToolTip="Headline" Margin="0,0,8,8"/><TextBox x:Name="JournalRatingBox" Grid.Column="3" Width="70" ToolTip="Rating 0-10" Margin="0,0,8,8"/>
+                        <TextBox x:Name="JournalReviewBox" Grid.Row="1" Grid.ColumnSpan="4" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" ToolTip="Your personal review or memory" Margin="0,0,8,8"/><TextBox x:Name="JournalTagsBox" Grid.Row="2" Grid.ColumnSpan="2" ToolTip="Tags separated by commas" Margin="0,0,8,8"/><CheckBox x:Name="JournalSpoilerBox" Grid.Row="2" Grid.Column="2" Content="Contains spoilers" VerticalAlignment="Top"/><Button Grid.Row="2" Grid.Column="3" Content="Save entry" Padding="14,7" Click="SaveJournal_Click"/>
+                    </Grid></GroupBox>
+                    <DataGrid x:Name="JournalGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"><DataGrid.Columns><DataGridTextColumn Header="Movie" Binding="{Binding Movie}" Width="180"/><DataGridTextColumn Header="Watched" Binding="{Binding WatchedAtUtc}" Width="150"/><DataGridTextColumn Header="Headline" Binding="{Binding Headline}" Width="180"/><DataGridTextColumn Header="Rating" Binding="{Binding Rating}" Width="70"/><DataGridTextColumn Header="Review" Binding="{Binding Review}" Width="*"/><DataGridCheckBoxColumn Header="Spoilers" Binding="{Binding Spoilers}" Width="80"/></DataGrid.Columns></DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Smart Cinema Planner">
+                <Grid Margin="14"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <GroupBox Header="Plan a movie session" Margin="0,0,0,10"><WrapPanel Margin="10">
+                        <ComboBox x:Name="PlannerProfileBox" Width="170" DisplayMemberPath="Label" SelectedValuePath="Id" Margin="0,0,8,8"/><ComboBox x:Name="PlannerMovieBox" Width="250" DisplayMemberPath="Label" SelectedValuePath="Id" Margin="0,0,8,8"/><TextBox x:Name="PlannerTitleBox" Width="180" ToolTip="Title (auto-filled when movie selected)" Margin="0,0,8,8"/><DatePicker x:Name="PlannerDateBox" Width="140" Margin="0,0,8,8"/><TextBox x:Name="PlannerTimeBox" Width="80" Text="20:00" ToolTip="Local time HH:mm" Margin="0,0,8,8"/><TextBox x:Name="PlannerDurationBox" Width="80" Text="120" ToolTip="Duration minutes" Margin="0,0,8,8"/><TextBox x:Name="PlannerNotesBox" Width="200" ToolTip="Notes" Margin="0,0,8,8"/><Button Content="Suggest by available time" Padding="14,7" Click="SuggestPlanner_Click" Margin="0,0,8,8"/><Button Content="Add to planner" Padding="14,7" Click="AddPlanner_Click" Margin="0,0,8,8"/>
+                    </WrapPanel></GroupBox>
+                    <DataGrid x:Name="PlannerGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"><DataGrid.Columns><DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="*"/><DataGridTextColumn Header="Start (local)" Binding="{Binding PlannedStartLocal}" Width="180"/><DataGridTextColumn Header="Duration" Binding="{Binding DurationMinutes}" Width="90"/><DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="100"/><DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*"/></DataGrid.Columns></DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Data Ownership &amp; Backup">
+                <StackPanel Margin="24" MaxWidth="900" HorizontalAlignment="Left">
+                    <TextBlock Text="Your library belongs to you" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,8"/>
+                    <TextBlock Text="Create a portable backup containing the SQLite database, application settings and managed assets. Verify a backup before restoring it. Restore creates a safety backup first." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,18"/>
+                    <WrapPanel><Button Content="Export catalog JSON" Padding="16,9" Click="ExportJson_Click" Margin="0,0,10,10"/><Button Content="Create full portable backup" Padding="16,9" Click="CreateBackup_Click" Margin="0,0,10,10"/><Button Content="Verify backup" Padding="16,9" Click="VerifyBackup_Click" Margin="0,0,10,10"/><Button Content="Restore backup" Padding="16,9" Click="RestoreBackup_Click" Margin="0,0,10,10"/></WrapPanel>
+                    <TextBox x:Name="BackupPathBox" IsReadOnly="True" Padding="10" TextWrapping="Wrap" Margin="0,8,0,8"/>
+                    <TextBlock Text="Export is a self-contained ZIP backup. It is not a public interchange format; restore it through MovieManager to preserve relational data and assets." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+        <DockPanel Grid.Row="2" Margin="0,12,0,0"><TextBlock x:Name="StatusText" Text="Loading…" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/><Button Content="Refresh" DockPanel.Dock="Right" Padding="14,7" Click="Refresh_Click"/></DockPanel>
+    </Grid>
+</Window>

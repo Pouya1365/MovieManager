@@ -1,0 +1,71 @@
+<Window x:Class="MovieManager.Modules.Movies.Views.CinemaUniverseExplorerWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Cinema Universe Explorer" Height="820" Width="1320" MinHeight="680" MinWidth="1040"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}">
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+ </ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+ <Grid Margin="22">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,14">
+   <TextBlock Text="Cinema Universe Explorer" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+   <TextBlock Text="کشف ارتباط فیلم‌ها، فرنچایزها و ترتیب رسمی کالکشن‌ها؛ بدون حدس‌زدن ترتیب داستانی" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+  </StackPanel>
+  <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,12">
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="2.2*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <ComboBox x:Name="RootMovieBox" DisplayMemberPath="Title" SelectedValuePath="Id" Padding="8"/>
+    <Button Grid.Column="1" Content="Explore" Click="Explore_Click" Margin="8,0" Padding="14,7" Style="{StaticResource PrimaryButton}"/>
+    <ComboBox x:Name="RelationshipFilterBox" Grid.Column="2" Margin="4,0" Padding="8" SelectionChanged="Filter_Changed">
+     <ComboBoxItem Content="All relationships" Tag="All relationships" IsSelected="True"/><ComboBoxItem Content="Sequel" Tag="Sequel"/><ComboBoxItem Content="Prequel" Tag="Prequel"/><ComboBoxItem Content="SpinOff" Tag="SpinOff"/><ComboBoxItem Content="Remake" Tag="Remake"/><ComboBoxItem Content="Reboot" Tag="Reboot"/><ComboBoxItem Content="SharedUniverse" Tag="SharedUniverse"/><ComboBoxItem Content="InspiredBy" Tag="InspiredBy"/><ComboBoxItem Content="Related" Tag="Related"/><ComboBoxItem Content="OfficialCollectionOrder" Tag="OfficialCollectionOrder"/><ComboBoxItem Content="SharedDirector" Tag="SharedDirector"/><ComboBoxItem Content="SharedCast" Tag="SharedCast"/>
+    </ComboBox>
+    <ComboBox x:Name="SortBox" Grid.Column="3" Margin="4,0" Padding="8" SelectionChanged="Sort_Changed">
+     <ComboBoxItem Content="Release year" Tag="Release year" IsSelected="True"/><ComboBoxItem Content="Official collection order" Tag="Official collection order"/><ComboBoxItem Content="Title" Tag="Title"/>
+    </ComboBox>
+    <Button Grid.Column="4" Content="Refresh" Click="Explore_Click" Margin="8,0,0,0" Padding="14,7"/>
+   </Grid>
+  </Border>
+  <TabControl Grid.Row="2">
+   <TabItem Header="Universe Map / نقشه ارتباطات">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <TextBlock x:Name="SummaryText" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,10"/>
+     <DataGrid x:Name="EdgesGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+       Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}"
+       AlternatingRowBackground="{DynamicResource SurfaceHover}" BorderThickness="0" GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="From" Binding="{Binding SourceTitle}" Width="2*"/>
+       <DataGridTextColumn Header="Relationship" Binding="{Binding RelationshipType}" Width="180"/>
+       <DataGridTextColumn Header="To" Binding="{Binding TargetTitle}" Width="2*"/>
+       <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="90"/>
+       <DataGridTextColumn Header="Collection" Binding="{Binding CollectionName}" Width="*"/>
+       <DataGridTextColumn Header="Order" Binding="{Binding CollectionOrder}" Width="75"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </Grid>
+   </TabItem>
+   <TabItem Header="Viewing Order / ترتیب تماشا">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <TextBlock Text="ترتیب رسمی TMDB فقط ترتیب ثبت‌شده در کالکشن را نشان می‌دهد؛ ترتیب داستانی فقط از روابط صریح Prequel/Sequel قابل استنباط است و در صورت نبود داده حدس زده نمی‌شود." TextWrapping="Wrap" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,10"/>
+     <DataGrid x:Name="NodesGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+       Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}"
+       AlternatingRowBackground="{DynamicResource SurfaceHover}" BorderThickness="0" GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="#" Binding="{Binding OfficialCollectionOrder}" Width="60"/>
+       <DataGridTextColumn Header="Movie" Binding="{Binding Title}" Width="2*"/>
+       <DataGridTextColumn Header="Year" Binding="{Binding ReleaseYear}" Width="75"/>
+       <DataGridTextColumn Header="Watch status" Binding="{Binding WatchStatus}" Width="130"/>
+       <DataGridTextColumn Header="Official collection(s)" Binding="{Binding CollectionNames}" Width="2*"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </Grid>
+   </TabItem>
+  </TabControl>
+  <DockPanel Grid.Row="3" Margin="0,10,0,0">
+   <TextBlock x:Name="StatusText" Text="یک فیلم را انتخاب کن تا مؤلفه متصل به آن نمایش داده شود." Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+   <Button Content="Close" DockPanel.Dock="Right" Click="Close_Click" Padding="18,6"/>
+  </DockPanel>
+ </Grid>
+</Window>

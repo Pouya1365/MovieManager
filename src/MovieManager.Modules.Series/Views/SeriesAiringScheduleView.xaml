@@ -1,0 +1,81 @@
+<UserControl x:Class="MovieManager.Modules.Series.Views.SeriesAiringScheduleView"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Background="{DynamicResource AppBackground}">
+ <UserControl.Resources>
+  <ResourceDictionary>
+   <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+   </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+ </UserControl.Resources>
+ <Grid Margin="24">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/>
+   <RowDefinition Height="Auto"/>
+   <RowDefinition Height="*"/>
+   <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <StackPanel>
+   <TextBlock Text="Series Airing Schedule" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+   <TextBlock Text="تقویم پخش شبکه‌های تلویزیونی و سرویس‌های استریم · زمان‌بندی از TVmaze، اطلاعات دوزبانه و تصاویر از TMDB"
+              Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,14" TextWrapping="Wrap"/>
+  </StackPanel>
+  <Border Grid.Row="1" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="9" Padding="10" Margin="0,0,0,12">
+   <DockPanel LastChildFill="True">
+    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+     <Button x:Name="RefreshFromTmdbButton" Content="Refresh metadata from TMDB" Style="{StaticResource SecondaryButton}"
+             Click="RefreshFromTmdb_Click" Margin="8,0,0,0"/>
+     <Button x:Name="RefreshFromTvMazeButton" Content="Refresh schedule from TVmaze" Style="{StaticResource PrimaryButton}"
+             Click="RefreshFromTvMaze_Click" Margin="8,0,0,0"/>
+     <Button Content="Refresh view" Style="{StaticResource SecondaryButton}"
+             Click="RefreshView_Click" Margin="8,0,0,0"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal">
+     <TextBox x:Name="SearchBox" Width="260" Height="34" VerticalContentAlignment="Center"
+              Background="{DynamicResource InputBackground}" Foreground="{DynamicResource TextPrimary}"
+              BorderBrush="{DynamicResource BorderColor}" Padding="8" Margin="0,0,10,0"
+              ToolTip="Search series or episode" TextChanged="Filter_Changed"/>
+     <ComboBox x:Name="RangeBox" Width="150" Height="34" SelectedIndex="1"
+               SelectionChanged="Filter_Changed">
+      <ComboBoxItem Content="Next 7 days" Tag="7"/>
+      <ComboBoxItem Content="Next 30 days" Tag="30"/>
+      <ComboBoxItem Content="Next 90 days" Tag="90"/>
+      <ComboBoxItem Content="All upcoming" Tag="0"/>
+     </ComboBox>
+     <CheckBox x:Name="IncludeWatchedBox" Content="Include watched" IsChecked="False"
+               VerticalAlignment="Center" Margin="14,0,0,0" Foreground="{DynamicResource TextSecondary}"
+               Checked="Filter_Changed" Unchecked="Filter_Changed"/>
+    </StackPanel>
+   </DockPanel>
+  </Border>
+  <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}"
+          BorderThickness="1" CornerRadius="9" Padding="10">
+   <DataGrid x:Name="AiringsGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+             SelectionMode="Single" Background="{DynamicResource Surface}"
+             Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}"
+             AlternatingRowBackground="{DynamicResource SurfaceHover}" BorderThickness="0"
+             GridLinesVisibility="None" HeadersVisibility="Column">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="Air date" Binding="{Binding AirDateLabel}" Width="155"/>
+     <DataGridTextColumn Header="Local / source time" Binding="{Binding LocalAirTimeLabel}" Width="135"/>
+     <DataGridTextColumn Header="Source timezone" Binding="{Binding TimeZoneLabel}" Width="155"/>
+     <DataGridTextColumn Header="When" Binding="{Binding CountdownLabel}" Width="100"/>
+     <DataGridTextColumn Header="Series" Binding="{Binding SeriesTitle}" Width="2*"/>
+     <DataGridTextColumn Header="Episode" Binding="{Binding EpisodeCode}" Width="90"/>
+     <DataGridTextColumn Header="Episode title" Binding="{Binding EpisodeTitle}" Width="2*"/>
+     <DataGridTextColumn Header="Network / Streaming" Binding="{Binding ChannelLabel}" Width="2*"/>
+     <DataGridTextColumn Header="Runtime" Binding="{Binding RuntimeMinutes, StringFormat={}{0} min}" Width="85"/>
+    </DataGrid.Columns>
+   </DataGrid>
+  </Border>
+  <DockPanel Grid.Row="3" Margin="0,12,0,0">
+   <TextBlock x:Name="StatusText" Text="Ready." Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+   <TextBlock DockPanel.Dock="Right" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center">
+    <Run Text="Schedule data: "/><Hyperlink NavigateUri="https://www.tvmaze.com/api" RequestNavigate="TvMazeAttribution_RequestNavigate">TVmaze</Hyperlink>
+    <Run Text=" · TMDB provides bilingual metadata and artwork"/>
+   </TextBlock>
+  </DockPanel>
+ </Grid>
+</UserControl>

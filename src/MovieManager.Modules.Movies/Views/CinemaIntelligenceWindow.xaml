@@ -1,0 +1,136 @@
+<Window x:Class="MovieManager.Modules.Movies.Views.CinemaIntelligenceWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Cinema DNA &amp; Movie Universe" Height="820" Width="1240" MinHeight="680" MinWidth="980"
+ WindowStartupLocation="CenterOwner" Background="{DynamicResource AppBackground}">
+ <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries>
+  <ResourceDictionary Source="/MovieManager.DesignSystem;component/Styles/Controls.xaml"/>
+ </ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+ <Grid Margin="22">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel Margin="0,0,0,14">
+   <TextBlock Text="Cinema DNA &amp; Movie Universe" FontSize="26" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+   <TextBlock Text="تحلیل سبک سینمایی با Ollama و کشف ارتباط فیلم‌ها و فرنچایزها" Foreground="{DynamicResource TextSecondary}" Margin="0,5,0,0" TextWrapping="Wrap"/>
+  </StackPanel>
+  <Grid Grid.Row="1" Margin="0,0,0,12">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <ComboBox x:Name="MovieBox" DisplayMemberPath="Title" SelectedValuePath="Id" Padding="8" SelectionChanged="Movie_Changed"/>
+   <Button Grid.Column="1" Content="Refresh library" Click="Refresh_Click" Margin="8,0,0,0" Padding="14,6"/>
+  </Grid>
+  <TabControl Grid.Row="2">
+   <TabItem Header="Cinema DNA / تحلیل سینمایی">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <DockPanel Margin="0,0,0,10">
+      <Button x:Name="AnalyzeButton" Content="Analyze with Ollama" Style="{StaticResource PrimaryButton}" Click="Analyze_Click" DockPanel.Dock="Left" Padding="16,8"/>
+      <TextBlock x:Name="DnaStatus" Text="تحلیل فقط با تأیید کاربر اجرا می‌شود؛ نتیجه پس از تولید ذخیره خواهد شد." Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="12,0,0,0" TextWrapping="Wrap"/>
+     </DockPanel>
+     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="10" Padding="18">
+       <StackPanel>
+        <TextBlock Text="Tone / حال‌وهوا" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock x:Name="ToneText" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" Margin="0,3,0,14" Text="—"/>
+        <TextBlock Text="Narrative style / سبک روایت" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock x:Name="NarrativeText" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" Margin="0,3,0,14" Text="—"/>
+        <TextBlock Text="Visual style / سبک بصری" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock x:Name="VisualText" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" Margin="0,3,0,14" Text="—"/>
+        <TextBlock Text="Pacing / ریتم" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock x:Name="PacingText" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" Margin="0,3,0,14" Text="—"/>
+        <TextBlock Text="Emotional profile / فضای احساسی" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock x:Name="EmotionText" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" Margin="0,3,0,14" Text="—"/>
+        <TextBlock Text="Themes / مضامین" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock x:Name="ThemesText" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" Margin="0,3,0,14" Text="—"/>
+        <TextBlock Text="Similarity tags / برچسب‌های شباهت" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock x:Name="TagsText" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" Margin="0,3,0,14" Text="—"/>
+        <TextBlock Text="Ending classification / نوع پایان" Foreground="{DynamicResource TextSecondary}"/>
+        <TextBlock x:Name="EndingText" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" Margin="0,3,0,14" Text="Unknown"/>
+        <TextBlock x:Name="ModelText" Foreground="{DynamicResource TextSecondary}" FontSize="11"/>
+       </StackPanel>
+      </Border>
+     </ScrollViewer>
+    </Grid>
+   </TabItem>
+   <TabItem Header="Movie Universe / جهان سینمایی">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <TextBlock Text="ارتباطات رسمی کالکشن‌های TMDB و ارتباطات دستی تأییدشده در یک فهرست نمایش داده می‌شوند." Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,10" TextWrapping="Wrap"/>
+     <DataGrid x:Name="UniverseGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+       Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}"
+       AlternatingRowBackground="{DynamicResource SurfaceHover}" BorderThickness="0" GridLinesVisibility="Horizontal">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Related movie" Binding="{Binding RelatedTitle}" Width="2*"/>
+       <DataGridTextColumn Header="Year" Binding="{Binding RelatedYear}" Width="70"/>
+       <DataGridTextColumn Header="Relationship" Binding="{Binding RelationshipType}" Width="150"/>
+       <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="90"/>
+       <DataGridTextColumn Header="Official collection" Binding="{Binding CollectionName}" Width="*"/>
+       <DataGridTextColumn Header="Confidence" Binding="{Binding Confidence}" Width="90"/>
+      </DataGrid.Columns>
+     </DataGrid>
+     <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,10,0,0">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="140"/><ColumnDefinition Width="2*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+       <ComboBox x:Name="TargetMovieBox" DisplayMemberPath="Title" SelectedValuePath="Id" Padding="6"/>
+       <ComboBox x:Name="RelationshipTypeBox" Grid.Column="1" Margin="7,0" Padding="6">
+        <ComboBoxItem Content="Sequel" Tag="Sequel" IsSelected="True"/><ComboBoxItem Content="Prequel" Tag="Prequel"/><ComboBoxItem Content="SpinOff" Tag="SpinOff"/><ComboBoxItem Content="Remake" Tag="Remake"/><ComboBoxItem Content="Reboot" Tag="Reboot"/><ComboBoxItem Content="SharedUniverse" Tag="SharedUniverse"/><ComboBoxItem Content="InspiredBy" Tag="InspiredBy"/><ComboBoxItem Content="Related" Tag="Related"/>
+       </ComboBox>
+       <TextBox x:Name="RelationshipNotesBox" Grid.Column="2" Padding="7" VerticalContentAlignment="Center" ToolTip="Optional note"/>
+       <Button Grid.Column="3" Content="Add verified link" Click="AddRelationship_Click" Margin="8,0,0,0" Padding="12,6"/>
+      </Grid>
+     </Border>
+    </Grid>
+   </TabItem>
+   <TabItem Header="AI Synopsis / خلاصه داستان">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <WrapPanel Margin="0,0,0,10">
+      <ComboBox x:Name="SynopsisLanguageBox" Width="150" SelectedIndex="0" Padding="7" Margin="0,0,8,0">
+       <ComboBoxItem Content="فارسی" Tag="fa"/><ComboBoxItem Content="English" Tag="en"/>
+       <ComboBoxItem Content="Deutsch" Tag="de"/><ComboBoxItem Content="Español" Tag="es"/>
+       <ComboBoxItem Content="Français" Tag="fr"/><ComboBoxItem Content="العربية" Tag="ar"/>
+      </ComboBox>
+      <Button Content="تولید خلاصه بدون افشای داستان با Ollama" Style="{StaticResource PrimaryButton}" Click="GenerateSynopsis_Click"/>
+      <Button Content="تأیید پیش‌نویس انتخاب‌شده" Style="{StaticResource SecondaryButton}" Click="ApproveSynopsis_Click" Margin="8,0,0,0"/>
+     </WrapPanel>
+     <Grid Grid.Row="1">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+      <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="9" Padding="14" Margin="0,0,10,0">
+       <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="SynopsisText" Text="یک فیلم را انتخاب کن و پیش‌نویس خلاصه را تولید کن." TextWrapping="Wrap" FontSize="15"/></ScrollViewer>
+      </Border>
+      <DataGrid x:Name="SynopsisHistoryGrid" Grid.Column="1" AutoGenerateColumns="False" IsReadOnly="True"
+                CanUserAddRows="False" SelectionMode="Single" Background="{DynamicResource Surface}"
+                Foreground="{DynamicResource TextPrimary}" RowBackground="{DynamicResource Surface}"
+                AlternatingRowBackground="{DynamicResource SurfaceHover}">
+       <DataGrid.Columns>
+        <DataGridTextColumn Header="زبان" Binding="{Binding LanguageCode}" Width="80"/>
+        <DataGridTextColumn Header="مدل" Binding="{Binding Model}" Width="*"/>
+        <DataGridCheckBoxColumn Header="تأییدشده" Binding="{Binding IsApproved}" Width="85"/>
+        <DataGridTextColumn Header="تاریخ تولید" Binding="{Binding GeneratedUtc}" Width="150"/>
+       </DataGrid.Columns>
+      </DataGrid>
+     </Grid>
+     <TextBlock Grid.Row="2" Text="خلاصه تولیدشده با هوش مصنوعی به‌صورت پیش‌نویس جدا ذخیره می‌شود و جایگزین خلاصه IMDb یا TMDB نمی‌شود." Foreground="{DynamicResource TextSecondary}" Margin="0,10,0,0" TextWrapping="Wrap"/>
+    </Grid>
+   </TabItem>
+   <TabItem Header="AI Similarity / فیلم‌های مشابه">
+    <Grid Margin="12">
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+     <TextBlock Text="Explainable similarity based on saved genres, keywords and Cinema DNA tags. Results are local and do not claim external ratings." Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,10" TextWrapping="Wrap"/>
+     <DataGrid x:Name="SimilarityGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+               CanUserAddRows="False" Background="{DynamicResource Surface}" Foreground="{DynamicResource TextPrimary}"
+               RowBackground="{DynamicResource Surface}" AlternatingRowBackground="{DynamicResource SurfaceHover}">
+      <DataGrid.Columns>
+       <DataGridTextColumn Header="Movie" Binding="{Binding Title}" Width="2*"/>
+       <DataGridTextColumn Header="Year" Binding="{Binding Year}" Width="70"/>
+       <DataGridTextColumn Header="Similarity" Binding="{Binding Score}" Width="100"/>
+       <DataGridTextColumn Header="Why similar" Binding="{Binding ReasonText}" Width="3*"/>
+      </DataGrid.Columns>
+     </DataGrid>
+    </Grid>
+   </TabItem>
+  </TabControl>
+  <DockPanel Grid.Row="3" Margin="0,10,0,0">
+   <TextBlock x:Name="StatusText" Text="Select a movie to inspect its Cinema DNA and universe links." Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+   <Button Content="Close" DockPanel.Dock="Right" Click="Close_Click" Padding="18,6"/>
+  </DockPanel>
+ </Grid>
+</Window>
