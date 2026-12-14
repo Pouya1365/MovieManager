@@ -615,11 +615,12 @@ public sealed class MetadataImportCommitService(MovieManagerDbContext db)
             }
             catch (DbUpdateException ex)
             {
+                Debug.WriteLine(ex.GetBaseException().Message);
+
                 foreach (var entry in ex.Entries)
                 {
                     Debug.WriteLine($"Entity: {entry.Entity.GetType().Name}");
                     Debug.WriteLine($"State: {entry.State}");
-
                     foreach (var property in entry.Properties)
                     {
                         Debug.WriteLine(
